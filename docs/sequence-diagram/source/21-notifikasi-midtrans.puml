@@ -1,0 +1,82 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menerima Notifikasi Pembayaran Midtrans</b>
+participant "Midtrans" as Midtrans
+participant "PaymentController" as Ctrl
+participant "MidtransService" as Service
+participant "Payment" as Payment
+participant "Reservation" as Reservation
+database "Basis Data" as DB
+
+Midtrans -> Ctrl: POST /midtrans/notifications (payload status pembayaran)
+Ctrl -> Ctrl: validasi order_id, status_code, gross_amount, signature_key, transaction_status
+alt Payload tidak valid
+    Ctrl --> Midtrans: HTTP 422
+else Payload lengkap
+    Ctrl -> Service: verifyNotification(payload)
+    Service -> Service: hitung SHA-512(order_id + status_code + gross_amount + server_key)
+    alt Signature tidak cocok
+        Service --> Ctrl: false
+        Ctrl --> Midtrans: HTTP 403 signature tidak valid
+    else Signature cocok
+        Service --> Ctrl: true
+        Ctrl -> Payment: cari berdasarkan order_id
+        Payment -> DB: SELECT payments WHERE order_id = ?
+        alt Payment tidak ditemukan
+            DB --> Payment: kosong
+            Payment --> Ctrl: firstOrFail (404)
+            Ctrl --> Midtrans: HTTP 404
+        else Payment ditemukan
+            DB --> Payment: data payment
+            alt Nominal notifikasi tidak sama dengan amount payment
+                Ctrl --> Midtrans: HTTP 403 nominal tidak sesuai
+            else Nominal sesuai
+                Ctrl -> Ctrl: petakan transaction_status ke status pembayaran baru
+                Ctrl -> Ctrl: bila status lama paid/refunded dan status baru bukan refunded, pertahankan status lama
+                Ctrl -> Ctrl: mulai DB::transaction
+                Ctrl -> Payment: lock payment
+                Ctrl -> Reservation: lock reservation
+                Ctrl -> Ctrl: gabungkan notification ke midtrans_response
+                Ctrl -> Payment: update transaction_id, payment_type, status efektif, midtrans_response
+                Payment -> DB: UPDATE payments
+                alt midtrans_order_id reservasi cocok atau status efektif paid/refunded
+                    alt payment_status reservasi belum final atau status efektif refunded
+                        Ctrl -> Reservation: update payment_status = status efektif
+                        Reservation -> DB: UPDATE reservations
+                    else payment_status reservasi sudah paid/refunded dan bukan refund
+                        Ctrl -> Ctrl: pertahankan payment_status reservasi
+                    end
+                else Order tidak cocok dan status efektif bukan paid/refunded
+                    Ctrl -> Ctrl: payment_status reservasi tidak diubah
+                end
+                DB --> Ctrl: commit transaksi
+                Ctrl --> Midtrans: HTTP 200 "Notifikasi pembayaran diterima."
+            end
+        end
+    end
+end
+note over Ctrl: settlement atau capture dengan fraud_status=accept menjadi paid; capture lain, pending, atau status tak dikenal menjadi pending; cancel menjadi cancelled; expire menjadi expired; deny menjadi failed; refund/partial_refund menjadi refunded.
+@enduml

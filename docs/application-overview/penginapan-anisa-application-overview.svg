@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2440" height="1680" viewBox="0 0 2440 1680">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.header{font-weight:bold;font-size:13px}.vtitle{font-weight:bold;font-size:11px}.body{font-size:10px}.objtitle{font-size:13px;font-weight:bold;text-decoration:underline}.edge-label{font-size:10px}</style>
+<polyline points="250,157 265,157 265,157 280,157" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,157 605,157 605,157 620,157" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,157 975,157 975,157 990,157" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,157 1385,157 1385,157 1400,157" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,157 1745,157 1745,157 1760,157" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,362 265,362 265,362 280,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,362 605,362 605,362 620,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,362 975,362 975,362 990,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,362 1385,362 1385,362 1400,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,362 1745,362 1745,362 1760,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="2070,362 2085,362 2085,362 2100,362" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,567 265,567 265,567 280,567" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,567 605,567 605,567 620,567" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,567 975,567 975,567 990,567" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,567 1385,567 1385,567 1400,567" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,567 1745,567 1745,567 1760,567" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,772 265,772 265,772 280,772" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,772 605,772 605,772 620,772" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,772 975,772 975,772 990,772" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,772 1385,772 1385,772 1400,772" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,772 1745,772 1745,772 1760,772" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,977 265,977 265,977 280,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,977 605,977 605,977 620,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,977 975,977 975,977 990,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,977 1385,977 1385,977 1400,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,977 1745,977 1745,977 1760,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="2070,977 2085,977 2085,977 2100,977" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,1182 265,1182 265,1182 280,1182" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,1182 605,1182 605,1182 620,1182" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,1182 975,1182 975,1182 990,1182" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,1182 1385,1182 1385,1182 1400,1182" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,1182 1745,1182 1745,1182 1760,1182" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="250,1387 265,1387 265,1387 280,1387" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="590,1387 605,1387 605,1387 620,1387" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="960,1387 975,1387 975,1387 990,1387" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,1387 1385,1387 1385,1387 1400,1387" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1730,1387 1745,1387 1745,1387 1760,1387" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1370,362 1735,362 1735,362 2100,362" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<polyline points="1370,977 1735,977 1735,977 2100,977" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="140" y="42" text-anchor="middle" class="header">Actors</text>
+<text x="435" y="42" text-anchor="middle" class="header">Routes / Entry</text>
+<text x="790" y="42" text-anchor="middle" class="header">Controllers</text>
+<text x="1180" y="42" text-anchor="middle" class="header">Application logic</text>
+<text x="1565" y="42" text-anchor="middle" class="header">Models / Auth data</text>
+<text x="1915" y="42" text-anchor="middle" class="header">Database</text>
+<text x="2235" y="42" text-anchor="middle" class="header">External systems</text>
+<rect x="30" y="70" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="39" y="111" class="body">Pengunjung</text>
+<text x="39" y="127" class="body">akses publik</text>
+<rect x="280" y="70" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="289" y="111" class="body">GET /</text>
+<text x="289" y="127" class="body">GET /kamar[/{room:slug}]</text>
+<text x="289" y="143" class="body">POST /testimoni (throttle)</text>
+<rect x="620" y="70" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="629" y="111" class="body">LandingController</text>
+<text x="629" y="127" class="body">GuestRoomController</text>
+<text x="629" y="143" class="body">TestimonialController</text>
+<rect x="990" y="70" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="999" y="111" class="body">RoomAvailability</text>
+<text x="999" y="127" class="body">untuk filter jadwal kamar</text>
+<rect x="1400" y="70" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="1409" y="111" class="body">Room</text>
+<text x="1409" y="127" class="body">Facility</text>
+<text x="1409" y="143" class="body">Testimonial</text>
+<rect x="1760" y="70" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="90" text-anchor="middle" class="vtitle">Public information</text>
+<text x="1769" y="111" class="body">rooms</text>
+<text x="1769" y="127" class="body">facilities</text>
+<text x="1769" y="143" class="body">facility_room</text>
+<text x="1769" y="159" class="body">testimonials</text>
+<rect x="30" y="275" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="39" y="316" class="body">Pengunjung / Guest</text>
+<rect x="280" y="275" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="289" y="316" class="body">GET /auth/google</text>
+<text x="289" y="332" class="body">GET /auth/google/callback</text>
+<rect x="620" y="275" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="629" y="316" class="body">GoogleAuthController</text>
+<rect x="990" y="275" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="999" y="316" class="body">Laravel Socialite</text>
+<text x="999" y="332" class="body">User baru diberikan role guest</text>
+<rect x="1400" y="275" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="1409" y="316" class="body">User</text>
+<text x="1409" y="332" class="body">UserRole</text>
+<rect x="1760" y="275" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="1769" y="316" class="body">users</text>
+<rect x="2100" y="275" width="270" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2235" y="295" text-anchor="middle" class="vtitle">Google OAuth</text>
+<text x="2109" y="316" class="body">Google OAuth</text>
+<text x="2109" y="332" class="body">login eksternal</text>
+<rect x="30" y="480" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="39" y="521" class="body">Guest / Staff / Admin</text>
+<rect x="280" y="480" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="289" y="521" class="body">Fortify authentication</text>
+<text x="289" y="537" class="body">settings/profile</text>
+<text x="289" y="553" class="body">settings/security</text>
+<text x="289" y="569" class="body">well-known passkey endpoints</text>
+<rect x="620" y="480" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="629" y="521" class="body">Livewire settings</text>
+<text x="629" y="537" class="body">Logout action</text>
+<rect x="990" y="480" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="999" y="521" class="body">FortifyServiceProvider</text>
+<text x="999" y="537" class="body">CreateNewUser</text>
+<text x="999" y="553" class="body">ResetUserPassword</text>
+<text x="999" y="569" class="body">EnsureUserHasRole</text>
+<rect x="1400" y="480" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="1409" y="521" class="body">User</text>
+<text x="1409" y="537" class="body">UserRole</text>
+<text x="1409" y="553" class="body">Passkey (vendor-managed)</text>
+<rect x="1760" y="480" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="500" text-anchor="middle" class="vtitle">Authentication &amp; account security</text>
+<text x="1769" y="521" class="body">users</text>
+<text x="1769" y="537" class="body">passkeys</text>
+<text x="1769" y="553" class="body">password_reset_tokens</text>
+<text x="1769" y="569" class="body">sessions</text>
+<rect x="30" y="685" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="39" y="726" class="body">Guest</text>
+<text x="39" y="742" class="body">auth + verified</text>
+<rect x="280" y="685" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="289" y="726" class="body">GET/POST /reservasi</text>
+<text x="289" y="742" class="body">detail, riwayat, cancel</text>
+<rect x="620" y="685" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="629" y="726" class="body">ReservationController</text>
+<rect x="990" y="685" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="999" y="726" class="body">RoomAvailability</text>
+<text x="999" y="742" class="body">WhatsAppService (stub; no send)</text>
+<rect x="1400" y="685" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="1409" y="726" class="body">User</text>
+<text x="1409" y="742" class="body">Room</text>
+<text x="1409" y="758" class="body">Reservation</text>
+<text x="1409" y="774" class="body">Payment</text>
+<rect x="1760" y="685" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="705" text-anchor="middle" class="vtitle">Guest reservation</text>
+<text x="1769" y="726" class="body">users</text>
+<text x="1769" y="742" class="body">rooms</text>
+<text x="1769" y="758" class="body">reservations</text>
+<text x="1769" y="774" class="body">payments</text>
+<rect x="30" y="890" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="39" y="931" class="body">Guest</text>
+<text x="39" y="947" class="body">Midtrans calls webhook</text>
+<rect x="280" y="890" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="289" y="931" class="body">POST checkout</text>
+<text x="289" y="947" class="body">POST /midtrans/notifications</text>
+<text x="289" y="963" class="body">CSRF excluded; signature verified</text>
+<rect x="620" y="890" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="629" y="931" class="body">PaymentController</text>
+<rect x="990" y="890" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="999" y="931" class="body">MidtransService</text>
+<text x="999" y="947" class="body">signature + amount check</text>
+<rect x="1400" y="890" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="1409" y="931" class="body">Payment</text>
+<text x="1409" y="947" class="body">Reservation</text>
+<text x="1409" y="963" class="body">User</text>
+<rect x="1760" y="890" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="1769" y="931" class="body">payments</text>
+<text x="1769" y="947" class="body">reservations</text>
+<text x="1769" y="963" class="body">users</text>
+<rect x="2100" y="890" width="270" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2235" y="910" text-anchor="middle" class="vtitle">Payment &amp; webhook</text>
+<text x="2109" y="931" class="body">Midtrans Snap</text>
+<text x="2109" y="947" class="body">external gateway</text>
+<rect x="30" y="1095" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="39" y="1136" class="body">Staff</text>
+<text x="39" y="1152" class="body">role:staff; admin also allowed</text>
+<rect x="280" y="1095" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="289" y="1136" class="body">/dashboard</text>
+<text x="289" y="1152" class="body">/admin/reservasi</text>
+<text x="289" y="1168" class="body">status update, revenue view/export</text>
+<rect x="620" y="1095" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="629" y="1136" class="body">AdminController</text>
+<text x="629" y="1152" class="body">ReservationManagementController</text>
+<text x="629" y="1168" class="body">RevenueReportController</text>
+<rect x="990" y="1095" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="999" y="1136" class="body">RoomAvailability</text>
+<text x="999" y="1152" class="body">RevenueReportService</text>
+<rect x="1400" y="1095" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="1409" y="1136" class="body">User</text>
+<text x="1409" y="1152" class="body">Room</text>
+<text x="1409" y="1168" class="body">Reservation</text>
+<text x="1409" y="1184" class="body">Payment</text>
+<rect x="1760" y="1095" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="1115" text-anchor="middle" class="vtitle">Staff operations &amp; reports</text>
+<text x="1769" y="1136" class="body">users</text>
+<text x="1769" y="1152" class="body">rooms</text>
+<text x="1769" y="1168" class="body">reservations</text>
+<text x="1769" y="1184" class="body">payments</text>
+<rect x="30" y="1300" width="220" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="140" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="39" y="1341" class="body">Admin</text>
+<text x="39" y="1357" class="body">auth + verified + role:admin</text>
+<rect x="280" y="1300" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="435" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="289" y="1341" class="body">/admin/pengguna</text>
+<text x="289" y="1357" class="body">/admin/kamar</text>
+<text x="289" y="1373" class="body">/admin/fasilitas</text>
+<text x="289" y="1389" class="body">resource CRUD</text>
+<rect x="620" y="1300" width="340" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="790" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="629" y="1341" class="body">Admin\UserController</text>
+<text x="629" y="1357" class="body">Admin\RoomController</text>
+<text x="629" y="1373" class="body">Admin\FacilityController</text>
+<rect x="990" y="1300" width="380" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1180" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="999" y="1341" class="body">Role validation</text>
+<text x="999" y="1357" class="body">Room rate constants</text>
+<text x="999" y="1373" class="body">No extra service</text>
+<rect x="1400" y="1300" width="330" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1565" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="1409" y="1341" class="body">User</text>
+<text x="1409" y="1357" class="body">UserRole</text>
+<text x="1409" y="1373" class="body">Room</text>
+<text x="1409" y="1389" class="body">Facility</text>
+<rect x="1760" y="1300" width="310" height="174" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1915" y="1320" text-anchor="middle" class="vtitle">Admin master data</text>
+<text x="1769" y="1341" class="body">users</text>
+<text x="1769" y="1357" class="body">rooms</text>
+<text x="1769" y="1373" class="body">facilities</text>
+<text x="1769" y="1389" class="body">facility_room</text>
+<rect x="1760" y="1505" width="610" height="120" fill="#F8FAFC" stroke="#6B7280" stroke-dasharray="5 3"/>
+<text x="1770" y="1525" class="body">Infrastruktur Laravel yang tidak dimodelkan sebagai domain object:</text>
+<text x="1770" y="1542" class="body">cache, cache_locks, jobs, job_batches, failed_jobs, migrations.</text>
+<text x="1770" y="1559" class="body">Tabel passkeys tersedia, tetapi tidak ada model Eloquent Passkey aplikasi.</text>
+<text x="1770" y="1576" class="body">whatsapp_logs migration ada; tidak ada model/log persistence dan WhatsApp service tetap stub.</text>
+</svg>

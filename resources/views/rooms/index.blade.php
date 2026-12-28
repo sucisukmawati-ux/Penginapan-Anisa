@@ -85,7 +85,10 @@
                     </a>
                     <div class="flex min-w-0 flex-col p-3">
                         <div class="flex items-start justify-between gap-2">
-                            <h3 class="line-clamp-2 text-sm font-bold text-[#26332e]">{{ $room->name }}</h3>
+                            <div class="min-w-0">
+                                <h3 class="line-clamp-2 text-sm font-bold text-[#26332e]">{{ $room->name }}</h3>
+                                <p class="mt-0.5 text-[10px] font-medium text-[#66736b]">{{ $room->floorLabel() }}</p>
+                            </div>
                             <span class="shrink-0 rounded-full bg-[#f1f4ef] px-2 py-1 text-[10px] font-semibold text-[#31584a]">
                                 {{ $room->room_type === 'ac' ? 'AC' : 'Kipas' }}
                             </span>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.title{font-size:12px;font-weight:bold;text-decoration:underline}.body{font-size:10px}.link{font-size:10px}</style>
+<rect x="620" y="60" width="330" height="145" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="620" y="60" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="620" y1="96" x2="950" y2="96" stroke="#1F1F1F"/>
+<text x="785" y="83" text-anchor="middle" class="title">u1 : Pengguna (User)</text>
+<text x="628" y="114" class="body">id = 1</text>
+<text x="628" y="133" class="body">nama (name) = Tamu Ilustratif</text>
+<text x="628" y="152" class="body">alamat email (email) = tamu@example.test</text>
+<text x="628" y="171" class="body">peran (role) = guest (tamu)</text>
+<text x="628" y="190" class="body">telepon (phone) = 628000000000</text>
+<rect x="70" y="430" width="330" height="202" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="70" y="430" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="70" y1="466" x2="400" y2="466" stroke="#1F1F1F"/>
+<text x="235" y="453" text-anchor="middle" class="title">km1 : Kamar (Room)</text>
+<text x="78" y="484" class="body">id = 7</text>
+<text x="78" y="503" class="body">nama (name) = Kamar Kipas Angin 01</text>
+<text x="78" y="522" class="body">slug URL (slug) = kamar-07</text>
+<text x="78" y="541" class="body">jenis kamar (room_type) = fan (kipas angin)</text>
+<text x="78" y="560" class="body">lantai (floor) = bawah</text>
+<text x="78" y="579" class="body">status = available (tersedia)</text>
+<text x="78" y="598" class="body">kapasitas (capacity) = 2</text>
+<text x="78" y="617" class="body">tarif per malam (price_per_night) = 250000</text>
+<rect x="70" y="770" width="330" height="126" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="70" y="770" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="70" y1="806" x2="400" y2="806" stroke="#1F1F1F"/>
+<text x="235" y="793" text-anchor="middle" class="title">f1 : Fasilitas (Facility)</text>
+<text x="78" y="824" class="body">id = 1</text>
+<text x="78" y="843" class="body">nama (name) = Kipas angin</text>
+<text x="78" y="862" class="body">ikon (icon) = fan (kipas angin)</text>
+<text x="78" y="881" class="body">deskripsi (description) = Fasilitas kipas angin.</text>
+<rect x="1490" y="60" width="330" height="202" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1490" y="60" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1490" y1="96" x2="1820" y2="96" stroke="#1F1F1F"/>
+<text x="1655" y="83" text-anchor="middle" class="title">km2 : Kamar (Room)</text>
+<text x="1498" y="114" class="body">id = 1</text>
+<text x="1498" y="133" class="body">nama (name) = Kamar AC 01</text>
+<text x="1498" y="152" class="body">slug URL (slug) = kamar-01</text>
+<text x="1498" y="171" class="body">jenis kamar (room_type) = ac (AC)</text>
+<text x="1498" y="190" class="body">lantai (floor) = bawah</text>
+<text x="1498" y="209" class="body">status = available (tersedia)</text>
+<text x="1498" y="228" class="body">kapasitas (capacity) = 2</text>
+<text x="1498" y="247" class="body">tarif per malam (price_per_night) = 350000</text>
+<rect x="1490" y="390" width="330" height="126" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1490" y="390" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1490" y1="426" x2="1820" y2="426" stroke="#1F1F1F"/>
+<text x="1655" y="413" text-anchor="middle" class="title">f2 : Fasilitas (Facility)</text>
+<text x="1498" y="444" class="body">id = 2</text>
+<text x="1498" y="463" class="body">nama (name) = AC</text>
+<text x="1498" y="482" class="body">ikon (icon) = wind (pendingin udara)</text>
+<text x="1498" y="501" class="body">deskripsi (description) = Fasilitas air conditioner.</text>
+<rect x="620" y="440" width="330" height="354" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="620" y="440" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="620" y1="476" x2="950" y2="476" stroke="#1F1F1F"/>
+<text x="785" y="463" text-anchor="middle" class="title">r1 : Reservasi (Reservation)</text>
+<text x="628" y="494" class="body">id = 101</text>
+<text x="628" y="513" class="body">id pengguna (user_id) = 1</text>
+<text x="628" y="532" class="body">id kamar (room_id) = 7</text>
+<text x="628" y="551" class="body">nama tamu (guest_name) = Tamu Ilustratif</text>
+<text x="628" y="570" class="body">telepon tamu (guest_phone) = 628000000000</text>
+<text x="628" y="589" class="body">tanggal masuk (check_in) = 2026-12-27</text>
+<text x="628" y="608" class="body">tanggal keluar (check_out) = 2026-12-27</text>
+<text x="628" y="627" class="body">jumlah malam (nights) = 1</text>
+<text x="628" y="646" class="body">durasi (duration_type) = three_hours (3 jam)</text>
+<text x="628" y="665" class="body">waktu mulai (start_at) = 2026-12-27 08:00:00</text>
+<text x="628" y="684" class="body">waktu selesai (end_at) = 2026-12-27 11:00:00</text>
+<text x="628" y="703" class="body">total biaya (total_amount) = 100000</text>
+<text x="628" y="722" class="body">status = confirmed (dikonfirmasi)</text>
+<text x="628" y="741" class="body">status pembayaran (payment_status) = paid (lunas)</text>
+<text x="628" y="760" class="body">id pesanan Midtrans (midtrans_order_id) = INV-101-SYNTHETIC</text>
+<text x="628" y="779" class="body">catatan (notes) = Cuplikan ilustratif</text>
+<rect x="1160" y="440" width="330" height="202" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1160" y="440" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1160" y1="476" x2="1490" y2="476" stroke="#1F1F1F"/>
+<text x="1325" y="463" text-anchor="middle" class="title">p1 : Pembayaran (Payment)</text>
+<text x="1168" y="494" class="body">id = 501</text>
+<text x="1168" y="513" class="body">id reservasi (reservation_id) = 101</text>
+<text x="1168" y="532" class="body">id pengguna (user_id) = 1</text>
+<text x="1168" y="551" class="body">id transaksi (transaction_id) = MID-SYNTHETIC-501</text>
+<text x="1168" y="570" class="body">id pesanan (order_id) = INV-101-SYNTHETIC</text>
+<text x="1168" y="589" class="body">nominal (amount) = 100000</text>
+<text x="1168" y="608" class="body">status = paid (lunas)</text>
+<text x="1168" y="627" class="body">metode pembayaran (payment_type) = bank_transfer (transfer bank)</text>
+<rect x="1490" y="800" width="330" height="126" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1490" y="800" width="330" height="36" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1490" y1="836" x2="1820" y2="836" stroke="#1F1F1F"/>
+<text x="1655" y="823" text-anchor="middle" class="title">t1 : Testimoni (Testimonial)</text>
+<text x="1498" y="854" class="body">id = 1</text>
+<text x="1498" y="873" class="body">nama (name) = Tamu Ilustratif</text>
+<text x="1498" y="892" class="body">isi (content) = Pengalaman menginap yang nyaman.</text>
+<text x="1498" y="911" class="body">rating = 5</text>
+<polyline points="785,205 785,440" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="950,132 1000,132 1325,132 1325,440" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="400,531 620,531" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="235,632 235,770" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1655,262 1655,390" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="950,617 1020,617 1020,541 1160,541" fill="none" stroke="#333333" stroke-width="1.5"/>
+<text x="900" y="320" text-anchor="middle" class="link">Pengguna memiliki reservasi</text>
+<text x="1160" y="125" text-anchor="middle" class="link">Pengguna terkait pembayaran</text>
+<text x="510" y="510" text-anchor="middle" class="link">Kamar dipesan dalam reservasi</text>
+<text x="315" y="700" text-anchor="middle" class="link">Kamar memiliki fasilitas</text>
+<text x="1745" y="335" text-anchor="middle" class="link">Kamar memiliki fasilitas</text>
+<text x="1080" y="525" text-anchor="middle" class="link">Reservasi memiliki pembayaran</text>
+</svg>

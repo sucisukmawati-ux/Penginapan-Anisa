@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengatur Ulang Kata Sandi</b>
+actor "Tamu" as Tamu
+participant "NewPasswordController" as Ctrl
+participant "Password Broker" as Broker
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /reset-password/{token}?email=...
+Ctrl --> Tamu: tampilkan form kata sandi baru
+Tamu -> Ctrl: POST /reset-password (token, email, password, konfirmasi)
+Ctrl -> Ctrl: validasi input dan konfirmasi kata sandi
+Ctrl -> Broker: reset(kredensial, callback)
+Broker -> UserModel: cari pengguna dan validasi token reset
+UserModel -> DB: SELECT users dan password_reset_tokens
+alt Token atau email tidak valid
+    DB --> UserModel: token tidak cocok / kedaluwarsa
+    Broker --> Ctrl: status INVALID_TOKEN atau INVALID_USER
+    Ctrl --> Tamu: error validasi
+else Token valid
+    Broker -> UserModel: perbarui password hash dan remember_token
+    UserModel -> DB: UPDATE users, hapus token reset
+    DB --> UserModel: berhasil diperbarui
+    Broker -> Broker: dispatch event PasswordReset
+    Broker --> Ctrl: status PASSWORD_RESET
+    Ctrl --> Tamu: redirect /login dengan pesan sukses
+end
+@enduml

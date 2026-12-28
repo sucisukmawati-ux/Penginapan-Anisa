@@ -1,0 +1,247 @@
+' ============================================================
+' Use Case Diagram per Aktor
+' Sistem Informasi Reservasi Penginapan Anisa
+' Setiap blok @startuml menghasilkan PNG terpisah.
+' ============================================================
+
+@startuml use-case-tamu
+left to right direction
+skinparam backgroundColor #FCFCF8
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam ArrowColor #5C6B63
+skinparam ArrowThickness 1.1
+skinparam nodesep 28
+skinparam ranksep 36
+skinparam usecase {
+  BackgroundColor #E8F2EC
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 13
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 14
+  BorderThickness 1.6
+}
+skinparam actor {
+  BackgroundColor #F7EFE3
+  BorderColor #8A5A35
+  FontColor #2B2118
+  FontSize 14
+}
+
+title <b>Use Case Diagram — Tamu</b>\nSistem Informasi Reservasi Penginapan Anisa
+
+actor "Tamu" as Tamu
+actor "Midtrans" as Midtrans <<external>>
+
+rectangle "Sistem Informasi Reservasi Penginapan Anisa" as Sistem {
+  usecase "Registrasi Akun" as REG
+  usecase "Verifikasi Email" as VERIFY
+  usecase "Login" as LOGIN
+  usecase "Login dengan Google" as GOOGLE
+  usecase "Lupa / Reset Kata Sandi" as RESET
+  usecase "Mengelola Profil &\nKeamanan Akun" as PROFILE
+  usecase "Logout" as LOGOUT
+  usecase "Melihat Informasi\nPenginapan" as INFO
+  usecase "Mencari Ketersediaan\nKamar" as SEARCH
+  usecase "Melihat Daftar Kamar" as LIST
+  usecase "Melihat Detail Kamar" as DETAIL
+  usecase "Melakukan Reservasi" as BOOK
+  usecase "Notifikasi Reservasi\nvia WhatsApp" as WANOTIF
+  usecase "Melihat Riwayat &\nStatus Reservasi" as HISTORY
+  usecase "Membatalkan Reservasi" as CANCEL
+  usecase "Melihat Detail\nReservasi Saya" as RDETAIL
+  usecase "Melakukan Pembayaran\nvia Midtrans" as PAY
+  usecase "Memantau Status\nPembayaran" as PSTATUS
+  usecase "Mengirim Testimoni" as TESTI
+}
+
+Tamu --> REG
+Tamu --> LOGIN
+Tamu --> PROFILE
+Tamu --> LOGOUT
+Tamu --> INFO
+Tamu --> SEARCH
+Tamu --> LIST
+Tamu --> DETAIL
+Tamu --> BOOK
+Tamu --> HISTORY
+Tamu --> CANCEL
+Tamu --> RDETAIL
+Tamu --> PAY
+Tamu --> PSTATUS
+Tamu --> TESTI
+
+REG ..> VERIFY : <<include>>
+GOOGLE .> LOGIN : <<extend>>
+RESET .> LOGIN : <<extend>>
+SEARCH .> LIST : <<extend>>
+DETAIL ..> INFO : <<include>>
+BOOK ..> WANOTIF : <<include>>
+PAY --> Midtrans
+
+@enduml
+
+
+@startuml use-case-staf
+left to right direction
+skinparam backgroundColor #FCFCF8
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam ArrowColor #5C6B63
+skinparam ArrowThickness 1.1
+skinparam nodesep 28
+skinparam ranksep 36
+skinparam usecase {
+  BackgroundColor #E8F2EC
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 13
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 14
+  BorderThickness 1.6
+}
+skinparam actor {
+  BackgroundColor #F7EFE3
+  BorderColor #8A5A35
+  FontColor #2B2118
+  FontSize 14
+}
+
+title <b>Use Case Diagram — Staf / Resepsionis</b>\nSistem Informasi Reservasi Penginapan Anisa
+
+actor "Staf / Resepsionis" as Staff
+
+rectangle "Sistem Informasi Reservasi Penginapan Anisa" as Sistem {
+  usecase "Login" as LOGIN
+  usecase "Login dengan Google" as GOOGLE
+  usecase "Lupa / Reset Kata Sandi" as RESET
+  usecase "Mengelola Profil &\nKeamanan Akun" as PROFILE
+  usecase "Logout" as LOGOUT
+  usecase "Melihat Daftar Reservasi" as RLIST
+  usecase "Melihat Detail Reservasi" as RDETAIL
+  usecase "Memperbarui Status\nReservasi" as RSTATUS
+  usecase "Memantau Status\nPembayaran" as PSTATUS
+  usecase "Melihat Informasi Pelanggan" as VIEWCUST
+  usecase "Melihat Dashboard\nOperasional" as DASH
+  usecase "Melihat Laporan Pendapatan" as REPORT
+  usecase "Mengunduh Laporan\nPendapatan (CSV)" as EXPORT
+}
+
+Staff --> LOGIN
+Staff --> PROFILE
+Staff --> LOGOUT
+Staff --> RLIST
+Staff --> RDETAIL
+Staff --> RSTATUS
+Staff --> PSTATUS
+Staff --> VIEWCUST
+Staff --> DASH
+Staff --> REPORT
+Staff --> EXPORT
+
+GOOGLE .> LOGIN : <<extend>>
+RESET .> LOGIN : <<extend>>
+EXPORT .> REPORT : <<extend>>
+
+@enduml
+
+
+@startuml use-case-admin
+left to right direction
+skinparam backgroundColor #FCFCF8
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam ArrowColor #5C6B63
+skinparam ArrowThickness 1.1
+skinparam nodesep 28
+skinparam ranksep 36
+skinparam usecase {
+  BackgroundColor #E8F2EC
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 13
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 14
+  BorderThickness 1.6
+}
+skinparam actor {
+  BackgroundColor #F7EFE3
+  BorderColor #8A5A35
+  FontColor #2B2118
+  FontSize 14
+}
+
+title <b>Use Case Diagram — Admin / Pemilik</b>\nSistem Informasi Reservasi Penginapan Anisa
+
+actor "Admin / Pemilik" as Admin
+
+rectangle "Sistem Informasi Reservasi Penginapan Anisa" as Sistem {
+  usecase "Login" as LOGIN
+  usecase "Login dengan Google" as GOOGLE
+  usecase "Lupa / Reset Kata Sandi" as RESET
+  usecase "Mengelola Profil &\nKeamanan Akun" as PROFILE
+  usecase "Logout" as LOGOUT
+  usecase "Melihat Daftar Reservasi" as RLIST
+  usecase "Melihat Detail Reservasi" as RDETAIL
+  usecase "Memperbarui Status\nReservasi" as RSTATUS
+  usecase "Memantau Status\nPembayaran" as PSTATUS
+  usecase "Melihat Informasi Pelanggan" as VIEWCUST
+  usecase "Melihat Dashboard\nOperasional" as DASH
+  usecase "Melihat Laporan Pendapatan" as REPORT
+  usecase "Mengunduh Laporan\nPendapatan (CSV)" as EXPORT
+  usecase "Mengelola Data Kamar" as MROOM
+  usecase "Mengelola Data Fasilitas" as MFAC
+  usecase "Mengelola Akun Pengguna\n& Hak Akses" as MUSER
+}
+
+Admin --> LOGIN
+Admin --> PROFILE
+Admin --> LOGOUT
+Admin --> RLIST
+Admin --> RDETAIL
+Admin --> RSTATUS
+Admin --> PSTATUS
+Admin --> VIEWCUST
+Admin --> DASH
+Admin --> REPORT
+Admin --> EXPORT
+Admin --> MROOM
+Admin --> MFAC
+Admin --> MUSER
+
+GOOGLE .> LOGIN : <<extend>>
+RESET .> LOGIN : <<extend>>
+EXPORT .> REPORT : <<extend>>
+
+note bottom of Admin
+  Admin mewarisi seluruh kemampuan Staf
+  karena middleware role:staff juga
+  mengizinkan admin.
+end note
+
+@enduml

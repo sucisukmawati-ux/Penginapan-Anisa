@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Login dengan Email dan Kata Sandi</b>
+actor "Tamu" as Tamu
+participant "Fortify Login" as Fortify
+participant "User" as UserModel
+participant "Session" as Session
+database "Basis Data" as DB
+
+Tamu -> Fortify: POST /login (email, password, remember)
+Fortify -> Fortify: validasi input dan rate limiter login
+Fortify -> UserModel: cari pengguna berdasarkan email
+UserModel -> DB: SELECT users WHERE email = ?
+alt Kredensial tidak valid
+    Fortify --> Tamu: kembali dengan error autentikasi
+else Kredensial valid
+    alt Pengguna memiliki 2FA aktif dan terkonfirmasi
+        Fortify -> Session: simpan login.id pengguna
+        Fortify --> Tamu: redirect /two-factor-challenge
+    else 2FA tidak aktif
+        Fortify -> Session: regenerasi sesi
+        Fortify --> Tamu: redirect intended /dashboard
+        note over Tamu: Jika email belum terverifikasi, middleware verified mengarahkan ke /email/verify.
+    end
+end
+note over Tamu: Staf dan Admin menggunakan alur login yang sama; menu diarahkan berdasarkan role.
+@enduml

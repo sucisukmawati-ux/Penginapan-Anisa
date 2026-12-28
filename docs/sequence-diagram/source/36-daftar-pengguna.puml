@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Daftar Pengguna</b>
+actor "Admin" as Admin
+participant "UserController" as Ctrl
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: GET /admin/pengguna?q&role
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin. Non-admin mendapat 403.
+Ctrl -> Ctrl: baca q (trim) dan role dari query
+Ctrl -> UserModel: query withCount(reservations), filter pencarian dan role
+UserModel -> DB: SELECT users dengan LIKE name/email/phone dan role valid, terbaru
+DB --> UserModel: data pengguna
+UserModel --> Ctrl: paginator 20 pengguna
+Ctrl -> UserModel: hitung total, jumlah guest, staff, dan admin
+UserModel -> DB: SELECT COUNT(*) users per role
+DB --> UserModel: ringkasan jumlah pengguna
+UserModel --> Ctrl: statistik pengguna
+Ctrl --> Admin: tampilkan daftar, filter, dan ringkasan pengguna
+@enduml

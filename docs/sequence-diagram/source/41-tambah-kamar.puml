@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menambah Kamar Baru</b>
+actor "Admin" as Admin
+participant "RoomController" as Ctrl
+participant "Room" as RoomModel
+participant "Storage Publik" as Storage
+database "Basis Data" as DB
+
+Admin -> Ctrl: GET /admin/kamar/create
+Ctrl --> Admin: tampilkan form kamar (multipart, preview gambar, tanpa pilihan fasilitas)
+Admin -> Ctrl: POST /admin/kamar (data kamar, facility_ids[], image opsional)
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: validasi semua field dan facility_ids.* exists
+Ctrl -> Ctrl: tetapkan price_per_night dari Room::RATES[room_type]['overnight']
+alt Data tidak valid
+    Ctrl --> Admin: kembali dengan error validasi
+else Data valid
+    opt File image dikirim
+        Ctrl -> Storage: simpan file ke folder rooms pada disk public
+        Storage --> Ctrl: path gambar atau RuntimeException bila gagal
+    end
+    Ctrl -> RoomModel: create(data + image_url)
+    RoomModel -> DB: INSERT rooms
+    DB --> RoomModel: kamar baru
+    Ctrl -> RoomModel: facilities()->sync(facility_ids)
+    RoomModel -> DB: INSERT facility_room
+    DB --> Ctrl: relasi tersimpan
+    Ctrl --> Admin: redirect /admin/kamar dengan pesan sukses
+end
+note over Admin: Tarif menginap kamar fan mengikuti RATES (Rp250.000) dan AC Rp350.000, bukan nominal bebas dari input.
+@enduml

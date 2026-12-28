@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengubah Status Kamar</b>
+actor "Admin" as Admin
+participant "RoomController" as Ctrl
+participant "Room" as RoomModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: PATCH /admin/kamar/{room}/status (status)
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: validasi status in [available, unavailable, maintenance]
+alt Status tidak valid
+    Ctrl --> Admin: kembali dengan error validasi
+else Status valid
+    Ctrl -> RoomModel: update(status)
+    RoomModel -> DB: UPDATE rooms SET status = ?
+    DB --> RoomModel: status tersimpan
+    Ctrl --> Admin: kembali dengan pesan sukses status kamar
+end
+@enduml

@@ -352,56 +352,72 @@
                     </a>
                 </section>
 
-                <section id="testimoni" class="bg-[#eef1eb] py-8 sm:py-12">
-                    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-                        <div class="rounded-2xl bg-[#faf8f2] p-4 shadow-sm shadow-[#26332e]/5 sm:p-6">
-                            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                                <div>
-                                    <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#66736b]">Ulasan pengunjung</p>
-                                    <h2 class="mt-2 font-serif text-2xl font-medium leading-tight tracking-tight sm:text-3xl">Pengalaman para tamu.</h2>
-                                </div>
-                                <p class="max-w-sm text-xs leading-5 text-[#66736b]">Pengalaman singkat dari tamu yang pernah menginap di Penginapan Anisa.</p>
-                            </div>
+                <section id="testimoni" class="relative overflow-hidden bg-[#eef1eb] py-10 sm:py-16">
+                    <div aria-hidden="true" class="pointer-events-none absolute -left-24 top-10 size-72 rounded-full bg-[#31584a]/5 blur-3xl"></div>
+                    <div aria-hidden="true" class="pointer-events-none absolute -right-20 bottom-0 size-80 rounded-full bg-[#c28a55]/10 blur-3xl"></div>
 
+                    <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+                        <div class="rounded-3xl border border-white/60 bg-[#faf8f2] p-5 shadow-xl shadow-[#26332e]/5 sm:p-8">
                             @php
                                 $ratedTestimonials = $testimonials->whereNotNull('rating');
                                 $averageRating = $ratedTestimonials->isNotEmpty() ? $ratedTestimonials->avg('rating') : null;
                             @endphp
-                            @if ($testimonials->isNotEmpty())
-                                <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#e2e7df] bg-white px-4 py-3">
-                                    @if ($averageRating !== null)
-                                        <span class="text-3xl font-bold leading-none text-[#26332e]">{{ number_format($averageRating, 1, ',', '.') }}</span>
-                                        <div>
-                                            <p class="text-sm leading-none text-[#c28a55]" role="img" aria-label="Rata-rata {{ number_format($averageRating, 1, ',', '.') }} dari 5 bintang">
-                                                @for ($star = 1; $star <= 5; $star++)
-                                                    <span aria-hidden="true">{{ $star <= round($averageRating) ? '★' : '☆' }}</span>
-                                                @endfor
-                                            </p>
-                                            <p class="mt-1 text-[11px] text-[#66736b]">Rata-rata dari {{ $ratedTestimonials->count() }} penilaian</p>
-                                        </div>
-                                    @else
-                                        <p class="text-sm font-semibold text-[#26332e]">Belum ada rating</p>
-                                    @endif
-                                    <span class="border-l border-[#e2e7df] pl-4 text-xs text-[#66736b]">{{ $testimonials->count() }} ulasan tamu</span>
+
+                            <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:items-end">
+                                <div>
+                                    <p class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#66736b]">
+                                        <span class="h-px w-6 bg-[#c28a55]"></span>
+                                        Ulasan pengunjung
+                                    </p>
+                                    <h2 class="mt-3 font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">Pengalaman para tamu.</h2>
+                                    <p class="mt-2.5 max-w-md text-sm leading-6 text-[#66736b]">Pengalaman singkat dari tamu yang pernah menginap di Penginapan Anisa.</p>
                                 </div>
-                            @endif
+
+                                @if ($testimonials->isNotEmpty())
+                                    <div class="flex items-center justify-between gap-4 rounded-2xl border border-[#e2e7df] bg-white p-4 shadow-sm shadow-[#26332e]/5">
+                                        @if ($averageRating !== null)
+                                            <div class="flex items-center gap-3">
+                                                <span class="font-serif text-4xl font-semibold leading-none text-[#26332e]">{{ number_format($averageRating, 1, ',', '.') }}</span>
+                                                <div>
+                                                    <p class="flex items-center gap-0.5 text-base leading-none" role="img" aria-label="Rata-rata {{ number_format($averageRating, 1, ',', '.') }} dari 5 bintang">
+                                                        @for ($star = 1; $star <= 5; $star++)
+                                                            <span aria-hidden="true" class="{{ $star <= round($averageRating) ? 'testimonial-star-filled' : 'text-[#d9dcd4]' }}">{{ $star <= round($averageRating) ? '★' : '☆' }}</span>
+                                                        @endfor
+                                                    </p>
+                                                    <p class="mt-1.5 text-[11px] text-[#66736b]">Rata-rata dari {{ $ratedTestimonials->count() }} penilaian</p>
+                                                </div>
+                                            </div>
+                                        @else
+                                            <p class="text-sm font-semibold text-[#26332e]">Belum ada rating</p>
+                                        @endif
+                                        <span class="shrink-0 rounded-full bg-[#f1f4ef] px-3 py-1.5 text-[11px] font-semibold text-[#31584a]">{{ $testimonials->count() }} ulasan tamu</span>
+                                    </div>
+                                @endif
+                            </div>
 
                             <details data-testimonial-form class="group mt-5 border-t border-[#e2e7df] pt-4" @if ($errors->any() || session()->has('success')) open @endif>
-                                <summary class="flex min-h-10 w-fit cursor-pointer list-none items-center justify-center gap-2 rounded-lg bg-[#31584a] px-4 text-xs font-semibold text-white transition hover:bg-[#26332e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26332e] [&::-webkit-details-marker]:hidden">
-                                    Tulis ulasan
-                                    <span aria-hidden="true" class="text-base leading-none transition-transform group-open:rotate-45">+</span>
+                                <summary class="inline-flex min-h-9 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-[#d8ddd5] bg-white px-4 text-xs font-semibold text-[#26332e] shadow-sm transition hover:border-[#31584a] hover:bg-[#31584a] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#31584a]/35 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+                                    <svg aria-hidden="true" class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 4.5a2.12 2.12 0 0 1 3 3L8.25 18.75 4.5 19.5l.75-3.75L16.5 4.5Z" />
+                                    </svg>
+                                    <span class="group-open:hidden">Tulis ulasan</span>
+                                    <span class="hidden group-open:inline">Tutup formulir</span>
+                                    <span aria-hidden="true" class="flex size-4 items-center justify-center rounded-full bg-[#f1f4ef] text-xs leading-none text-[#31584a] transition-transform duration-200 group-open:rotate-45 group-open:bg-white/20 group-open:text-white">+</span>
                                 </summary>
-                                <div class="mt-4 max-w-4xl rounded-xl border border-[#e2e7df] bg-white p-4 shadow-sm sm:p-5">
+                                <div class="mt-3 max-w-3xl rounded-2xl border border-[#e2e7df] bg-white p-4 shadow-sm shadow-[#26332e]/5 sm:p-5">
                                     @if (session('success'))
-                                        <div role="status" class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800">
+                                        <div role="status" class="mb-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
+                                            <svg aria-hidden="true" class="mt-0.5 size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                                            </svg>
                                             {{ session('success') }}
                                         </div>
                                     @endif
 
-                                    <form action="{{ route('testimonials.store') }}" method="POST" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_17rem]">
+                                    <form action="{{ route('testimonials.store') }}" method="POST" class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
                                         @csrf
                                         <div>
-                                            <label for="testimonial-name" class="mb-1.5 block text-xs font-semibold text-[#46554d]">Nama</label>
+                                            <label for="testimonial-name" class="mb-1 block text-[11px] font-semibold text-[#46554d]">Nama</label>
                                             <input
                                                 id="testimonial-name"
                                                 name="name"
@@ -411,17 +427,17 @@
                                                 required
                                                 autocomplete="name"
                                                 placeholder="Nama Anda"
-                                                class="min-h-10 w-full rounded-lg border border-[#d8ddd5] bg-white px-3 py-2 text-sm text-[#26332e] outline-none transition placeholder:text-[#92988f] focus:border-[#31584a] focus:ring-2 focus:ring-[#31584a]/15"
+                                                class="min-h-10 w-full rounded-xl border border-[#d8ddd5] bg-[#fdfdfb] px-3 py-1.5 text-sm text-[#26332e] outline-none transition placeholder:text-[#92988f] focus:border-[#31584a] focus:bg-white focus:ring-2 focus:ring-[#31584a]/15"
                                             />
                                             @error('name')
-                                                <p class="mt-2 text-xs text-red-700">{{ $message }}</p>
+                                                <p class="mt-1.5 text-[11px] text-red-700">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        <div>
+                                        <div class="sm:pl-2">
                                             <fieldset aria-describedby="testimonial-rating-hint">
-                                                <legend class="mb-1.5 text-xs font-semibold text-[#46554d]">Rating</legend>
-                                                <p id="testimonial-rating-hint" class="mb-1.5 text-[11px] text-[#66736b]">Pilih bintang untuk pengalaman Anda.</p>
-                                                <div class="testimonial-rating-options w-fit rounded-lg border border-[#e2e7df] bg-[#f8f9f6] px-2 py-0.5">
+                                                <legend class="mb-1 text-[11px] font-semibold text-[#46554d]">Rating <span class="font-normal text-[#8a918b]">· pilih bintang</span></legend>
+                                                <p id="testimonial-rating-hint" class="sr-only">Pilih bintang untuk pengalaman Anda.</p>
+                                                <div class="testimonial-rating-options w-fit rounded-xl border border-[#e2e7df] bg-[#f8f9f6] px-2 py-0.5">
                                                     @for ($rating = 5; $rating >= 1; $rating--)
                                                         <input
                                                             id="testimonial-rating-{{ $rating }}"
@@ -441,13 +457,13 @@
                                                 </div>
                                             </fieldset>
                                             @error('rating')
-                                                <p class="mt-2 text-xs text-red-700">{{ $message }}</p>
+                                                <p class="mt-1.5 text-[11px] text-red-700">{{ $message }}</p>
                                             @enderror
                                         </div>
                                         <div class="sm:col-span-2">
-                                            <div class="mb-1.5 flex items-center justify-between gap-3">
-                                                <label for="testimonial-content" class="block text-xs font-semibold text-[#46554d]">Ulasan Anda</label>
-                                                <span id="testimonial-content-count" class="text-[10px] text-[#66736b]">{{ mb_strlen(old('content', '')) }} / 1000 karakter</span>
+                                            <div class="mb-1 flex items-center justify-between gap-3">
+                                                <label for="testimonial-content" class="block text-[11px] font-semibold text-[#46554d]">Ulasan Anda</label>
+                                                <span id="testimonial-content-count" class="text-[10px] tabular-nums text-[#66736b]">{{ mb_strlen(old('content', '')) }} / 1000 karakter</span>
                                             </div>
                                             <textarea
                                                 id="testimonial-content"
@@ -458,61 +474,85 @@
                                                 required
                                                 placeholder="Bagaimana pengalaman Anda selama menginap?"
                                                 aria-describedby="testimonial-content-count"
-                                                class="min-h-20 w-full resize-y rounded-lg border border-[#d8ddd5] bg-white px-3 py-2 text-sm leading-5 text-[#26332e] outline-none transition placeholder:text-[#92988f] focus:border-[#31584a] focus:ring-2 focus:ring-[#31584a]/15"
+                                                class="min-h-[4.5rem] w-full resize-y rounded-xl border border-[#d8ddd5] bg-[#fdfdfb] px-3 py-2 text-sm leading-6 text-[#26332e] outline-none transition placeholder:text-[#92988f] focus:border-[#31584a] focus:bg-white focus:ring-2 focus:ring-[#31584a]/15"
                                             >{{ old('content') }}</textarea>
-                                            <p class="mt-1 text-[11px] text-[#66736b]">Ulasan Anda membantu tamu lain memilih kamar.</p>
                                             @error('content')
-                                                <p class="mt-2 text-xs text-red-700">{{ $message }}</p>
+                                                <p class="mt-1.5 text-[11px] text-red-700">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        <button type="submit" class="inline-flex min-h-10 w-fit items-center justify-center rounded-lg bg-[#31584a] px-4 text-sm font-semibold text-white transition hover:bg-[#26332e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26332e] sm:col-span-2 sm:justify-self-end">
-                                            Kirim ulasan
-                                        </button>
+                                        <div class="flex flex-col-reverse gap-2.5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                                            <p class="text-[11px] text-[#66736b]">Ulasan Anda membantu tamu lain memilih kamar.</p>
+                                            <button type="submit" class="inline-flex min-h-9 w-fit items-center justify-center gap-1.5 rounded-full bg-[#31584a] px-4 text-xs font-semibold text-white transition hover:bg-[#26332e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#31584a]/35 focus-visible:ring-offset-2">
+                                                Kirim ulasan
+                                                <svg aria-hidden="true" class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </form>
                                 </div>
                             </details>
 
-                            @if ($testimonials->count() > 1)
-                                <div class="mt-5 flex justify-end">
-                                    <button
-                                        type="button"
-                                        data-testimonial-toggle
-                                        aria-pressed="false"
-                                        aria-label="Jeda geser ulasan otomatis"
-                                        class="inline-flex min-h-9 items-center rounded-lg border border-[#d8ddd5] bg-white px-3 text-xs font-medium text-[#5d6b62] transition hover:border-[#31584a] hover:text-[#31584a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26332e]"
-                                        hidden
-                                    >Jeda otomatis</button>
+                            @if ($testimonials->isNotEmpty())
+                                <div class="mt-8 flex flex-col gap-3 border-t border-[#e2e7df] pt-6 sm:flex-row sm:items-end sm:justify-between">
+                                    <div>
+                                        <h3 class="text-sm font-bold text-[#26332e]">Cerita dari tamu</h3>
+                                        <p class="mt-0.5 text-[11px] text-[#66736b]">Geser untuk membaca ulasan lainnya.</p>
+                                    </div>
+                                    @if ($testimonials->count() > 1)
+                                        <button
+                                            type="button"
+                                            data-testimonial-toggle
+                                            aria-pressed="false"
+                                            aria-label="Jeda geser ulasan otomatis"
+                                            class="inline-flex min-h-9 w-fit items-center gap-1.5 rounded-full border border-[#d8ddd5] bg-white px-3.5 text-xs font-medium text-[#5d6b62] shadow-sm transition hover:border-[#31584a] hover:text-[#31584a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26332e]"
+                                            hidden
+                                        >Jeda otomatis</button>
+                                    @endif
                                 </div>
                             @endif
-                            <div class="testimonial-scroller mt-5 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31584a]" data-testimonial-scroller role="region" aria-label="Daftar testimoni tamu" tabindex="0">
+
+                            <div class="testimonial-scroller mt-4 overflow-x-auto pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31584a]" data-testimonial-scroller role="region" aria-label="Daftar testimoni tamu" tabindex="0">
                                 @if ($testimonials->isNotEmpty())
                                     <div class="flex w-max" data-testimonial-track>
-                                        <div class="flex w-max shrink-0 gap-3 pr-3" data-testimonial-group>
+                                        <div class="flex w-max shrink-0 gap-4 pr-4" data-testimonial-group>
                                             @foreach ($testimonials as $testimonial)
-                                                <blockquote class="flex w-[min(85vw,22rem)] shrink-0 flex-col rounded-xl border border-[#e2e7df] bg-white p-4 text-sm leading-5 text-[#4a554f] shadow-sm shadow-[#26332e]/5">
-                                                    <div class="flex items-center justify-between gap-3">
-                                                        <div class="flex min-w-0 items-center gap-2.5">
-                                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f1f4ef] text-sm font-bold uppercase text-[#31584a]" aria-hidden="true">{{ mb_strtoupper(mb_substr((string) (data_get($testimonial, 'name') ?: 'T'), 0, 1)) }}</span>
-                                                            <div class="min-w-0">
-                                                                <p class="truncate text-xs font-semibold text-[#26332e]">{{ data_get($testimonial, 'name') }}</p>
-                                                                @if (data_get($testimonial, 'created_at'))
-                                                                    <time class="text-[10px] text-[#8a918b]" datetime="{{ data_get($testimonial, 'created_at')->toDateString() }}">{{ data_get($testimonial, 'created_at')->format('d/m/Y') }}</time>
-                                                                @endif
-                                                            </div>
+                                                @php
+                                                    $testimonialRating = (int) data_get($testimonial, 'rating');
+                                                @endphp
+                                                <blockquote class="group/card relative flex w-[min(86vw,23rem)] shrink-0 flex-col overflow-hidden rounded-2xl border border-[#e2e7df] bg-white p-5 text-sm leading-6 text-[#4a554f] shadow-sm shadow-[#26332e]/5 transition duration-300 hover:-translate-y-1 hover:border-[#c8d2c8] hover:shadow-md">
+                                                    <span aria-hidden="true" class="pointer-events-none absolute -right-1 -top-4 font-serif text-[5.5rem] leading-none text-[#31584a]/10">”</span>
+                                                    <div class="relative flex items-center gap-3">
+                                                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#31584a] to-[#26332e] text-sm font-bold uppercase text-white shadow-sm" aria-hidden="true">{{ mb_strtoupper(mb_substr((string) (data_get($testimonial, 'name') ?: 'T'), 0, 1)) }}</span>
+                                                        <div class="min-w-0">
+                                                            <p class="truncate text-sm font-semibold text-[#26332e]">{{ data_get($testimonial, 'name') }}</p>
+                                                            @if (data_get($testimonial, 'created_at'))
+                                                                <time class="mt-0.5 block text-[10px] uppercase tracking-wide text-[#8a918b]" datetime="{{ data_get($testimonial, 'created_at')->toDateString() }}">{{ data_get($testimonial, 'created_at')->format('d M Y') }}</time>
+                                                            @endif
                                                         </div>
-                                                        @if (data_get($testimonial, 'rating'))
-                                                            <span class="shrink-0 rounded-md bg-[#f1f4ef] px-2 py-1 text-[10px] font-semibold text-[#31584a]" aria-label="{{ data_get($testimonial, 'rating') }} dari 5 bintang">
-                                                                {{ data_get($testimonial, 'rating') }} <span aria-hidden="true" class="text-[#c28a55]">★</span>
-                                                            </span>
-                                                        @endif
                                                     </div>
-                                                    <p class="mt-3 line-clamp-4 text-xs leading-5">“{{ data_get($testimonial, 'content') }}”</p>
+                                                    @if ($testimonialRating > 0)
+                                                        <div class="relative mt-3 flex items-center gap-0.5" role="img" aria-label="{{ $testimonialRating }} dari 5 bintang">
+                                                            @for ($star = 1; $star <= 5; $star++)
+                                                                <span aria-hidden="true" class="text-base leading-none {{ $star <= $testimonialRating ? 'testimonial-star-filled' : 'text-[#d9dcd4]' }}">{{ $star <= $testimonialRating ? '★' : '☆' }}</span>
+                                                            @endfor
+                                                        </div>
+                                                    @endif
+                                                    <p class="relative mt-3 line-clamp-4 flex-1 text-sm leading-6">“{{ data_get($testimonial, 'content') }}”</p>
                                                 </blockquote>
                                             @endforeach
                                         </div>
                                     </div>
                                 @else
-                                    <p class="w-full rounded-2xl border border-dashed border-[#c8c8bc] bg-white/70 p-5 text-sm leading-6 text-[#66736b]">Belum ada testimoni tamu. Jadilah yang pertama berbagi pengalaman menginap Anda.</p>
+                                    <div class="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#c8c8bc] bg-white/70 px-6 py-10 text-center">
+                                        <span aria-hidden="true" class="flex size-11 items-center justify-center rounded-full bg-[#f1f4ef] text-[#31584a]">
+                                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3.75h5.25M21 12c0 4.14-4.03 7.5-9 7.5-1.02 0-2-.15-2.92-.42L4.5 20.25l1.24-3.08C4.65 15.9 4 14.03 4 12c0-4.14 4.03-7.5 9-7.5s8 3.36 8 7.5Z" />
+                                            </svg>
+                                        </span>
+                                        <p class="text-sm font-semibold text-[#26332e]">Belum ada testimoni tamu.</p>
+                                        <p class="text-xs text-[#66736b]">Jadilah yang pertama berbagi pengalaman menginap Anda.</p>
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -561,18 +601,24 @@
                         </div>
                     </div>
 
-                    <div class="flex min-h-[420px] flex-col bg-[#26332e]">
-                        <div class="flex h-[180px] justify-end overflow-hidden sm:h-[220px]">
+                    <div class="flex min-h-[420px] flex-col bg-[#26332e] px-5 pt-5 sm:px-8 sm:pt-8 lg:px-12 lg:pt-12">
+                        <div class="group relative h-[220px] overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-xl sm:h-[260px] lg:h-[300px]">
                             <img
-                                src="{{ asset('images/halaman1.jpeg') }}"
-                                alt="Suasana kamar dan ruang istirahat Penginapan Anisa"
-                                class="h-full w-[72%] object-cover"
+                                src="{{ asset('images/fotodepan.jpg') }}"
+                                alt="Teras Penginapan Anisa saat senja"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover object-[center_55%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                             />
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101916]/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-x-5 bottom-4 sm:inset-x-6 sm:bottom-5">
+                                <p class="text-[9px] font-medium uppercase tracking-[0.2em] text-white/75">Suasana Penginapan</p>
+                                <p class="mt-1 text-sm font-medium text-white sm:text-base">Penginapan Anisa</p>
+                            </div>
                         </div>
-                        <div class="flex flex-1 items-end px-5 pb-8 sm:px-8 lg:px-12 lg:pb-10">
+                        <div class="flex flex-1 items-end pb-8 lg:pb-10">
                             <div class="w-full">
-                                <p class="font-sans text-3xl font-bold leading-none tracking-tight sm:text-4xl lg:text-5xl">Penginapan Anisa</p>
-                                <div class="mt-10 flex items-center justify-between border-t border-white/10 pt-5 text-[9px] uppercase tracking-[0.14em] text-white/40">
+                                <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.14em] text-white/40 sm:text-xs">
                                     <span>© {{ date('Y') }} Penginapan Anisa</span>
                                     <a href="{{ route('home') }}" class="font-bold tracking-[0.18em] text-white/70">ANISA</a>
                                 </div>

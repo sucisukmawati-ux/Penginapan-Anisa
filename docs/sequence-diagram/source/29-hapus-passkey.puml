@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menghapus Passkey</b>
+actor "Tamu" as Tamu
+participant "Livewire Keamanan" as Security
+participant "DeletePasskey" as Delete
+participant "Passkey" as PasskeyModel
+database "Basis Data" as DB
+
+Tamu -> Security: klik hapus pada salah satu passkey
+Security -> PasskeyModel: cari passkey milik pengguna
+PasskeyModel -> DB: SELECT passkeys WHERE id = ? AND user_id = ?
+alt Passkey tidak ditemukan
+    Security --> Tamu: error
+else Passkey ditemukan
+    Security --> Tamu: tampilkan modal konfirmasi berisi nama passkey
+    Tamu -> Security: klik Remove passkey
+    Security -> PasskeyModel: ambil ulang passkey milik pengguna
+    Security -> Delete: hapus passkey pengguna
+    Delete -> PasskeyModel: delete()
+    PasskeyModel -> DB: DELETE passkeys
+    DB --> PasskeyModel: passkey terhapus
+    Security -> Security: tutup modal dan loadPasskeys()
+    Security --> Tamu: daftar passkey terbaru tanpa passkey tersebut
+end
+note over Tamu,Security: Hapus passkey dilakukan dari halaman keamanan; endpoint DELETE /user/passkeys/{passkey} juga tersedia.
+@enduml

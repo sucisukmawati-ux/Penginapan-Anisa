@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Membayar Reservasi melalui Midtrans</b>
+actor "Tamu" as Tamu
+participant "PaymentController" as Ctrl
+participant "Reservation" as Reservation
+participant "Payment" as Payment
+participant "MidtransService" as MidtransSvc
+participant "Midtrans Snap" as Midtrans
+database "Basis Data" as DB
+
+Tamu -> Ctrl: POST /reservasi/{reservation}/checkout
+Ctrl -> Ctrl: periksa akses pemilik, Admin, atau Staf
+alt Akses ditolak
+    Ctrl --> Tamu: HTTP 403
+else Akses diizinkan
+    alt Reservasi sudah cancelled atau payment_status sudah paid
+        Ctrl --> Tamu: HTTP 409
+    else Dapat diproses
+        alt MIDTRANS_SERVER_KEY belum dikonfigurasi
+            Ctrl --> Tamu: redirect detail reservasi dengan pesan konfigurasi
+        else Konfigurasi tersedia
+            Ctrl -> Reservation: ambil payment terakhir
+            Ctrl -> Ctrl: cek payment pending dan midtrans_response.redirect_url
+            alt URL pembayaran lama masih tersedia
+                Ctrl --> Tamu: redirect ke URL Midtrans lama
+            else Perlu membuat transaksi baru
+                Ctrl -> Ctrl: buat order_id = INV-{id}-{10 karakter acak}
+                Ctrl -> MidtransSvc: createTransaction(payload order, item, customer, finish callback)
+                MidtransSvc -> Midtrans: POST Snap /snap/v1/transactions dengan Basic Auth
+                alt Gagal koneksi atau Midtrans menolak
+                    Midtrans --> MidtransSvc: error
+                    MidtransSvc --> Ctrl: ConnectionException/RequestException
+                    Ctrl -> Ctrl: Log::error(order_id, exception)
+                    Ctrl --> Tamu: redirect detail dengan pesan gagal Midtrans
+                else Transaksi berhasil
+                    Midtrans --> MidtransSvc: token dan redirect_url
+                    MidtransSvc --> Ctrl: order_id, amount, redirect_url, midtrans_response
+                    Ctrl -> Ctrl: mulai DB::transaction
+                    Ctrl -> Reservation: lock dan update midtrans_order_id
+                    Reservation -> DB: UPDATE reservations
+                    Ctrl -> Payment: lock/update atau create dengan order_id, amount, status=pending
+                    Payment -> DB: INSERT/UPDATE payments
+                    DB --> Ctrl: commit transaksi
+                    Ctrl --> Tamu: redirect ke redirect_url Midtrans
+                end
+            end
+        end
+    end
+end
+@enduml

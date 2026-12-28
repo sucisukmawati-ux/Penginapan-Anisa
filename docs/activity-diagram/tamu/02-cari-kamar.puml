@@ -1,0 +1,61 @@
+@startuml
+title Daftar dan Pencarian Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman cari kamar;
+|#F3F4F6|Sistem|
+:Memvalidasi filter tipe kamar, durasi, waktu mulai, jumlah malam, jumlah tamu, dan jumlah kamar;
+if (Filter valid?) then (Ya)
+  :Mengambil kamar berstatus tersedia;
+  :Menerapkan filter tipe kamar dan kapasitas jika diisi;
+  if (Waktu mulai diisi?) then (Ya)
+    :Menghitung rentang waktu sewa;
+    :Mengambil reservasi yang bertabrakan;
+    :Mengecualikan kamar yang tidak tersedia;
+  else (Tidak)
+    :Menggunakan seluruh kamar tersedia;
+  endif
+  :Menampilkan daftar kamar dan tarif sesuai durasi;
+  if (Ada kamar ditemukan?) then (Ya)
+    |#EAF3FB|Tamu|
+    :Memilih kamar;
+    |#F3F4F6|Sistem|
+    :Membuka halaman detail kamar;
+  else (Tidak)
+    :Menampilkan pesan kamar tidak tersedia;
+    |#EAF3FB|Tamu|
+    :Mengubah filter atau menghapus filter;
+    |#F3F4F6|Sistem|
+    :Memuat ulang daftar kamar;
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan filter;
+endif
+stop
+@enduml

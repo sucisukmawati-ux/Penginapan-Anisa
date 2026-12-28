@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Laporan Pendapatan</b>
+actor "Staf" as Staf
+participant "RevenueReportController" as Ctrl
+participant "RevenueReportService" as Service
+participant "Payment" as Payment
+database "Basis Data" as DB
+
+Staf -> Ctrl: GET /admin/laporan-pendapatan?from_date&to_date&group_by
+note over Staf,Ctrl: Middleware auth, verified, dan role:staff. Admin juga berwenang.
+Ctrl -> Ctrl: validasi format tanggal dan group_by in [day, month]
+alt Filter tidak valid
+    Ctrl --> Staf: kembali dengan error validasi
+else Filter valid
+    Ctrl -> Ctrl: from_date default awal bulan, to_date default hari ini, group_by default day
+    alt from_date > to_date
+        Ctrl --> Staf: error validasi to_date harus sama atau sesudah from_date
+    else Rentang tanggal valid
+        Ctrl -> Service: summarize(from startOfDay, to endOfDay, grouping)
+        Service -> Payment: ambil payment status paid pada rentang updated_at
+        Payment -> DB: SELECT amount, updated_at FROM payments WHERE status='paid'
+        DB --> Payment: daftar pembayaran lunas
+        Payment --> Service: koleksi payment
+        Service -> Service: kelompokkan per Y-m-d atau Y-m, hitung count dan total, urutkan periode
+        Service --> Ctrl: rows periode, jumlah pembayaran, total
+        Ctrl -> Ctrl: total = jumlah total rows, paymentCount = jumlah payment_count
+        Ctrl --> Staf: tampilkan laporan dan tombol Unduh CSV
+    end
+end
+@enduml

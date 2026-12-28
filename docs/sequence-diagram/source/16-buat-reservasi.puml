@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Membuat Reservasi Kamar</b>
+actor "Tamu" as Tamu
+participant "ReservationController" as Ctrl
+participant "RoomAvailability" as Availability
+participant "Room" as RoomModel
+participant "Reservation" as Reservation
+participant "Payment" as Payment
+participant "WhatsAppService" as WhatsApp
+database "Basis Data" as DB
+
+Tamu -> Ctrl: POST /reservasi (room_id, guest, durasi, start_at, nights, notes)
+note over Tamu,Ctrl: Middleware auth dan verified wajib dilalui.
+Ctrl -> Ctrl: validasi room_id, guest_name/phone, duration_type, start_at, nights, notes
+alt Data tidak valid
+    Ctrl --> Tamu: kembali dengan error validasi
+else Data valid
+    Ctrl -> Ctrl: gunakan guest_name/phone atau fallback data akun
+    Ctrl -> Availability: bookingWindow(start_at, duration_type, nights)
+    Availability --> Ctrl: start_at dan end_at (aturan 3 jam/setengah hari/menginap)
+    alt Waktu mulai sudah lewat
+        Ctrl --> Tamu: error validasi start_at
+    else Waktu valid
+        Ctrl -> Ctrl: mulai DB::transaction
+        Ctrl -> RoomModel: lockForUpdate dan cari room_id
+        RoomModel -> DB: SELECT rooms FOR UPDATE
+        alt Kamar tidak ditemukan atau status bukan available
+            Ctrl -> Ctrl: rollback dan error room_id
+            Ctrl --> Tamu: kembali dengan error kamar tidak tersedia
+        else Kamar tersedia
+            Ctrl -> Availability: hasConflict(room, start_at, end_at)
+            Availability -> Reservation: cari reservasi non-cancelled/checked_out yang beririsan
+            Reservation -> DB: SELECT reservations
+            DB --> Reservation: jadwal terkait
+            Reservation --> Availability: hasil pemeriksaan
+            alt Jadwal bentrok
+                Availability --> Ctrl: true
+                Ctrl -> Ctrl: rollback dan error start_at
+                Ctrl --> Tamu: kembali dengan error jadwal bentrok
+            else Jadwal aman
+                Availability --> Ctrl: false
+                Ctrl -> Ctrl: total = rateFor(durasi) x (overnight ? nights : 1)
+                Ctrl -> Reservation: create(status=confirmed, payment_status=pending, ...)
+                Reservation -> DB: INSERT reservations
+                Ctrl -> Payment: create(user_id, amount, status=pending)
+                Payment -> DB: INSERT payments
+                DB --> Ctrl: commit transaksi
+                Ctrl -> WhatsApp: send(phone, pesan konfirmasi reservasi)
+                WhatsApp --> Ctrl: hasil status queued (belum panggilan eksternal)
+                Ctrl --> Tamu: redirect /reservasi/{id} dengan pesan sukses
+            end
+        end
+    end
+end
+@enduml

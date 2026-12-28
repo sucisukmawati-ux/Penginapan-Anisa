@@ -18,7 +18,16 @@ class FacilityController extends Controller
             ->orderBy('name')
             ->paginate(20);
 
-        return view('admin.facilities.index', compact('facilities'));
+        $totalFacilities = Facility::query()->count();
+        $usedFacilities = Facility::query()->has('rooms')->count();
+        $unusedFacilities = $totalFacilities - $usedFacilities;
+
+        return view('admin.facilities.index', compact(
+            'facilities',
+            'totalFacilities',
+            'unusedFacilities',
+            'usedFacilities',
+        ));
     }
 
     public function create(): View

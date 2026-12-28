@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Beranda Penginapan</b>
+actor "Tamu" as Tamu
+participant "LandingController" as Landing
+participant "Testimonial" as Testimonial
+participant "Room" as RoomModel
+database "Basis Data" as DB
+
+Tamu -> Landing: GET / (halaman beranda)
+Landing -> Testimonial: cek tabel dan ambil testimoni terbaru
+alt Tabel testimonials tersedia
+    Testimonial -> DB: SELECT testimonials ORDER BY created_at DESC
+    DB --> Testimonial: daftar testimoni
+    Testimonial --> Landing: daftar testimoni
+else Tabel testimonials belum tersedia
+    Testimonial --> Landing: koleksi kosong
+end
+Landing -> RoomModel: hitung kamar tersedia per tipe
+RoomModel -> DB: SELECT room_type, COUNT(*) WHERE status = available
+DB --> RoomModel: jumlah kamar fan dan ac
+Landing -> RoomModel: ambil gambar unggulan per tipe
+RoomModel -> DB: SELECT room_type, image_url
+DB --> RoomModel: sampel image_url
+Landing -> Landing: susun tarif fan/ac (3 jam, setengah hari, menginap)
+Landing --> Tamu: tampilkan beranda, testimoni, jumlah kamar, dan tarif
+note over Tamu: Tamu dapat memilih cari kamar atau mengisi formulir testimoni.
+@enduml

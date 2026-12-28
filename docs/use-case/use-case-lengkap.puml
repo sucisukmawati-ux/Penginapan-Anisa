@@ -1,0 +1,159 @@
+@startuml use-case-lengkap
+' ============================================================
+' Use Case Diagram Lengkap
+' Sistem Informasi Reservasi Penginapan Anisa
+' Sumber analisis (read-only):
+'   routes/web.php, routes/settings.php
+'   app/Http/Controllers/*, app/Http/Controllers/Admin/*
+'   app/Http/Middleware/EnsureUserHasRole.php
+'   app/Models/*, app/Services/*
+'   resources/views/*, tests/Feature/*
+' ============================================================
+left to right direction
+
+skinparam backgroundColor #FCFCF8
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam actorStyle awesome
+skinparam ArrowColor #5C6B63
+skinparam ArrowThickness 1.1
+skinparam nodesep 28
+skinparam ranksep 36
+skinparam usecase {
+  BackgroundColor #E8F2EC
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 13
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D50
+  FontColor #1F2A24
+  FontSize 14
+  BorderThickness 1.6
+}
+skinparam actor {
+  BackgroundColor #F7EFE3
+  BorderColor #8A5A35
+  FontColor #2B2118
+  FontSize 14
+}
+
+title <b>Use Case Diagram Lengkap</b>\nSistem Informasi Reservasi Penginapan Anisa
+
+actor "Tamu" as Tamu
+actor "Staf / Resepsionis" as Staff
+actor "Admin / Pemilik" as Admin
+actor "Midtrans" as Midtrans <<external>>
+
+' Admin mewarisi seluruh kemampuan Staf karena middleware role:staff
+' juga mengizinkan admin.
+Admin --|> Staff
+
+rectangle "Sistem Informasi Reservasi Penginapan Anisa\nBerbasis Web Terintegrasi Midtrans & WhatsApp API" as Sistem {
+
+  rectangle "Master Data Admin" as G1 {
+    usecase "Mengelola Data Kamar" as MROOM
+    usecase "Mengelola Data Fasilitas" as MFAC
+    usecase "Mengelola Akun Pengguna\n& Hak Akses" as MUSER
+  }
+
+  rectangle "Autentikasi & Akun" as G2 {
+    usecase "Registrasi Akun" as REG
+    usecase "Login" as LOGIN
+    usecase "Login dengan Google" as GOOGLE
+    usecase "Lupa / Reset Kata Sandi" as RESET
+    usecase "Verifikasi Email" as VERIFY
+    usecase "Mengelola Profil &\nKeamanan Akun" as PROFILE
+    usecase "Logout" as LOGOUT
+  }
+
+  rectangle "Informasi & Reservasi Tamu" as G3 {
+    usecase "Melihat Informasi\nPenginapan" as INFO
+    usecase "Mencari Ketersediaan\nKamar" as SEARCH
+    usecase "Melihat Daftar Kamar" as LIST
+    usecase "Melihat Detail Kamar" as DETAIL
+    usecase "Melakukan Reservasi\n(Cek Ketersediaan)" as BOOK
+    usecase "Melihat Riwayat &\nStatus Reservasi" as HISTORY
+    usecase "Membatalkan Reservasi" as CANCEL
+    usecase "Melihat Detail\nReservasi Saya" as RDETAIL
+    usecase "Notifikasi Reservasi\nvia WhatsApp" as WANOTIF
+    usecase "Mengirim Testimoni" as TESTI
+  }
+
+  rectangle "Pembayaran" as G4 {
+    usecase "Melakukan Pembayaran\nvia Midtrans" as PAY
+    usecase "Melihat / Memantau\nStatus Pembayaran" as PSTATUS
+    usecase "Menerima Notifikasi\nPembayaran (Webhook)" as NOTIF
+    usecase "Memperbarui Status\nPembayaran Otomatis" as UPDATE
+  }
+
+  rectangle "Operasional Staf" as G5 {
+    usecase "Melihat Daftar Reservasi" as RLIST
+    usecase "Melihat Detail Reservasi" as RDETAIL_STAFF
+    usecase "Memperbarui Status\nReservasi" as RSTATUS
+    usecase "Melihat Informasi Pelanggan" as VIEWCUST
+    usecase "Melihat Dashboard\nOperasional" as DASH
+    usecase "Melihat Laporan Pendapatan" as REPORT
+    usecase "Mengunduh Laporan\nPendapatan (CSV)" as EXPORT
+  }
+}
+
+G1 -[hidden]-> G2
+G2 -[hidden]-> G3
+G3 -[hidden]-> G4
+G4 -[hidden]-> G5
+
+' ---------- Asosiasi TAMU ----------
+Tamu --> REG
+Tamu --> LOGIN
+Tamu --> PROFILE
+Tamu --> LOGOUT
+Tamu --> INFO
+Tamu --> SEARCH
+Tamu --> LIST
+Tamu --> DETAIL
+Tamu --> BOOK
+Tamu --> HISTORY
+Tamu --> CANCEL
+Tamu --> RDETAIL
+Tamu --> PAY
+Tamu --> PSTATUS
+Tamu --> TESTI
+
+' ---------- Asosiasi STAF / RESEPSIONIS ----------
+LOGIN --> Staff
+PROFILE --> Staff
+LOGOUT --> Staff
+PSTATUS --> Staff
+RLIST --> Staff
+RDETAIL_STAFF --> Staff
+RSTATUS --> Staff
+VIEWCUST --> Staff
+DASH --> Staff
+REPORT --> Staff
+EXPORT --> Staff
+
+' ---------- Asosiasi ADMIN / PEMILIK ----------
+Admin --> MROOM
+Admin --> MFAC
+Admin --> MUSER
+
+' ---------- Asosiasi aktor eksternal ----------
+PAY --> Midtrans
+NOTIF --> Midtrans
+
+' ---------- Relasi include / extend ----------
+GOOGLE .> LOGIN : <<extend>>
+RESET .> LOGIN : <<extend>>
+REG ..> VERIFY : <<include>>
+SEARCH .> LIST : <<extend>>
+DETAIL ..> INFO : <<include>>
+BOOK ..> WANOTIF : <<include>>
+NOTIF ..> UPDATE : <<include>>
+EXPORT .> REPORT : <<extend>>
+
+@enduml

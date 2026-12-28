@@ -1,0 +1,49 @@
+@startuml
+title Reset Kata Sandi
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka tautan reset dari email;
+|#F3F4F6|Sistem|
+:Menampilkan form email, password baru, dan konfirmasi password;
+|#EAF3FB|Tamu|
+:Mengisi data password baru;
+|#F3F4F6|Sistem|
+:Memvalidasi token, email, dan password;
+if (Token dan email valid?) then (Ya)
+  if (Password valid?) then (Ya)
+    :Memperbarui password pengguna;
+    :Mengarahkan ke halaman login dengan status sukses;
+  else (Tidak)
+    :Menampilkan kesalahan validasi password;
+  endif
+else (Tidak)
+  :Menampilkan kesalahan token tidak valid;
+endif
+stop
+@enduml

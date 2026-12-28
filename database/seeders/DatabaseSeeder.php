@@ -77,6 +77,7 @@ class DatabaseSeeder extends Seeder
         for ($number = 1; $number <= 28; $number++) {
             $roomType = $number <= 6 ? Room::TYPE_AC : Room::TYPE_FAN;
             $roomNumber = $roomType === Room::TYPE_AC ? $number : $number - 6;
+            $floor = $roomNumber <= 4 ? Room::FLOOR_DOWN : Room::FLOOR_UP;
             $slug = sprintf('kamar-%02d', $number);
             $room = Room::query()->where('slug', $slug)->first();
 
@@ -88,10 +89,11 @@ class DatabaseSeeder extends Seeder
             $room->fill([
                 'name' => sprintf($roomType === Room::TYPE_AC ? 'Kamar AC %02d' : 'Kamar Kipas Angin %02d', $roomNumber),
                 'slug' => $slug,
-                'description' => 'Kamar berukuran sama dengan fasilitas '.($roomType === Room::TYPE_AC ? 'AC' : 'kipas angin').'.',
+                'description' => 'Kamar berukuran sama dengan fasilitas '.($roomType === Room::TYPE_AC ? 'AC' : 'kipas angin').'. Berada di '.mb_strtolower(Room::FLOORS[$floor]).'.',
                 'room_type' => $roomType,
                 'price_per_night' => Room::RATES[$roomType]['overnight'],
                 'capacity' => 2,
+                'floor' => $floor,
                 'status' => 'available',
                 'image_url' => $roomType === Room::TYPE_AC
                     ? 'images/kamarAC'.$roomNumber.'.jpg'

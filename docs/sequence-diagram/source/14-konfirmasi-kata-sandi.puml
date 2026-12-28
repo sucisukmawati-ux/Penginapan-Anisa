@@ -1,0 +1,65 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Konfirmasi Kata Sandi untuk Area Aman</b>
+actor "Tamu" as Tamu
+participant "Browser + Passkeys.js" as Browser
+participant "ConfirmablePasswordController" as PasswordCtrl
+participant "PasskeyConfirmationController" as PasskeyCtrl
+participant "VerifyPasskey" as Verify
+participant "Session" as Session
+
+Tamu -> PasswordCtrl: GET /user/confirm-password (diarahkan middleware password.confirm)
+PasswordCtrl --> Tamu: tampilkan pilihan konfirmasi password atau passkey
+alt Konfirmasi dengan kata sandi
+    Tamu -> PasswordCtrl: POST /user/confirm-password (password)
+    PasswordCtrl -> PasswordCtrl: ConfirmPassword memeriksa kredensial pengguna
+    alt Kata sandi benar
+        PasswordCtrl -> Session: simpan auth.password_confirmed_at
+        PasswordCtrl --> Tamu: redirect ke halaman yang dituju
+    else Kata sandi salah
+        PasswordCtrl --> Tamu: kembali dengan error password
+    end
+else Konfirmasi dengan passkey
+    Tamu -> Browser: klik "Confirm with passkey"
+    Browser -> PasskeyCtrl: GET /passkeys/confirm/options
+    PasskeyCtrl -> PasskeyCtrl: GenerateVerificationOptions dan simpan opsi di session
+    PasskeyCtrl --> Browser: opsi WebAuthn
+    Browser -> Tamu: minta verifikasi authenticator
+    Tamu --> Browser: setujui
+    Browser -> PasskeyCtrl: POST /passkeys/confirm (credential)
+    PasskeyCtrl -> Verify: VerifyPasskey(credential, opsi, pengguna)
+    alt Passkey valid
+        Verify --> PasskeyCtrl: passkey terverifikasi
+        PasskeyCtrl -> Session: passwordConfirmed()
+        PasskeyCtrl --> Browser: sukses
+        Browser -> Browser: Livewire.navigate ke response.redirect atau /dashboard
+        Browser --> Tamu: tampilkan halaman yang dituju
+    else Passkey tidak valid
+        Verify --> PasskeyCtrl: error verifikasi
+        PasskeyCtrl --> Browser: tampilkan error
+    end
+end
+@enduml

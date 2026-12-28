@@ -1,0 +1,60 @@
+@startuml
+title Dashboard Staf / Resepsionis
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Membuka dashboard;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan role;
+if (Staf atau admin?) then (Ya)
+  :Memvalidasi filter dari tanggal, sampai tanggal, dan pengelompokan;
+  if (Filter valid?) then (Ya)
+    :Menghitung pendapatan dari pembayaran lunas;
+    :Menghitung kamar tersedia, check-in hari ini, reservasi menunggu, dan reservasi bulan ini;
+    :Memuat lima reservasi terbaru;
+    :Menampilkan ringkasan operasional dan laporan pendapatan;
+    |#EAF3FB|Staf|
+    :Memilih aksi dashboard;
+    |#F3F4F6|Sistem|
+    if (Mengubah filter laporan?) then (Ya)
+      :Memuat ulang laporan sesuai periode;
+    else (Tidak)
+      if (Mengunduh CSV?) then (Ya)
+        :Memproses unduhan laporan;
+      else (Tidak)
+        :Membuka daftar reservasi;
+      endif
+    endif
+  else (Tidak)
+    :Menampilkan pesan tanggal akhir harus setelah tanggal awal;
+  endif
+else (Tidak)
+  :Mengalihkan ke halaman daftar kamar;
+endif
+stop
+@enduml

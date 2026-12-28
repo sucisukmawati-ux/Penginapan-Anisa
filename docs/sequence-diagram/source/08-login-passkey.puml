@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Login dengan Passkey</b>
+actor "Tamu" as Tamu
+participant "Browser + Passkeys.js" as Browser
+participant "PasskeyLoginController" as Ctrl
+participant "VerifyPasskey" as Verify
+participant "Passkey" as PasskeyModel
+database "Basis Data" as DB
+
+Tamu -> Browser: klik "Masuk dengan passkey"
+Browser -> Ctrl: GET /passkeys/login/options
+Ctrl -> Ctrl: GenerateVerificationOptions dan simpan opsi di session
+Ctrl --> Browser: opsi WebAuthn
+Browser -> Tamu: minta verifikasi authenticator (biometrik/PIN)
+Tamu --> Browser: setujui
+Browser -> Ctrl: POST /passkeys/login (credential)
+Ctrl -> Verify: VerifyPasskey(credential, opsi)
+Verify -> PasskeyModel: cari passkey berdasarkan credential_id dengan lock
+PasskeyModel -> DB: SELECT passkeys
+alt Credential atau passkey tidak valid
+    DB --> PasskeyModel: tidak ditemukan / gagal validasi
+    Verify --> Ctrl: InvalidPasskeyException
+    Ctrl --> Browser: tampilkan error passkey
+else Credential valid
+    DB --> PasskeyModel: data passkey dan user
+    Verify -> PasskeyModel: perbarui credential, signature counter, last_used_at
+    PasskeyModel -> DB: UPDATE passkeys
+    Verify -> Verify: dispatch event PasskeyVerified
+    Verify --> Ctrl: passkey dan pengguna
+    Ctrl -> Ctrl: cek Passkeys::allowsLogin(request, passkey)
+    alt Login tidak diizinkan
+        Ctrl --> Browser: tampilkan error login
+    else Login diizinkan
+        Ctrl -> Ctrl: login pengguna dan regenerasi session
+        Ctrl --> Browser: redirect /dashboard
+        Browser --> Tamu: tampilkan dashboard
+    end
+end
+note over Browser: Pembatalan prompt authenticator oleh Tamu diabaikan tanpa menampilkan error.
+@enduml

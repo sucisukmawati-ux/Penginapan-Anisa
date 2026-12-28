@@ -50,7 +50,7 @@
                 <flux:button
                     variant="outline"
                     icon="finger-print"
-                    class="w-full"
+                    class="auth-passkey-button w-full"
                     x-on:click="verify()"
                     x-bind:disabled="loading"
                 >

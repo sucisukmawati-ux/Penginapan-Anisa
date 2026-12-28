@@ -14,50 +14,50 @@
                     </span>
                 </div>
 
-                <section class="flex h-full flex-col rounded-2xl border border-[#e2e7df] bg-white p-4 shadow-sm shadow-[#26332e]/5 sm:rounded-3xl sm:p-5">
+                <section class="flex h-full flex-col gap-5 rounded-2xl border border-neutral-200 bg-white p-4 sm:rounded-3xl sm:p-5">
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#a76f54]">Penginapan Anisa · Kamar</p>
-                            <h1 class="mt-1 font-serif text-2xl font-semibold leading-tight text-[#26332e] sm:text-3xl">{{ $room->name }}</h1>
+                            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">Penginapan Anisa · {{ $room->floorLabel() }}</p>
+                            <h1 class="mt-1 font-serif text-2xl font-semibold leading-tight text-neutral-900 sm:text-3xl">{{ $room->name }}</h1>
                         </div>
-                        <span class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-200">
+                        <span class="shrink-0 rounded-full border border-neutral-300 px-3 py-1 text-xs font-semibold text-neutral-700">
                             {{ $room->status === 'available' ? 'Tersedia' : ucfirst($room->status) }}
                         </span>
                     </div>
 
-                    <p class="mt-3 max-w-2xl text-sm leading-6 text-[#66736b]">
+                    <p class="rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm leading-6 text-neutral-600">
                         {{ $room->description }}
                     </p>
 
-                    <div class="mt-4 grid gap-4 md:grid-cols-2">
-                        <div class="border-t border-[#e6e9e2] pt-3">
-                            <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#66736b]">Tarif kamar</h2>
-                            <dl class="mt-2 divide-y divide-[#e2e7df] rounded-xl bg-[#f6f7f3] px-3">
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <section aria-labelledby="room-rates-heading" class="rounded-xl border border-neutral-200 p-3 sm:p-4">
+                            <h2 id="room-rates-heading" class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">Tarif kamar</h2>
+                            <dl class="mt-3 divide-y divide-neutral-200">
                                 @foreach (['three_hours' => '3 jam', 'half_day' => 'Setengah hari (12 jam)', 'overnight' => 'Menginap (per malam)'] as $duration => $label)
-                                    <div class="flex items-center justify-between gap-3 py-2 text-sm">
-                                        <dt class="text-[#66736b]">{{ $label }}</dt>
-                                        <dd class="font-semibold text-[#26332e]">Rp {{ number_format($room->rateFor($duration), 0, ',', '.') }}</dd>
+                                    <div class="flex items-center justify-between gap-3 py-3 text-sm first:pt-0 last:pb-0">
+                                        <dt class="text-neutral-600">{{ $label }}</dt>
+                                        <dd class="font-semibold text-neutral-900">Rp {{ number_format($room->rateFor($duration), 0, ',', '.') }}</dd>
                                     </div>
                                 @endforeach
                             </dl>
-                        </div>
+                        </section>
 
-                        <section aria-labelledby="room-schedule-heading" class="rounded-xl border border-amber-200 bg-amber-50 p-2.5">
-                            <h2 id="room-schedule-heading" class="text-sm font-semibold text-amber-950">Jadwal kamar yang sudah dipesan</h2>
+                        <section aria-labelledby="room-schedule-heading" class="rounded-xl border border-neutral-200 p-3 sm:p-4">
+                            <h2 id="room-schedule-heading" class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">Jadwal kamar yang sudah dipesan</h2>
                             @if (count($reservedWindows))
-                                <ul class="mt-1.5 space-y-1.5 text-sm text-amber-900">
+                                <ul class="mt-3 space-y-2 text-sm text-neutral-700">
                                     @foreach ($reservedWindows as $window)
-                                        <li class="rounded-lg bg-white/70 px-2.5 py-1.5">
-                                            <span class="font-semibold">{{ $window['start_at']->format('d/m/Y') }}</span>
-                                            <span class="block text-xs">
+                                        <li class="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2">
+                                            <span class="font-semibold text-neutral-900">{{ $window['start_at']->format('d/m/Y') }}</span>
+                                            <span class="mt-0.5 block text-xs text-neutral-600">
                                                 {{ $window['start_at']->format('H:i') }} – {{ $window['end_at']->format('d/m/Y H:i') }}
                                             </span>
                                         </li>
                                     @endforeach
                                 </ul>
-                                <p class="mt-1.5 text-xs leading-4 text-amber-900">Silakan pilih waktu di luar jadwal tersebut. Ketersediaan akan diperiksa kembali saat Anda memesan.</p>
+                                <p class="mt-3 text-xs leading-5 text-neutral-500">Silakan pilih waktu di luar jadwal tersebut. Ketersediaan akan diperiksa kembali saat Anda memesan.</p>
                             @else
-                                <p class="mt-1 text-sm text-amber-900">Belum ada jadwal pemesanan mendatang untuk kamar ini.</p>
+                                <p class="mt-3 rounded-lg bg-neutral-50 p-3 text-sm leading-5 text-neutral-600">Belum ada jadwal pemesanan mendatang untuk kamar ini.</p>
                             @endif
                         </section>
                     </div>

@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menambahkan Passkey</b>
+actor "Tamu" as Tamu
+participant "Browser + Passkeys.js" as Browser
+participant "Livewire Keamanan" as Security
+participant "PasskeyRegistrationController" as Ctrl
+participant "StorePasskey" as Store
+participant "Passkey" as PasskeyModel
+database "Basis Data" as DB
+
+Tamu -> Security: GET /settings/security
+note over Tamu,Security: Perlu login, email terverifikasi, dan konfirmasi password.
+Security --> Tamu: tampilkan daftar passkey dan tombol Add passkey
+Tamu -> Browser: isi nama passkey lalu klik Register passkey
+Browser -> Ctrl: GET /user/passkeys/options
+Ctrl -> Ctrl: GenerateRegistrationOptions(user) dan simpan opsi di session
+Ctrl --> Browser: opsi pembuatan WebAuthn
+Browser -> Tamu: minta verifikasi authenticator
+Tamu --> Browser: setujui
+Browser -> Ctrl: POST /user/passkeys (name, credential)
+Ctrl -> Ctrl: validasi PasskeyRegistrationRequest
+Ctrl -> Store: StorePasskey(user, name, credential, opsi)
+Store -> Store: verifikasi attestation dan pastikan credential unik
+alt Verifikasi server berhasil
+    Store -> PasskeyModel: simpan passkey baru
+    PasskeyModel -> DB: INSERT passkeys
+    Store --> Ctrl: passkey tersimpan
+    Ctrl --> Browser: respons sukses
+    Browser -> Security: panggil loadPasskeys()
+    Security -> PasskeyModel: ambil daftar passkey pengguna
+    PasskeyModel -> DB: SELECT passkeys
+    Security --> Tamu: tampilkan daftar passkey terbaru
+else Verifikasi server gagal (attestation tidak valid/credential duplikat)
+    Store --> Ctrl: InvalidPasskeyException
+    Ctrl --> Browser: tampilkan error
+end
+note over Browser: Jika Tamu membatalkan prompt authenticator, Passkeys.js mengabaikan UserCancelledError tanpa memanggil endpoint.
+@enduml

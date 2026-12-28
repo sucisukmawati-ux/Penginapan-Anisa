@@ -1,0 +1,63 @@
+@startuml
+title Proses Reservasi Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Mengisi nama tamu, nomor telepon, durasi, waktu mulai, jumlah malam, dan catatan;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan verifikasi email;
+if (Sudah login dan terverifikasi?) then (Ya)
+  :Memvalidasi data reservasi;
+  if (Data valid?) then (Ya)
+    :Menghitung rentang waktu sewa;
+    if (Waktu mulai valid?) then (Ya)
+      :Mengunci data kamar;
+      if (Kamar berstatus tersedia?) then (Ya)
+        if (Tidak ada jadwal bertabrakan?) then (Ya)
+          :Menghitung total tarif sesuai tipe dan durasi;
+          :Menyimpan reservasi berstatus confirmed;
+          :Menyimpan pembayaran awal berstatus pending;
+          :Menyiapkan notifikasi WhatsApp berstatus queued;
+          :Mengarahkan ke detail reservasi dengan pesan sukses;
+        else (Tidak)
+          :Menampilkan pesan jadwal kamar bertabrakan;
+        endif
+      else (Tidak)
+        :Menampilkan pesan kamar tidak tersedia;
+      endif
+    else (Tidak)
+      :Menampilkan pesan waktu mulai tidak valid;
+    endif
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman login atau verifikasi email;
+endif
+stop
+@enduml

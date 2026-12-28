@@ -1,0 +1,19 @@
+graph "06_modul_konten_testimoni" {
+  graph [layout=neato, bgcolor="white", fontname="Helvetica", fontsize=16, labelloc="t", label=<<b>Modul Konten - Testimoni (Notasi Chen)</b><br/><font point-size="10">testimonials (entitas mandiri, tanpa FK)</font><br/><font point-size="9" color="#333333">Kotak = Entitas  |  Oval = Atribut  |  Oval bergaris bawah = Primary Key<br/>Belah ketupat = Relasi  |  Angka pada garis = Kardinalitas<br/>testimonials tidak memiliki relasi FK ke tabel lain.</font>>, pad="0.5", overlap=true, splines=false, outputorder=edgesfirst];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#888888", penwidth=0.8, arrowhead=none];
+  testimonials [shape=box, style=solid, fillcolor=white, color=black, penwidth=1.3, fontsize=12, fontname="Helvetica-Bold", margin="0.14,0.08", pos="0,0!", pin=true, label="TESTIMONIALS"];
+  testimonials__id [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="3.04,1.4249999999999998!", pin=true, label=<<u>id</u><br/>(PK)>];
+  testimonials:ne -- testimonials__id;
+  testimonials__created_at [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="3.04,2.2449999999999997!", pin=true, label=<created_at>];
+  testimonials:ne -- testimonials__created_at;
+  testimonials__name [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="-3.04,1.4249999999999998!", pin=true, label=<name>];
+  testimonials:nw -- testimonials__name;
+  testimonials__updated_at [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="-3.04,2.2449999999999997!", pin=true, label=<updated_at>];
+  testimonials:nw -- testimonials__updated_at;
+  testimonials__content [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="3.04,-1.4249999999999998!", pin=true, label=<content>];
+  testimonials:se -- testimonials__content;
+  testimonials__rating [shape=ellipse, style=solid, fillcolor=white, color="#555555", penwidth=1, fontsize=10, fontname="Helvetica", margin="0.14,0.05", pos="-3.04,-1.4249999999999998!", pin=true, label=<rating<br/>(NULL)>];
+  testimonials:sw -- testimonials__rating;
+  edge [color=black, penwidth=1.1, fontsize=11, fontcolor=black, fontname="Helvetica-Bold"];
+}

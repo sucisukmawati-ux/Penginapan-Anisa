@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Meminta Tautan Reset Kata Sandi</b>
+actor "Tamu" as Tamu
+participant "PasswordResetLinkController" as Ctrl
+participant "Password Broker" as Broker
+participant "User" as UserModel
+participant "Layanan Email" as Mail
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /forgot-password
+Ctrl --> Tamu: tampilkan form email
+Tamu -> Ctrl: POST /forgot-password (email)
+Ctrl -> Ctrl: validasi email wajib dan format valid
+Ctrl -> Broker: sendResetLink(email)
+Broker -> UserModel: cari pengguna berdasarkan email
+UserModel -> DB: SELECT users WHERE email = ?
+alt Pengguna ditemukan
+    DB --> UserModel: data pengguna
+    UserModel --> Broker: pengguna
+    Broker -> DB: simpan token reset (hash) dan created_at
+    Broker -> Mail: kirim tautan reset berisi token
+    Mail --> Tamu: email tautan reset kata sandi
+    Broker --> Ctrl: status RESET_LINK_SENT
+else Pengguna tidak ditemukan
+    DB --> UserModel: kosong
+    UserModel --> Broker: null
+    Broker --> Ctrl: status INVALID_USER
+end
+Ctrl --> Tamu: kembali dengan pesan status dari broker
+@enduml

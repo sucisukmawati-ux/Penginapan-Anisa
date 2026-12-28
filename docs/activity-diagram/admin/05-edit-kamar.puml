@@ -1,0 +1,58 @@
+@startuml
+title Edit Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form edit kamar;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memuat data kamar yang dipilih;
+  :Menampilkan form dengan data kamar;
+  |#EAF3FB|Admin|
+  :Mengubah data kamar;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan slug selain kamar ini;
+  if (Data valid?) then (Ya)
+    :Menyimpan foto baru jika diunggah;
+    :Memperbarui data kamar;
+    :Menyinkronkan fasilitas jika dikirim;
+    if (Foto baru diunggah?) then (Ya)
+      :Menghapus foto lama;
+    else (Tidak)
+      :Mempertahankan foto lama;
+    endif
+    :Mengarahkan ke daftar kamar dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml

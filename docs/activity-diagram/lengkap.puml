@@ -1,0 +1,2615 @@
+' ============================================================
+' Activity Diagram Lengkap - Sistem Informasi Reservasi
+' Penginapan Anisa
+' Gabungan 45 diagram dari folder tamu/, staf/, dan admin/
+' ============================================================
+
+' ============================================================
+' [tamu] 01-beranda
+' ============================================================
+@startuml
+title Beranda Penginapan Anisa
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman beranda;
+|#F3F4F6|Sistem|
+:Memuat testimoni dan data kamar tersedia;
+:Menghitung jumlah kamar tersedia per tipe;
+:Menyiapkan tarif 3 jam, setengah hari, dan menginap;
+:Menampilkan beranda, form cari kamar, informasi, dan testimoni;
+|#EAF3FB|Tamu|
+:Memilih aksi pada halaman beranda;
+|#F3F4F6|Sistem|
+if (Tamu mencari kamar?) then (Ya)
+  :Membuka halaman daftar kamar dengan filter;
+else (Tidak)
+  :Menampilkan form testimoni;
+  |#EAF3FB|Tamu|
+  :Mengisi nama, rating, dan ulasan;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data testimoni;
+  if (Data valid?) then (Ya)
+    :Menyimpan testimoni ke database;
+    :Mengarahkan kembali ke bagian testimoni;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 02-cari-kamar
+' ============================================================
+@startuml
+title Daftar dan Pencarian Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman cari kamar;
+|#F3F4F6|Sistem|
+:Memvalidasi filter tipe kamar, durasi, waktu mulai, jumlah malam, jumlah tamu, dan jumlah kamar;
+if (Filter valid?) then (Ya)
+  :Mengambil kamar berstatus tersedia;
+  :Menerapkan filter tipe kamar dan kapasitas jika diisi;
+  if (Waktu mulai diisi?) then (Ya)
+    :Menghitung rentang waktu sewa;
+    :Mengambil reservasi yang bertabrakan;
+    :Mengecualikan kamar yang tidak tersedia;
+  else (Tidak)
+    :Menggunakan seluruh kamar tersedia;
+  endif
+  :Menampilkan daftar kamar dan tarif sesuai durasi;
+  if (Ada kamar ditemukan?) then (Ya)
+    |#EAF3FB|Tamu|
+    :Memilih kamar;
+    |#F3F4F6|Sistem|
+    :Membuka halaman detail kamar;
+  else (Tidak)
+    :Menampilkan pesan kamar tidak tersedia;
+    |#EAF3FB|Tamu|
+    :Mengubah filter atau menghapus filter;
+    |#F3F4F6|Sistem|
+    :Memuat ulang daftar kamar;
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan filter;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 03-detail-kamar
+' ============================================================
+@startuml
+title Detail Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka detail kamar dari daftar;
+|#F3F4F6|Sistem|
+:Mencari kamar berdasarkan slug;
+if (Kamar ditemukan?) then (Ya)
+  :Memuat fasilitas kamar;
+  :Menghitung jadwal reservasi mendatang;
+  :Menampilkan tarif, fasilitas, dan jadwal terisi;
+  |#EAF3FB|Tamu|
+  :Mengisi form reservasi atau memilih kembali;
+  |#F3F4F6|Sistem|
+  if (Menekan Lanjutkan Reservasi?) then (Ya)
+    :Memproses reservasi sesuai diagram Reservasi;
+  else (Tidak)
+    :Kembali ke daftar kamar;
+  endif
+else (Tidak)
+  :Menampilkan halaman 404 kamar tidak ditemukan;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 04-reservasi
+' ============================================================
+@startuml
+title Proses Reservasi Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Mengisi nama tamu, nomor telepon, durasi, waktu mulai, jumlah malam, dan catatan;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan verifikasi email;
+if (Sudah login dan terverifikasi?) then (Ya)
+  :Memvalidasi data reservasi;
+  if (Data valid?) then (Ya)
+    :Menghitung rentang waktu sewa;
+    if (Waktu mulai valid?) then (Ya)
+      :Mengunci data kamar;
+      if (Kamar berstatus tersedia?) then (Ya)
+        if (Tidak ada jadwal bertabrakan?) then (Ya)
+          :Menghitung total tarif sesuai tipe dan durasi;
+          :Menyimpan reservasi berstatus confirmed;
+          :Menyimpan pembayaran awal berstatus pending;
+          :Menyiapkan notifikasi WhatsApp berstatus queued;
+          :Mengarahkan ke detail reservasi dengan pesan sukses;
+        else (Tidak)
+          :Menampilkan pesan jadwal kamar bertabrakan;
+        endif
+      else (Tidak)
+        :Menampilkan pesan kamar tidak tersedia;
+      endif
+    else (Tidak)
+      :Menampilkan pesan waktu mulai tidak valid;
+    endif
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman login atau verifikasi email;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 05-pembayaran
+' ============================================================
+@startuml
+title Pembayaran Reservasi melalui Midtrans
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Menekan tombol Bayar sekarang atau Coba bayar lagi;
+|#F3F4F6|Sistem|
+:Memeriksa hak akses terhadap reservasi;
+if (Reservasi dapat dibayar?) then (Ya)
+  :Memeriksa konfigurasi Midtrans;
+  if (Server key tersedia?) then (Ya)
+    if (Ada pembayaran pending dengan redirect URL?) then (Ya)
+      :Mengarahkan ke halaman pembayaran Midtrans;
+    else (Tidak)
+      :Membuat order ID pembayaran;
+      |#FFF4E5|Midtrans|
+      :Menerima permintaan transaksi Snap;
+      :Mengembalikan token dan redirect URL;
+      |#F3F4F6|Sistem|
+      :Menyimpan pembayaran berstatus pending;
+      :Menyimpan order ID dan respons Midtrans;
+      :Mengarahkan tamu ke halaman pembayaran Midtrans;
+    endif
+    |#EAF3FB|Tamu|
+    :Memilih metode dan menyelesaikan pembayaran;
+    |#FFF4E5|Midtrans|
+    :Memproses pembayaran;
+    :Mengirim notifikasi pembayaran ke sistem;
+    |#F3F4F6|Sistem|
+    :Menunggu callback notifikasi pembayaran;
+  else (Tidak)
+    :Menampilkan pesan konfigurasi pembayaran belum tersedia;
+  endif
+else (Tidak)
+  :Menolak pembayaran dengan pesan kesalahan;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 06-notifikasi-midtrans
+' ============================================================
+@startuml
+title Callback Notifikasi Pembayaran Midtrans
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#FFF4E5|Midtrans|
+start
+:Mengirim notifikasi pembayaran ke endpoint;
+|#F3F4F6|Sistem|
+:Memvalidasi kelengkapan field notifikasi;
+if (Field lengkap?) then (Ya)
+  :Menghitung signature SHA-512;
+  if (Signature valid?) then (Ya)
+    :Mencari pembayaran berdasarkan order ID;
+    if (Pembayaran ditemukan?) then (Ya)
+      if (Nominal sesuai?) then (Ya)
+        :Memetakan transaction_status ke status internal;
+        :Mengunci data pembayaran dan reservasi;
+        :Memperbarui status pembayaran;
+        :Memperbarui status pembayaran reservasi jika diperlukan;
+        :Mengembalikan respons JSON berhasil;
+      else (Tidak)
+        :Menolak notifikasi karena nominal tidak sesuai;
+      endif
+    else (Tidak)
+      :Mengembalikan respons pembayaran tidak ditemukan;
+    endif
+  else (Tidak)
+    :Menolak notifikasi dengan HTTP 403;
+  endif
+else (Tidak)
+  :Menolak notifikasi karena data tidak lengkap;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 07-riwayat-reservasi
+' ============================================================
+@startuml
+title Riwayat Reservasi Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka menu Reservasi Saya;
+|#F3F4F6|Sistem|
+:Memeriksa status login;
+if (Sudah login?) then (Ya)
+  :Mengambil reservasi milik pengguna;
+  :Memuat data kamar;
+  if (Ada reservasi?) then (Ya)
+    :Menampilkan daftar reservasi terbaru;
+    |#EAF3FB|Tamu|
+    :Memilih salah satu reservasi;
+    |#F3F4F6|Sistem|
+    :Membuka halaman detail reservasi;
+  else (Tidak)
+    :Menampilkan pesan belum ada reservasi;
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman login;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 08-detail-reservasi
+' ============================================================
+@startuml
+title Detail Reservasi dan Status Pembayaran
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka detail reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan hak akses;
+if (Pemilik, staf, atau admin?) then (Ya)
+  :Memuat kamar, fasilitas, pengguna, dan pembayaran;
+  :Menampilkan jadwal, durasi, total, status, dan order ID;
+  |#EAF3FB|Tamu|
+  :Memilih aksi pada reservasi;
+  |#F3F4F6|Sistem|
+  if (Membayar?) then (Ya)
+    :Membuka proses pembayaran;
+  else (Tidak)
+    if (Membatalkan?) then (Ya)
+      :Membuka proses pembatalan;
+    else (Tidak)
+      :Kembali ke riwayat reservasi;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan halaman 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 09-pembatalan-reservasi
+' ============================================================
+@startuml
+title Pembatalan Reservasi
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Menekan tombol Batalkan reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa hak akses terhadap reservasi;
+if (Pemilik, staf, atau admin?) then (Ya)
+  :Mengunci data kamar dan reservasi;
+  :Mengubah status reservasi menjadi cancelled;
+  :Mengubah status pembayaran reservasi menjadi cancelled;
+  if (Record pembayaran tersedia?) then (Ya)
+    :Mengubah status record pembayaran menjadi cancelled;
+  else (Tidak)
+    :Tidak ada record pembayaran yang diubah;
+  endif
+  :Menampilkan pesan reservasi berhasil dibatalkan;
+else (Tidak)
+  :Menampilkan halaman 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 10-kirim-testimoni
+' ============================================================
+@startuml
+title Pengiriman Testimoni Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Mengisi nama, rating, dan ulasan;
+|#F3F4F6|Sistem|
+:Memeriksa batas pengiriman 5 kali per menit;
+if (Batas belum terlampaui?) then (Ya)
+  :Memeriksa ketersediaan tabel testimoni;
+  if (Tabel testimoni tersedia?) then (Ya)
+    :Memvalidasi nama, isi, dan rating;
+    if (Data valid?) then (Ya)
+      :Menyimpan testimoni;
+      :Mengarahkan ke beranda bagian testimoni dengan pesan sukses;
+    else (Tidak)
+      :Menampilkan pesan kesalahan validasi;
+    endif
+  else (Tidak)
+    :Menampilkan pesan sistem testimoni belum siap;
+  endif
+else (Tidak)
+  :Menampilkan respons terlalu banyak permintaan;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 11-login
+' ============================================================
+@startuml
+title Login Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman login;
+|#F3F4F6|Sistem|
+:Menampilkan form email, kata sandi, login Google, dan passkey;
+|#EAF3FB|Tamu|
+:Mengisi kredensial atau memilih metode login;
+|#F3F4F6|Sistem|
+:Membatasi percobaan login maksimal 5 per menit;
+if (Kredensial valid?) then (Ya)
+  if (Autentikasi dua faktor aktif?) then (Ya)
+    :Mengarahkan ke halaman autentikasi dua faktor;
+  else (Tidak)
+    :Membuat sesi login;
+    if (Email terverifikasi?) then (Ya)
+      :Mengarahkan ke halaman dashboard;
+      :Mengalihkan tamu ke halaman daftar kamar;
+    else (Tidak)
+      :Mengarahkan ke halaman verifikasi email;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan pesan kredensial tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 12-register
+' ============================================================
+@startuml
+title Registrasi Akun Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman daftar akun;
+|#F3F4F6|Sistem|
+:Menampilkan form nama, email, nomor WhatsApp, password, dan konfirmasi password;
+|#EAF3FB|Tamu|
+:Mengisi data pendaftaran;
+|#F3F4F6|Sistem|
+:Memvalidasi data dan keunikan email;
+if (Data valid?) then (Ya)
+  :Membuat akun dengan role guest;
+  :Menyimpan password dalam bentuk hash;
+  :Membuat sesi login;
+  :Mengarahkan ke halaman verifikasi email;
+else (Tidak)
+  :Menampilkan pesan kesalahan validasi;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 13-login-google
+' ============================================================
+@startuml
+title Login dengan Google
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Menekan tombol Masuk dengan Google;
+|#F3F4F6|Sistem|
+:Memeriksa konfigurasi Google OAuth;
+if (Konfigurasi tersedia?) then (Ya)
+  |#FFF4E5|Google|
+  :Menampilkan halaman persetujuan;
+  |#EAF3FB|Tamu|
+  :Memilih akun Google dan memberi izin;
+  |#FFF4E5|Google|
+  :Mengembalikan data profil dan email;
+  |#F3F4F6|Sistem|
+  :Memvalidasi state dan email terverifikasi;
+  if (Data valid?) then (Ya)
+    :Mencari pengguna berdasarkan email;
+    if (Pengguna ditemukan?) then (Ya)
+      :Menandai email terverifikasi jika belum;
+    else (Tidak)
+      :Membuat akun tamu baru;
+    endif
+    if (Autentikasi dua faktor aktif?) then (Ya)
+      :Mengarahkan ke halaman autentikasi dua faktor;
+    else (Tidak)
+      :Membuat sesi login dan mengarahkan ke dashboard;
+    endif
+  else (Tidak)
+    :Kembali ke login dengan pesan kesalahan;
+  endif
+else (Tidak)
+  :Kembali ke login dengan pesan Google belum dikonfigurasi;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 14-lupa-sandi
+' ============================================================
+@startuml
+title Permintaan Lupa Kata Sandi
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman lupa kata sandi;
+|#F3F4F6|Sistem|
+:Menampilkan form email;
+|#EAF3FB|Tamu|
+:Memasukkan email akun;
+|#F3F4F6|Sistem|
+:Memvalidasi email;
+if (Email valid?) then (Ya)
+  :Memproses permintaan reset kata sandi;
+  :Mengirim tautan reset melalui email jika akun ditemukan;
+  :Menampilkan status permintaan reset;
+else (Tidak)
+  :Menampilkan pesan kesalahan validasi;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 15-reset-sandi
+' ============================================================
+@startuml
+title Reset Kata Sandi
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka tautan reset dari email;
+|#F3F4F6|Sistem|
+:Menampilkan form email, password baru, dan konfirmasi password;
+|#EAF3FB|Tamu|
+:Mengisi data password baru;
+|#F3F4F6|Sistem|
+:Memvalidasi token, email, dan password;
+if (Token dan email valid?) then (Ya)
+  if (Password valid?) then (Ya)
+    :Memperbarui password pengguna;
+    :Mengarahkan ke halaman login dengan status sukses;
+  else (Tidak)
+    :Menampilkan kesalahan validasi password;
+  endif
+else (Tidak)
+  :Menampilkan kesalahan token tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 16-verifikasi-email
+' ============================================================
+@startuml
+title Verifikasi Email
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman verifikasi email;
+|#F3F4F6|Sistem|
+:Menampilkan status email belum terverifikasi;
+|#EAF3FB|Tamu|
+:Memilih kirim ulang verifikasi atau logout;
+|#F3F4F6|Sistem|
+if (Kirim ulang?) then (Ya)
+  :Mengirim ulang email verifikasi;
+  :Menampilkan status tautan terkirim;
+else (Tidak)
+  :Mengakhiri sesi dan kembali ke beranda;
+endif
+|#EAF3FB|Tamu|
+:Membuka tautan verifikasi dari email;
+|#F3F4F6|Sistem|
+:Memvalidasi tanda tangan tautan;
+if (Tautan valid?) then (Ya)
+  :Menandai email sebagai terverifikasi;
+  :Mengarahkan ke dashboard;
+else (Tidak)
+  :Menampilkan pesan tautan tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 17-autentikasi-dua-faktor
+' ============================================================
+@startuml
+title Autentikasi Dua Faktor
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman autentikasi dua faktor;
+|#F3F4F6|Sistem|
+:Menampilkan input kode OTP dan opsi kode pemulihan;
+|#EAF3FB|Tamu|
+:Memasukkan kode OTP atau kode pemulihan;
+|#F3F4F6|Sistem|
+:Membatasi percobaan maksimal 5 per menit;
+if (Kode valid?) then (Ya)
+  :Membuat sesi login;
+  :Mengarahkan ke dashboard;
+else (Tidak)
+  :Menampilkan pesan kode tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 18-konfirmasi-sandi
+' ============================================================
+@startuml
+title Konfirmasi Kata Sandi
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Membuka area yang memerlukan konfirmasi password;
+|#F3F4F6|Sistem|
+:Menampilkan form password atau konfirmasi passkey;
+|#EAF3FB|Pengguna|
+:Memasukkan password atau memilih passkey;
+|#F3F4F6|Sistem|
+if (Konfirmasi valid?) then (Ya)
+  :Menyimpan status konfirmasi pada sesi;
+  :Melanjutkan ke halaman yang dituju;
+else (Tidak)
+  :Menampilkan pesan password tidak sesuai;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 19-logout
+' ============================================================
+@startuml
+title Logout Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Menekan tombol Logout;
+|#F3F4F6|Sistem|
+:Memvalidasi CSRF;
+:Menghapus sesi autentikasi;
+:Menginvalidasi sesi dan membuat token baru;
+:Mengarahkan ke halaman beranda;
+stop
+@enduml
+
+' ============================================================
+' [tamu] 20-pengaturan-profil
+' ============================================================
+@startuml
+title Pengaturan Profil Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Membuka pengaturan profil;
+|#F3F4F6|Sistem|
+:Memeriksa status login;
+if (Sudah login?) then (Ya)
+  :Menampilkan nama dan email;
+  |#EAF3FB|Pengguna|
+  :Mengubah nama atau email;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan email;
+  if (Data valid?) then (Ya)
+    :Menyimpan perubahan;
+    if (Email berubah?) then (Ya)
+      :Mereset status verifikasi email;
+    else (Tidak)
+      :Mempertahankan status verifikasi email;
+    endif
+    :Menampilkan notifikasi profil diperbarui;
+    if (Email belum terverifikasi?) then (Ya)
+      :Menampilkan tautan kirim ulang verifikasi;
+    else (Tidak)
+      :Menampilkan pengaturan akun;
+    endif
+    if (Memilih hapus akun?) then (Ya)
+      :Meminta konfirmasi password;
+      if (Password valid?) then (Ya)
+        :Menghapus akun dan seluruh datanya;
+        :Mengakhiri sesi dan kembali ke beranda;
+      else (Tidak)
+        :Menampilkan kesalahan password;
+      endif
+    else (Tidak)
+      :Tetap di halaman profil;
+    endif
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman login;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 21-pengaturan-keamanan
+' ============================================================
+@startuml
+title Pengaturan Keamanan Akun
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Membuka pengaturan keamanan;
+|#F3F4F6|Sistem|
+:Memeriksa konfirmasi password pada sesi;
+if (Password sudah dikonfirmasi?) then (Ya)
+  :Menampilkan ubah password, autentikasi dua faktor, dan passkey;
+  |#EAF3FB|Pengguna|
+  :Memilih aksi keamanan;
+  |#F3F4F6|Sistem|
+  if (Ubah password?) then (Ya)
+    :Memvalidasi password saat ini dan password baru;
+    if (Password valid?) then (Ya)
+      :Menyimpan password baru;
+      :Menampilkan notifikasi password diperbarui;
+    else (Tidak)
+      :Menampilkan pesan kesalahan password;
+    endif
+  else (Tidak)
+    if (Kelola autentikasi dua faktor?) then (Ya)
+      :Mengaktifkan atau menonaktifkan autentikasi dua faktor;
+    else (Tidak)
+      if (Kelola passkey?) then (Ya)
+        :Menambahkan atau menghapus passkey;
+      else (Tidak)
+        :Kembali ke pengaturan profil;
+      endif
+    endif
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman konfirmasi password;
+endif
+stop
+@enduml
+
+' ============================================================
+' [tamu] 22-pengaturan-tampilan
+' ============================================================
+@startuml
+title Pengaturan Tampilan
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Membuka pengaturan tampilan;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan verifikasi email;
+:Menampilkan pilihan tema terang, gelap, dan sistem;
+|#EAF3FB|Pengguna|
+:Memilih tema tampilan;
+|#F3F4F6|Sistem|
+:Menerapkan tema pada antarmuka pengguna;
+stop
+@enduml
+
+' ============================================================
+' [staf] 01-login
+' ============================================================
+@startuml
+title Login Staf / Resepsionis
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Membuka halaman login;
+|#F3F4F6|Sistem|
+:Menampilkan form email dan kata sandi;
+|#EAF3FB|Staf|
+:Mengisi email dan kata sandi;
+|#F3F4F6|Sistem|
+:Membatasi percobaan login maksimal 5 per menit;
+if (Kredensial valid?) then (Ya)
+  if (Autentikasi dua faktor aktif?) then (Ya)
+    :Mengarahkan ke halaman autentikasi dua faktor;
+  else (Tidak)
+    :Membuat sesi login;
+    if (Email terverifikasi?) then (Ya)
+      :Mengarahkan ke halaman dashboard;
+      if (Role staf atau admin?) then (Ya)
+        :Menampilkan dashboard operasional;
+      else (Tidak)
+        :Mengalihkan ke halaman daftar kamar;
+      endif
+    else (Tidak)
+      :Mengarahkan ke halaman verifikasi email;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan pesan kredensial tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [staf] 02-dashboard
+' ============================================================
+@startuml
+title Dashboard Staf / Resepsionis
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Membuka dashboard;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan role;
+if (Staf atau admin?) then (Ya)
+  :Memvalidasi filter dari tanggal, sampai tanggal, dan pengelompokan;
+  if (Filter valid?) then (Ya)
+    :Menghitung pendapatan dari pembayaran lunas;
+    :Menghitung kamar tersedia, check-in hari ini, reservasi menunggu, dan reservasi bulan ini;
+    :Memuat lima reservasi terbaru;
+    :Menampilkan ringkasan operasional dan laporan pendapatan;
+    |#EAF3FB|Staf|
+    :Memilih aksi dashboard;
+    |#F3F4F6|Sistem|
+    if (Mengubah filter laporan?) then (Ya)
+      :Memuat ulang laporan sesuai periode;
+    else (Tidak)
+      if (Mengunduh CSV?) then (Ya)
+        :Memproses unduhan laporan;
+      else (Tidak)
+        :Membuka daftar reservasi;
+      endif
+    endif
+  else (Tidak)
+    :Menampilkan pesan tanggal akhir harus setelah tanggal awal;
+  endif
+else (Tidak)
+  :Mengalihkan ke halaman daftar kamar;
+endif
+stop
+@enduml
+
+' ============================================================
+' [staf] 03-daftar-reservasi
+' ============================================================
+@startuml
+title Daftar Reservasi Staf
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Membuka menu Reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa role staf atau admin;
+if (Staf atau admin?) then (Ya)
+  :Mengambil seluruh reservasi beserta pengguna, kamar, dan pembayaran;
+  :Mengurutkan reservasi terbaru dan membagi 10 per halaman;
+  :Menampilkan status reservasi dan status pembayaran;
+  |#EAF3FB|Staf|
+  :Memilih aksi pada daftar reservasi;
+  |#F3F4F6|Sistem|
+  if (Mengubah status?) then (Ya)
+    :Membuka proses ubah status reservasi;
+  else (Tidak)
+    if (Membuka halaman berikutnya?) then (Ya)
+      :Memuat halaman reservasi berikutnya;
+    else (Tidak)
+      :Tetap di daftar reservasi;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [staf] 04-detail-reservasi
+' ============================================================
+@startuml
+title Detail Reservasi Staf
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Membuka detail reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa hak akses sebagai staf, admin, atau pemilik;
+if (Berhak?) then (Ya)
+  :Memuat kamar, fasilitas, pengguna, dan pembayaran;
+  :Menampilkan jadwal, durasi, total, status, order ID, dan catatan;
+  |#EAF3FB|Staf|
+  :Memilih aksi pada detail reservasi;
+  |#F3F4F6|Sistem|
+  if (Membayar?) then (Ya)
+    :Membuka proses pembayaran;
+  else (Tidak)
+    if (Membatalkan?) then (Ya)
+      :Membuka proses pembatalan;
+    else (Tidak)
+      :Kembali ke daftar reservasi;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [staf] 05-ubah-status-reservasi
+' ============================================================
+@startuml
+title Ubah Status Reservasi oleh Staf
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Memilih status baru pada daftar reservasi;
+|#F3F4F6|Sistem|
+:Memvalidasi status pending, confirmed, checked_in, checked_out, atau cancelled;
+if (Status valid?) then (Ya)
+  :Memeriksa role staf atau admin;
+  if (Staf atau admin?) then (Ya)
+    :Mengunci data kamar dan reservasi;
+    if (Status baru perlu cek jadwal?) then (Ya)
+      :Mengambil jadwal reservasi;
+      if (Tidak bertabrakan dengan reservasi lain?) then (Ya)
+        :Menyimpan status baru;
+        :Menampilkan pesan status berhasil diperbarui;
+      else (Tidak)
+        :Menampilkan pesan jadwal kamar bertabrakan;
+      endif
+    else (Tidak)
+      :Menyimpan status baru;
+      :Menampilkan pesan status berhasil diperbarui;
+    endif
+  else (Tidak)
+    :Menampilkan 403 akses ditolak;
+  endif
+else (Tidak)
+  :Menampilkan kesalahan validasi status;
+endif
+stop
+@enduml
+
+' ============================================================
+' [staf] 06-unduh-laporan-pendapatan
+' ============================================================
+@startuml
+title Unduh Laporan Pendapatan
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Menekan tombol Unduh CSV;
+|#F3F4F6|Sistem|
+:Memvalidasi periode dan pengelompokan laporan;
+if (Filter valid?) then (Ya)
+  :Memeriksa role staf atau admin;
+  if (Staf atau admin?) then (Ya)
+    :Mengambil pembayaran berstatus paid pada periode;
+    :Mengelompokkan pendapatan per hari atau bulan;
+    :Menyusun file CSV dengan pemisah titik koma;
+    :Mengirim file laporan sebagai unduhan;
+  else (Tidak)
+    :Menampilkan 403 akses ditolak;
+  endif
+else (Tidak)
+  :Menampilkan pesan kesalahan filter;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 01-login
+' ============================================================
+@startuml
+title Login Admin / Pemilik
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka halaman login;
+|#F3F4F6|Sistem|
+:Menampilkan form email dan kata sandi;
+|#EAF3FB|Admin|
+:Mengisi email dan kata sandi;
+|#F3F4F6|Sistem|
+:Membatasi percobaan login maksimal 5 per menit;
+if (Kredensial valid?) then (Ya)
+  if (Autentikasi dua faktor aktif?) then (Ya)
+    :Mengarahkan ke halaman autentikasi dua faktor;
+  else (Tidak)
+    :Membuat sesi login;
+    if (Email terverifikasi?) then (Ya)
+      :Mengarahkan ke halaman dashboard;
+      if (Role admin?) then (Ya)
+        :Menampilkan dashboard admin dengan menu master data;
+      else (Tidak)
+        if (Role staf?) then (Ya)
+          :Menampilkan dashboard staf tanpa menu master data;
+        else (Tidak)
+          :Mengalihkan ke halaman daftar kamar;
+        endif
+      endif
+    else (Tidak)
+      :Mengarahkan ke halaman verifikasi email;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan pesan kredensial tidak valid;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 02-dashboard
+' ============================================================
+@startuml
+title Dashboard Admin / Pemilik
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka dashboard admin;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan role;
+if (Admin atau staf?) then (Ya)
+  :Memvalidasi filter dari tanggal, sampai tanggal, dan pengelompokan;
+  if (Filter valid?) then (Ya)
+    :Menghitung pendapatan, ketersediaan kamar, check-in hari ini, reservasi menunggu, dan reservasi bulan ini;
+    :Memuat lima reservasi terbaru;
+    :Menampilkan dashboard dengan menu master data;
+    |#EAF3FB|Admin|
+    :Memilih aksi dashboard;
+    |#F3F4F6|Sistem|
+    if (Kelola kamar?) then (Ya)
+      :Membuka data kamar;
+    else (Tidak)
+      if (Kelola fasilitas?) then (Ya)
+        :Membuka data fasilitas;
+      else (Tidak)
+        if (Kelola pengguna?) then (Ya)
+          :Membuka data pengguna;
+        else (Tidak)
+          if (Kelola reservasi?) then (Ya)
+            :Membuka data reservasi;
+          else (Tidak)
+            :Mengunduh laporan atau mengubah filter;
+          endif
+        endif
+      endif
+    endif
+  else (Tidak)
+    :Menampilkan pesan kesalahan filter;
+  endif
+else (Tidak)
+  :Mengalihkan ke halaman daftar kamar;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 03-data-kamar
+' ============================================================
+@startuml
+title Data Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka menu Kelola Kamar;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memuat daftar kamar dan jumlah reservasi;
+  :Menampilkan daftar kamar dengan pagination 15;
+  |#EAF3FB|Admin|
+  :Memilih aksi kamar;
+  |#F3F4F6|Sistem|
+  if (Tambah kamar?) then (Ya)
+    :Membuka form tambah kamar;
+  else (Tidak)
+    if (Edit kamar?) then (Ya)
+      :Membuka form edit kamar;
+    else (Tidak)
+      if (Hapus kamar?) then (Ya)
+        if (Kamar memiliki reservasi?) then (Ya)
+          :Menampilkan pesan kamar tidak dapat dihapus;
+        else (Tidak)
+          :Membuka proses hapus kamar;
+        endif
+      else (Tidak)
+        :Tetap di daftar kamar;
+      endif
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 04-tambah-kamar
+' ============================================================
+@startuml
+title Tambah Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form tambah kamar;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Menampilkan form nama, slug, tipe, kapasitas, status, foto, deskripsi, dan unggulan;
+  |#EAF3FB|Admin|
+  :Mengisi data kamar;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan slug;
+  if (Data valid?) then (Ya)
+    :Menyimpan foto kamar jika diunggah;
+    :Menetapkan tarif menginap sesuai tipe kamar;
+    :Menyimpan kamar baru;
+    :Menyinkronkan fasilitas kamar jika dikirim;
+    :Mengarahkan ke daftar kamar dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 05-edit-kamar
+' ============================================================
+@startuml
+title Edit Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form edit kamar;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memuat data kamar yang dipilih;
+  :Menampilkan form dengan data kamar;
+  |#EAF3FB|Admin|
+  :Mengubah data kamar;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan slug selain kamar ini;
+  if (Data valid?) then (Ya)
+    :Menyimpan foto baru jika diunggah;
+    :Memperbarui data kamar;
+    :Menyinkronkan fasilitas jika dikirim;
+    if (Foto baru diunggah?) then (Ya)
+      :Menghapus foto lama;
+    else (Tidak)
+      :Mempertahankan foto lama;
+    endif
+    :Mengarahkan ke daftar kamar dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 06-hapus-kamar
+' ============================================================
+@startuml
+title Hapus Kamar
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Menekan tombol Hapus pada kamar;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memeriksa riwayat reservasi kamar;
+  if (Kamar memiliki reservasi?) then (Ya)
+    :Menampilkan pesan kamar tidak dapat dihapus;
+  else (Tidak)
+    :Menghapus kamar;
+    :Menghapus foto kamar dari penyimpanan;
+    :Mengarahkan ke daftar kamar dengan pesan sukses;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 07-data-fasilitas
+' ============================================================
+@startuml
+title Data Fasilitas
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka menu Kelola Fasilitas;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Mengambil fasilitas dan jumlah kamar yang memakai;
+  :Menampilkan daftar fasilitas dengan pagination 20;
+  |#EAF3FB|Admin|
+  :Memilih aksi fasilitas;
+  |#F3F4F6|Sistem|
+  if (Tambah fasilitas?) then (Ya)
+    :Membuka form tambah fasilitas;
+  else (Tidak)
+    if (Edit fasilitas?) then (Ya)
+      :Membuka form edit fasilitas;
+    else (Tidak)
+      if (Hapus fasilitas?) then (Ya)
+        :Membuka proses hapus fasilitas;
+      else (Tidak)
+        :Tetap di daftar fasilitas;
+      endif
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 08-tambah-fasilitas
+' ============================================================
+@startuml
+title Tambah Fasilitas
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form tambah fasilitas;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Menampilkan form nama, ikon, dan deskripsi;
+  |#EAF3FB|Admin|
+  :Mengisi data fasilitas;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan nama fasilitas;
+  if (Data valid?) then (Ya)
+    :Menyimpan fasilitas baru;
+    :Mengarahkan ke daftar fasilitas dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 09-edit-fasilitas
+' ============================================================
+@startuml
+title Edit Fasilitas
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form edit fasilitas;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memuat data fasilitas yang dipilih;
+  :Menampilkan form dengan data fasilitas;
+  |#EAF3FB|Admin|
+  :Mengubah data fasilitas;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan nama selain fasilitas ini;
+  if (Data valid?) then (Ya)
+    :Memperbarui data fasilitas;
+    :Mengarahkan ke daftar fasilitas dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 10-hapus-fasilitas
+' ============================================================
+@startuml
+title Hapus Fasilitas
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Menekan tombol Hapus pada fasilitas;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Menghapus fasilitas dan relasinya dengan kamar;
+  :Mengarahkan ke daftar fasilitas dengan pesan sukses;
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 11-data-reservasi
+' ============================================================
+@startuml
+title Data Reservasi Admin
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka menu Reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa role admin atau staf;
+if (Admin atau staf?) then (Ya)
+  :Mengambil seluruh reservasi beserta pengguna, kamar, dan pembayaran;
+  :Mengurutkan reservasi terbaru dan membagi 10 per halaman;
+  :Menampilkan status reservasi dan status pembayaran;
+  |#EAF3FB|Admin|
+  :Memilih aksi pada data reservasi;
+  |#F3F4F6|Sistem|
+  if (Mengubah status?) then (Ya)
+    :Membuka proses ubah status reservasi;
+  else (Tidak)
+    if (Membuka halaman berikutnya?) then (Ya)
+      :Memuat halaman reservasi berikutnya;
+    else (Tidak)
+      :Tetap di data reservasi;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 12-ubah-status-reservasi
+' ============================================================
+@startuml
+title Ubah Status Reservasi oleh Admin
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Memilih status baru pada daftar reservasi;
+|#F3F4F6|Sistem|
+:Memvalidasi status pending, confirmed, checked_in, checked_out, atau cancelled;
+if (Status valid?) then (Ya)
+  :Memeriksa role admin atau staf;
+  if (Admin atau staf?) then (Ya)
+    :Mengunci data kamar dan reservasi;
+    if (Status baru perlu cek jadwal?) then (Ya)
+      :Mengambil jadwal reservasi;
+      if (Tidak bertabrakan dengan reservasi lain?) then (Ya)
+        :Menyimpan status baru;
+        :Menampilkan pesan status berhasil diperbarui;
+      else (Tidak)
+        :Menampilkan pesan jadwal kamar bertabrakan;
+      endif
+    else (Tidak)
+      :Menyimpan status baru;
+      :Menampilkan pesan status berhasil diperbarui;
+    endif
+  else (Tidak)
+    :Menampilkan 403 akses ditolak;
+  endif
+else (Tidak)
+  :Menampilkan kesalahan validasi status;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 13-data-pengguna
+' ============================================================
+@startuml
+title Data Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka menu Kelola Pengguna;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Mengambil pengguna beserta jumlah reservasi;
+  :Menampilkan daftar pengguna dengan pagination 20;
+  |#EAF3FB|Admin|
+  :Memilih aksi pengguna;
+  |#F3F4F6|Sistem|
+  if (Tambah pengguna?) then (Ya)
+    :Membuka form tambah pengguna;
+  else (Tidak)
+    if (Edit pengguna?) then (Ya)
+      :Membuka form edit pengguna;
+    else (Tidak)
+      if (Hapus pengguna?) then (Ya)
+        if (Pengguna adalah akun sendiri?) then (Ya)
+          :Menampilkan pesan akun sendiri tidak dapat dihapus;
+        else (Tidak)
+          if (Pengguna memiliki reservasi?) then (Ya)
+            :Menampilkan pesan pengguna tidak dapat dihapus;
+          else (Tidak)
+            :Membuka proses hapus pengguna;
+          endif
+        endif
+      else (Tidak)
+        :Tetap di daftar pengguna;
+      endif
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 14-tambah-pengguna
+' ============================================================
+@startuml
+title Tambah Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form tambah pengguna;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Menampilkan form nama, email, nomor WhatsApp, role, password, dan konfirmasi;
+  |#EAF3FB|Admin|
+  :Mengisi data pengguna;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data, keunikan email, dan konfirmasi password;
+  if (Data valid?) then (Ya)
+    :Menyimpan password dalam bentuk hash;
+    :Menandai email sebagai terverifikasi;
+    :Menyimpan pengguna baru;
+    :Mengarahkan ke daftar pengguna dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 15-edit-pengguna
+' ============================================================
+@startuml
+title Edit Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka form edit pengguna;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  :Memuat data pengguna yang dipilih;
+  :Menampilkan form dengan data pengguna;
+  |#EAF3FB|Admin|
+  :Mengubah data pengguna;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan email selain pengguna ini;
+  if (Data valid?) then (Ya)
+    if (Password baru diisi?) then (Ya)
+      :Menyimpan password baru dalam bentuk hash;
+    else (Tidak)
+      :Mempertahankan password lama;
+    endif
+    :Memperbarui data pengguna;
+    :Mengarahkan ke daftar pengguna dengan pesan sukses;
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 16-hapus-pengguna
+' ============================================================
+@startuml
+title Hapus Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Menekan tombol Hapus pada pengguna;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  if (Pengguna adalah akun sendiri?) then (Ya)
+    :Menampilkan pesan akun sendiri tidak dapat dihapus;
+  else (Tidak)
+    :Memeriksa riwayat reservasi pengguna;
+    if (Pengguna memiliki reservasi?) then (Ya)
+      :Menampilkan pesan pengguna tidak dapat dihapus;
+    else (Tidak)
+      :Menghapus pengguna;
+      :Mengarahkan ke daftar pengguna dengan pesan sukses;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml
+
+' ============================================================
+' [admin] 17-pengaturan-akun
+' ============================================================
+@startuml
+title Pengaturan Akun Admin
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Membuka menu pengaturan;
+|#F3F4F6|Sistem|
+:Memeriksa status login;
+if (Sudah login?) then (Ya)
+  :Mengarahkan ke halaman profil;
+  |#EAF3FB|Admin|
+  :Memilih pengaturan profil, keamanan, atau tampilan;
+  |#F3F4F6|Sistem|
+  if (Profil?) then (Ya)
+    :Menampilkan form nama dan email;
+  else (Tidak)
+    if (Keamanan?) then (Ya)
+      :Meminta konfirmasi password;
+      :Menampilkan ubah password, autentikasi dua faktor, dan passkey;
+    else (Tidak)
+      :Menampilkan pilihan tema tampilan;
+    endif
+  endif
+  :Menyimpan perubahan sesuai pengaturan yang dipilih;
+else (Tidak)
+  :Mengarahkan ke halaman login;
+endif
+stop
+@enduml

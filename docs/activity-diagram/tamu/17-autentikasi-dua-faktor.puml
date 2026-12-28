@@ -1,0 +1,45 @@
+@startuml
+title Autentikasi Dua Faktor
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman autentikasi dua faktor;
+|#F3F4F6|Sistem|
+:Menampilkan input kode OTP dan opsi kode pemulihan;
+|#EAF3FB|Tamu|
+:Memasukkan kode OTP atau kode pemulihan;
+|#F3F4F6|Sistem|
+:Membatasi percobaan maksimal 5 per menit;
+if (Kode valid?) then (Ya)
+  :Membuat sesi login;
+  :Mengarahkan ke dashboard;
+else (Tidak)
+  :Menampilkan pesan kode tidak valid;
+endif
+stop
+@enduml

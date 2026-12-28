@@ -1,0 +1,58 @@
+@startuml
+title Callback Notifikasi Pembayaran Midtrans
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#FFF4E5|Midtrans|
+start
+:Mengirim notifikasi pembayaran ke endpoint;
+|#F3F4F6|Sistem|
+:Memvalidasi kelengkapan field notifikasi;
+if (Field lengkap?) then (Ya)
+  :Menghitung signature SHA-512;
+  if (Signature valid?) then (Ya)
+    :Mencari pembayaran berdasarkan order ID;
+    if (Pembayaran ditemukan?) then (Ya)
+      if (Nominal sesuai?) then (Ya)
+        :Memetakan transaction_status ke status internal;
+        :Mengunci data pembayaran dan reservasi;
+        :Memperbarui status pembayaran;
+        :Memperbarui status pembayaran reservasi jika diperlukan;
+        :Mengembalikan respons JSON berhasil;
+      else (Tidak)
+        :Menolak notifikasi karena nominal tidak sesuai;
+      endif
+    else (Tidak)
+      :Mengembalikan respons pembayaran tidak ditemukan;
+    endif
+  else (Tidak)
+    :Menolak notifikasi dengan HTTP 403;
+  endif
+else (Tidak)
+  :Menolak notifikasi karena data tidak lengkap;
+endif
+stop
+@enduml

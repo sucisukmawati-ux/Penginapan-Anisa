@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Daftar Reservasi Saya</b>
+actor "Tamu" as Tamu
+participant "ReservationController" as Ctrl
+participant "Reservation" as Reservation
+participant "Room" as RoomModel
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /reservasi
+note over Tamu,Ctrl: Middleware auth dan verified.
+Ctrl -> Reservation: reservations milik auth()->user() dengan room, terbaru
+Reservation -> DB: SELECT reservations WHERE user_id = ? JOIN rooms
+DB --> Reservation: baris reservasi dan kamar
+Reservation --> Ctrl: koleksi reservasi
+Ctrl --> Tamu: tampilkan riwayat reservasi beserta status dan pembayaran
+@enduml

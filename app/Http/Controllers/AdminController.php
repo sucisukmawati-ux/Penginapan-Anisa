@@ -57,6 +57,13 @@ class AdminController extends Controller
         $reservationCountThisMonth = Reservation::query()
             ->whereBetween('created_at', [$monthStart, $monthEnd])
             ->count();
+        $floorAvailability = Room::query()
+            ->select('floor', 'room_type')
+            ->selectRaw('COUNT(*) AS total')
+            ->selectRaw('SUM(CASE WHEN status = ? THEN 1 ELSE 0 END) AS available', ['available'])
+            ->groupBy('floor', 'room_type')
+            ->get()
+            ->groupBy('floor');
         $latestReservations = Reservation::query()
             ->with(['room', 'user'])
             ->latest()
@@ -66,6 +73,7 @@ class AdminController extends Controller
         return view('dashboard', compact(
             'availableRoomCount',
             'checkInsToday',
+            'floorAvailability',
             'latestReservations',
             'paidReservationCountThisMonth',
             'pendingReservationCount',

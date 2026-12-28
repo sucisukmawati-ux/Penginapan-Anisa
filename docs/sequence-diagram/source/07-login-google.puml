@@ -1,0 +1,72 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Login dengan Google</b>
+actor "Tamu" as Tamu
+participant "GoogleAuthController" as Ctrl
+participant "Google OAuth" as Google
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /auth/google
+alt Konfigurasi Google belum lengkap
+    Ctrl --> Tamu: redirect /login dengan error konfigurasi
+else Konfigurasi lengkap
+    Ctrl --> Tamu: redirect ke persetujuan Google
+    Tamu -> Google: setujui akses akun
+    Google --> Ctrl: GET /auth/google/callback dengan kode OAuth
+    Ctrl -> Google: tukar kode dengan profil pengguna
+    alt State OAuth tidak valid
+        Google --> Ctrl: InvalidStateException
+        Ctrl --> Tamu: redirect /login dengan error sesi kedaluwarsa
+    else Profil diterima
+        Ctrl -> Ctrl: validasi email terverifikasi, ID Google, dan lowercase email
+        alt Email atau profil tidak valid
+            Ctrl --> Tamu: redirect /login dengan error email tidak valid
+        else Profil valid
+            Ctrl -> UserModel: cari pengguna dengan LOWER(email) = email
+            alt Pengguna sudah terdaftar
+                UserModel -> DB: SELECT users
+                DB --> UserModel: data pengguna
+                UserModel --> Ctrl: pengguna
+                opt Email pengguna belum terverifikasi
+                    Ctrl -> UserModel: email_verified_at = now()
+                    UserModel -> DB: UPDATE users
+                end
+            else Pengguna belum terdaftar
+                Ctrl -> UserModel: create guest, name Google/prefix email, email_verified_at=now(), password acak
+                UserModel -> DB: INSERT users
+            end
+            alt 2FA aktif dan memenuhi aturan konfirmasi
+                Ctrl -> Ctrl: simpan login.id di session
+                Ctrl --> Tamu: redirect /two-factor-challenge
+            else Tanpa 2FA
+                Ctrl -> Ctrl: Auth::login(user) dan regenerasi session
+                Ctrl --> Tamu: redirect intended /dashboard
+            end
+        end
+    end
+end
+@enduml

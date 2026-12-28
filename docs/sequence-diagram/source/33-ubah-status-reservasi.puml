@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengubah Status Reservasi</b>
+actor "Staf" as Staf
+participant "ReservationManagementController" as Ctrl
+participant "Room" as RoomModel
+participant "Reservation" as Reservation
+participant "RoomAvailability" as Availability
+database "Basis Data" as DB
+
+Staf -> Ctrl: PATCH /admin/reservasi/{reservation}/status (status)
+note over Staf,Ctrl: Middleware auth, verified, dan role:staff. Admin juga berwenang.
+Ctrl -> Ctrl: validasi status in [pending, confirmed, checked_in, checked_out, cancelled]
+alt Status tidak valid
+    Ctrl --> Staf: error validasi status
+else Status valid
+    Ctrl -> Ctrl: mulai DB::transaction
+    Ctrl -> RoomModel: lockForUpdate room milik reservasi
+    RoomModel -> DB: SELECT rooms FOR UPDATE
+    Ctrl -> Reservation: lockForUpdate reservasi
+    Reservation -> DB: SELECT reservations FOR UPDATE
+    alt Status baru bukan cancelled atau checked_out
+        Ctrl -> Ctrl: hitung start_at/end_at (fallback check_in 14:00, check_out 12:00)
+        Ctrl -> Availability: hasConflict(room, start_at, end_at, reservation_id)
+        Availability -> Reservation: ambil reservasi aktif lain yang beririsan (kecuali reservasi ini)
+        Reservation -> DB: SELECT reservations non-cancelled/checked_out
+        DB --> Reservation: jadwal reservasi lain
+        Reservation --> Availability: hasil pemeriksaan
+        alt Jadwal bentrok
+            Availability --> Ctrl: true
+            Ctrl -> Ctrl: lempar ValidationException pada field status dan rollback
+            Ctrl --> Staf: tampilkan error status bentrok
+        else Jadwal aman
+            Availability --> Ctrl: false
+            Ctrl -> Reservation: update status
+            Reservation -> DB: UPDATE reservations
+            DB --> Ctrl: commit transaksi
+            Ctrl --> Staf: redirect /admin/reservasi dengan pesan sukses
+        end
+    else Status cancelled atau checked_out
+        Ctrl -> Reservation: update status tanpa pemeriksaan bentrok
+        Reservation -> DB: UPDATE reservations
+        DB --> Ctrl: commit transaksi
+        Ctrl --> Staf: redirect /admin/reservasi dengan pesan sukses
+    end
+end
+note over Staf: Perubahan status tidak mengubah payment_status reservasi.
+@enduml

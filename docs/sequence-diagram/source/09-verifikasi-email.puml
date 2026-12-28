@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Verifikasi Email</b>
+actor "Tamu" as Tamu
+participant "Fortify VerifyEmail" as Verify
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Verify: GET /email/verify
+alt Email sudah terverifikasi
+    Verify --> Tamu: redirect /dashboard
+else Email belum terverifikasi
+    Verify --> Tamu: tampilkan halaman pemberitahuan verifikasi
+    Tamu -> Verify: GET /email/verify/{id}/{hash} (tautan bertanda tangan)
+    Verify -> Verify: validasi signature URL, ID, dan hash email
+    alt Tautan tidak valid atau kedaluwarsa
+        Verify --> Tamu: HTTP 403
+    else Tautan valid
+        alt Email sudah terverifikasi
+            Verify --> Tamu: redirect /dashboard?verified=1
+        else Email belum terverifikasi
+            Verify -> UserModel: isi email_verified_at = now()
+            UserModel -> DB: UPDATE users
+            DB --> UserModel: email terverifikasi
+            Verify -> Verify: dispatch event Verified
+            Verify --> Tamu: redirect /dashboard?verified=1
+        end
+    end
+end
+@enduml

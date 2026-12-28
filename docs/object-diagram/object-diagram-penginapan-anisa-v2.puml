@@ -1,0 +1,255 @@
+﻿@startuml
+!pragma layout smetana
+title Object Diagram Penginapan Anisa
+
+' ===== Gaya visual mengikuti gambar referensi =====
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam nodesep 28
+skinparam ranksep 38
+skinparam padding 3
+
+skinparam object {
+  BackgroundColor #EAF4FD
+  BorderColor #333333
+  FontColor #17202A
+  ArrowColor #333333
+}
+
+skinparam stereotype {
+  FontColor #5D6D7E
+}
+
+' ================= KOTAK PENGELOLAAN FITUR =================
+object "<u>Login</u>" as fitur_login <<fitur>> {
+  controller = "Fortify + GoogleAuthController"
+  method = "redirect(), callback()"
+}
+
+object "<u>Registrasi</u>" as fitur_registrasi <<fitur>> {
+  controller = "CreateNewUser"
+  method = "create()"
+}
+
+object "<u>Kelola Akun</u>" as fitur_kelola_akun <<fitur>> {
+  controller = "Admin\\UserController"
+  method = "index(), store(), update(), destroy()"
+}
+
+object "<u>Pengaturan Akun</u>" as fitur_pengaturan_akun <<fitur>> {
+  komponen = "profile, security, appearance"
+  aksi = "Logout::__invoke()"
+}
+
+object "<u>Dashboard</u>" as fitur_dashboard <<fitur>> {
+  controller = "AdminController"
+  method = "dashboard(), reservations()"
+}
+
+object "<u>Katalog Kamar</u>" as fitur_katalog_kamar <<fitur>> {
+  controller = "LandingController, GuestRoomController"
+  method = "index(), show()"
+}
+
+object "<u>Kelola Kamar</u>" as fitur_kelola_kamar <<fitur>> {
+  controller = "Admin\\RoomController"
+  method = "index(), store(), update(), destroy()"
+}
+
+object "<u>Kelola Fasilitas</u>" as fitur_kelola_fasilitas <<fitur>> {
+  controller = "Admin\\FacilityController"
+  method = "index(), store(), update(), destroy()"
+}
+
+object "<u>Reservasi Kamar</u>" as fitur_reservasi <<fitur>> {
+  controller = "ReservationController"
+  method = "create(), index(), show(), store(), cancel()"
+}
+
+object "<u>Kelola Reservasi</u>" as fitur_kelola_reservasi <<fitur>> {
+  controller = "ReservationManagementController"
+  method = "updateStatus()"
+}
+
+object "<u>Pembayaran Midtrans</u>" as fitur_pembayaran <<fitur>> {
+  controller = "PaymentController"
+  method = "checkout(), notification()"
+}
+
+object "<u>Laporan Pendapatan</u>" as fitur_laporan <<fitur>> {
+  controller = "RevenueReportController"
+  method = "index(), export()"
+}
+
+object "<u>Kirim Testimoni</u>" as fitur_testimoni <<fitur>> {
+  controller = "TestimonialController"
+  method = "store()"
+}
+
+' ================= OBJEK DATA =================
+object "<u>admin01</u> : User" as admin01 {
+  id = 1
+  name = "Admin Penginapan"
+  email = "admin@penginapananisa"
+  role = "admin"
+  phone = "628123456789"
+  email_verified_at = "2026-12-26 09:00:00"
+}
+
+object "<u>staff01</u> : User" as staff01 {
+  id = 2
+  name = "Staf Resepsionis"
+  email = "staff@penginapananisa"
+  role = "staff"
+  phone = "628987654321"
+  email_verified_at = "2026-12-26 09:00:00"
+}
+
+object "<u>tamu01</u> : User" as tamu01 {
+  id = 3
+  name = "Tamu Pengguna"
+  email = "tamu@penginapananisa"
+  role = "guest"
+  phone = "628112233445"
+  email_verified_at = "2026-12-26 09:00:00"
+}
+
+object "<u>kamar01</u> : Room" as kamar01 {
+  id = 7
+  name = "Kamar Kipas Angin 01"
+  slug = "kamar-07"
+  room_type = "fan"
+  price_per_night = 250000
+  capacity = 2
+  floor = "bawah"
+  status = "available"
+  is_featured = false
+}
+
+object "<u>kamar02</u> : Room" as kamar02 {
+  id = 1
+  name = "Kamar AC 01"
+  slug = "kamar-01"
+  room_type = "ac"
+  price_per_night = 350000
+  capacity = 2
+  floor = "bawah"
+  status = "available"
+  is_featured = false
+}
+
+object "<u>fasilitas01</u> : Facility" as fasilitas01 {
+  id = 1
+  name = "Kipas angin"
+  icon = "fan"
+  description = "Kamar dengan fasilitas kipas angin."
+}
+
+object "<u>fasilitas02</u> : Facility" as fasilitas02 {
+  id = 2
+  name = "AC"
+  icon = "wind"
+  description = "Kamar dengan fasilitas air conditioner (AC)."
+}
+
+object "<u>reservasi01</u> : Reservation" as reservasi01 {
+  id = 101
+  user_id = 3
+  room_id = 7
+  guest_name = "Tamu Pengguna"
+  guest_phone = "628112233445"
+  check_in = "2026-12-27"
+  check_out = "2026-12-27"
+  nights = 1
+  duration_type = "three_hours"
+  start_at = "2026-12-27 08:00:00"
+  end_at = "2026-12-27 11:00:00"
+  total_amount = 100000
+  status = "confirmed"
+  payment_status = "paid"
+  midtrans_order_id = "INV-101-SYNTHETIC"
+  notes = "Cuplikan ilustratif"
+}
+
+object "<u>pembayaran01</u> : Payment" as pembayaran01 {
+  id = 501
+  reservation_id = 101
+  user_id = 3
+  transaction_id = "MID-SYNTHETIC-501"
+  order_id = "INV-101-SYNTHETIC"
+  amount = 100000
+  status = "paid"
+  payment_type = "bank_transfer"
+}
+
+object "<u>testimoni01</u> : Testimonial" as testimoni01 {
+  id = 1
+  name = "Tamu Pengguna"
+  content = "Pelayanan ramah dan kamar bersih."
+  rating = 5
+}
+
+' ================= HUBUNGAN DATA =================
+tamu01 -- reservasi01 : "memiliki reservasi"
+tamu01 -- pembayaran01 : "terkait pembayaran"
+kamar01 -- reservasi01 : "dipesan dalam reservasi"
+reservasi01 -- pembayaran01 : "memiliki pembayaran"
+kamar01 -- fasilitas01 : "memiliki fasilitas"
+kamar02 -- fasilitas02 : "memiliki fasilitas"
+
+' ================= HUBUNGAN FITUR KE OBJEK DATA =================
+fitur_login ..> tamu01
+fitur_registrasi ..> tamu01
+fitur_kelola_akun ..> admin01
+fitur_pengaturan_akun ..> staff01
+fitur_dashboard ..> reservasi01
+fitur_katalog_kamar ..> kamar02
+fitur_kelola_kamar ..> kamar01
+fitur_kelola_fasilitas ..> fasilitas01
+fitur_reservasi ..> reservasi01
+fitur_kelola_reservasi ..> reservasi01
+fitur_pembayaran ..> pembayaran01
+fitur_laporan ..> pembayaran01
+fitur_testimoni ..> testimoni01
+' ================= PETUNJUK TATA LETAK (TIDAK TAMPIL) =================
+' Baris fitur 1
+fitur_login -[hidden]right-> fitur_registrasi
+fitur_registrasi -[hidden]right-> fitur_kelola_akun
+fitur_kelola_akun -[hidden]right-> fitur_pengaturan_akun
+fitur_pengaturan_akun -[hidden]right-> fitur_dashboard
+
+' Baris fitur 2
+fitur_katalog_kamar -[hidden]right-> fitur_kelola_kamar
+fitur_kelola_kamar -[hidden]right-> fitur_kelola_fasilitas
+fitur_kelola_fasilitas -[hidden]right-> fitur_reservasi
+fitur_reservasi -[hidden]right-> fitur_kelola_reservasi
+
+' Baris fitur 3
+fitur_pembayaran -[hidden]right-> fitur_laporan
+fitur_laporan -[hidden]right-> fitur_testimoni
+
+' Hubungan vertikal antarbaris fitur
+fitur_login -[hidden]down-> fitur_katalog_kamar
+fitur_katalog_kamar -[hidden]down-> fitur_pembayaran
+fitur_pembayaran -[hidden]down-> kamar01
+
+' Baris objek data 1
+kamar01 -[hidden]right-> kamar02
+kamar02 -[hidden]right-> admin01
+admin01 -[hidden]right-> staff01
+staff01 -[hidden]right-> tamu01
+
+' Baris objek data 2
+kamar01 -[hidden]down-> fasilitas01
+kamar02 -[hidden]down-> fasilitas02
+fasilitas01 -[hidden]right-> fasilitas02
+fasilitas02 -[hidden]right-> testimoni01
+testimoni01 -[hidden]right-> reservasi01
+reservasi01 -[hidden]right-> pembayaran01
+@enduml
+
+
+

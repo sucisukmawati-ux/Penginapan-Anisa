@@ -10,6 +10,7 @@ use App\Http\Controllers\GuestRoomController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\RevenueReportController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,12 @@ Route::get('/kamar/{room:slug}', [GuestRoomController::class, 'show'])->name('ro
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/laporan-pendapatan', [RevenueReportController::class, 'index'])
+        ->middleware('role:staff')
+        ->name('admin.revenue.index');
+    Route::get('/admin/laporan-pendapatan/unduh', [RevenueReportController::class, 'export'])
+        ->middleware('role:staff')
+        ->name('admin.revenue.export');
     Route::middleware('role:admin')->prefix('/admin')->name('admin.')->group(function () {
         Route::resource('pengguna', UserController::class)->except('show')->parameters(['pengguna' => 'user'])->names('users');
     });
@@ -36,6 +43,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('admin.reservations.update-status');
     Route::middleware('role:admin')->prefix('/admin')->name('admin.')->group(function () {
         Route::resource('kamar', RoomController::class)->except('show')->parameters(['kamar' => 'room'])->names('rooms');
+        Route::patch('kamar/{room}/status', [RoomController::class, 'updateStatus'])->name('rooms.update-status');
         Route::resource('fasilitas', FacilityController::class)->except('show')->parameters(['fasilitas' => 'facility'])->names('facilities');
     });
 

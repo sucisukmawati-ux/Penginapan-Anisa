@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="960" viewBox="0 0 2700 960">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.main{font-size:20px;font-weight:bold}.note{font-size:11px}.head{font-size:14px;font-weight:bold}.item{font-size:11px}.file{font-size:9px;fill:#4B5563}</style>
+<text x="30" y="42" class="main">Peta Fitur Penginapan Anisa — 45 diagram alur per fitur</text>
+<text x="30" y="70" class="note">Indeks visual seluruh diagram fitur yang tersedia di docs/uml/fitur. Setiap diagram detail tetap menjadi sumber alur masing-masing.</text>
+<rect x="30" y="92" width="500" height="52" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="280" y="124" text-anchor="middle" class="head">Publik dan alur tamu</text>
+<rect x="30" y="156" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="176" class="item">01 | Beranda</text>
+<text x="38" y="194" class="file">01-beranda.drawio</text>
+<rect x="30" y="214" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="234" class="item">02 | Cari Kamar</text>
+<text x="38" y="252" class="file">02-cari-kamar.drawio</text>
+<rect x="30" y="272" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="292" class="item">03 | Detail Kamar</text>
+<text x="38" y="310" class="file">03-detail-kamar.drawio</text>
+<rect x="30" y="330" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="350" class="item">04 | Reservasi</text>
+<text x="38" y="368" class="file">04-reservasi.drawio</text>
+<rect x="30" y="388" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="408" class="item">05 | Pembayaran</text>
+<text x="38" y="426" class="file">05-pembayaran.drawio</text>
+<rect x="30" y="446" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="466" class="item">06 | Notifikasi Midtrans</text>
+<text x="38" y="484" class="file">06-notifikasi-midtrans.drawio</text>
+<rect x="30" y="504" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="524" class="item">07 | Riwayat Reservasi</text>
+<text x="38" y="542" class="file">07-riwayat-reservasi.drawio</text>
+<rect x="30" y="562" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="582" class="item">08 | Detail Reservasi</text>
+<text x="38" y="600" class="file">08-detail-reservasi.drawio</text>
+<rect x="30" y="620" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="640" class="item">09 | Pembatalan Reservasi</text>
+<text x="38" y="658" class="file">09-pembatalan-reservasi.drawio</text>
+<rect x="30" y="678" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="38" y="698" class="item">10 | Kirim Testimoni</text>
+<text x="38" y="716" class="file">10-kirim-testimoni.drawio</text>
+<rect x="560" y="92" width="500" height="52" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="810" y="124" text-anchor="middle" class="head">Akun dan keamanan</text>
+<rect x="560" y="156" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="176" class="item">11 | Login</text>
+<text x="568" y="194" class="file">11-login.drawio</text>
+<rect x="560" y="214" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="234" class="item">12 | Register</text>
+<text x="568" y="252" class="file">12-register.drawio</text>
+<rect x="560" y="272" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="292" class="item">13 | Login Google</text>
+<text x="568" y="310" class="file">13-login-google.drawio</text>
+<rect x="560" y="330" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="350" class="item">14 | Lupa Sandi</text>
+<text x="568" y="368" class="file">14-lupa-sandi.drawio</text>
+<rect x="560" y="388" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="408" class="item">15 | Reset Sandi</text>
+<text x="568" y="426" class="file">15-reset-sandi.drawio</text>
+<rect x="560" y="446" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="466" class="item">16 | Verifikasi Email</text>
+<text x="568" y="484" class="file">16-verifikasi-email.drawio</text>
+<rect x="560" y="504" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="524" class="item">17 | Autentikasi Dua Faktor</text>
+<text x="568" y="542" class="file">17-autentikasi-dua-faktor.drawio</text>
+<rect x="560" y="562" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="582" class="item">18 | Konfirmasi Sandi</text>
+<text x="568" y="600" class="file">18-konfirmasi-sandi.drawio</text>
+<rect x="560" y="620" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="640" class="item">19 | Logout</text>
+<text x="568" y="658" class="file">19-logout.drawio</text>
+<rect x="560" y="678" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="698" class="item">20 | Pengaturan Profil</text>
+<text x="568" y="716" class="file">20-pengaturan-profil.drawio</text>
+<rect x="560" y="736" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="756" class="item">21 | Pengaturan Keamanan</text>
+<text x="568" y="774" class="file">21-pengaturan-keamanan.drawio</text>
+<rect x="560" y="794" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="568" y="814" class="item">22 | Pengaturan Tampilan</text>
+<text x="568" y="832" class="file">22-pengaturan-tampilan.drawio</text>
+<rect x="1090" y="92" width="500" height="52" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1340" y="124" text-anchor="middle" class="head">Operasional staf</text>
+<rect x="1090" y="156" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="176" class="item">23 | Login Staf</text>
+<text x="1098" y="194" class="file">23-login-staf.drawio</text>
+<rect x="1090" y="214" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="234" class="item">24 | Dashboard Staf</text>
+<text x="1098" y="252" class="file">24-dashboard-staf.drawio</text>
+<rect x="1090" y="272" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="292" class="item">25 | Daftar Reservasi Staf</text>
+<text x="1098" y="310" class="file">25-daftar-reservasi-staf.drawio</text>
+<rect x="1090" y="330" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="350" class="item">26 | Detail Reservasi Staf</text>
+<text x="1098" y="368" class="file">26-detail-reservasi-staf.drawio</text>
+<rect x="1090" y="388" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="408" class="item">27 | Ubah Status Reservasi Staf</text>
+<text x="1098" y="426" class="file">27-ubah-status-reservasi-staf.drawio</text>
+<rect x="1090" y="446" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1098" y="466" class="item">28 | Unduh Laporan Pendapatan</text>
+<text x="1098" y="484" class="file">28-unduh-laporan-pendapatan.drawio</text>
+<rect x="1620" y="92" width="500" height="52" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1870" y="124" text-anchor="middle" class="head">Akses admin, kamar, fasilitas</text>
+<rect x="1620" y="156" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="176" class="item">29 | Login Admin</text>
+<text x="1628" y="194" class="file">29-login-admin.drawio</text>
+<rect x="1620" y="214" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="234" class="item">30 | Dashboard Admin</text>
+<text x="1628" y="252" class="file">30-dashboard-admin.drawio</text>
+<rect x="1620" y="272" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="292" class="item">31 | Data Kamar</text>
+<text x="1628" y="310" class="file">31-data-kamar.drawio</text>
+<rect x="1620" y="330" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="350" class="item">32 | Tambah Kamar</text>
+<text x="1628" y="368" class="file">32-tambah-kamar.drawio</text>
+<rect x="1620" y="388" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="408" class="item">33 | Edit Kamar</text>
+<text x="1628" y="426" class="file">33-edit-kamar.drawio</text>
+<rect x="1620" y="446" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="466" class="item">34 | Hapus Kamar</text>
+<text x="1628" y="484" class="file">34-hapus-kamar.drawio</text>
+<rect x="1620" y="504" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="524" class="item">35 | Data Fasilitas</text>
+<text x="1628" y="542" class="file">35-data-fasilitas.drawio</text>
+<rect x="1620" y="562" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="582" class="item">36 | Tambah Fasilitas</text>
+<text x="1628" y="600" class="file">36-tambah-fasilitas.drawio</text>
+<rect x="1620" y="620" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="640" class="item">37 | Edit Fasilitas</text>
+<text x="1628" y="658" class="file">37-edit-fasilitas.drawio</text>
+<rect x="1620" y="678" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="1628" y="698" class="item">38 | Hapus Fasilitas</text>
+<text x="1628" y="716" class="file">38-hapus-fasilitas.drawio</text>
+<rect x="2150" y="92" width="500" height="52" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2400" y="124" text-anchor="middle" class="head">Reservasi dan pengguna admin</text>
+<rect x="2150" y="156" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="176" class="item">39 | Data Reservasi Admin</text>
+<text x="2158" y="194" class="file">39-data-reservasi-admin.drawio</text>
+<rect x="2150" y="214" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="234" class="item">40 | Ubah Status Reservasi Admin</text>
+<text x="2158" y="252" class="file">40-ubah-status-reservasi-admin.drawio</text>
+<rect x="2150" y="272" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="292" class="item">41 | Data Pengguna</text>
+<text x="2158" y="310" class="file">41-data-pengguna.drawio</text>
+<rect x="2150" y="330" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="350" class="item">42 | Tambah Pengguna</text>
+<text x="2158" y="368" class="file">42-tambah-pengguna.drawio</text>
+<rect x="2150" y="388" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="408" class="item">43 | Edit Pengguna</text>
+<text x="2158" y="426" class="file">43-edit-pengguna.drawio</text>
+<rect x="2150" y="446" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="466" class="item">44 | Hapus Pengguna</text>
+<text x="2158" y="484" class="file">44-hapus-pengguna.drawio</text>
+<rect x="2150" y="504" width="500" height="50" fill="#FFFFFF" stroke="#4B5563"/>
+<text x="2158" y="524" class="item">45 | Pengaturan Akun Admin</text>
+<text x="2158" y="542" class="file">45-pengaturan-akun-admin.drawio</text>
+</svg>

@@ -1,0 +1,47 @@
+@startuml
+title Registrasi Akun Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman daftar akun;
+|#F3F4F6|Sistem|
+:Menampilkan form nama, email, nomor WhatsApp, password, dan konfirmasi password;
+|#EAF3FB|Tamu|
+:Mengisi data pendaftaran;
+|#F3F4F6|Sistem|
+:Memvalidasi data dan keunikan email;
+if (Data valid?) then (Ya)
+  :Membuat akun dengan role guest;
+  :Menyimpan password dalam bentuk hash;
+  :Membuat sesi login;
+  :Mengarahkan ke halaman verifikasi email;
+else (Tidak)
+  :Menampilkan pesan kesalahan validasi;
+endif
+stop
+@enduml

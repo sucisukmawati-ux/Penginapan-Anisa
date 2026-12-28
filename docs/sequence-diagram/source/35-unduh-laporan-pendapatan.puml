@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengunduh Laporan Pendapatan (CSV)</b>
+actor "Staf" as Staf
+participant "RevenueReportController" as Ctrl
+participant "RevenueReportService" as Service
+participant "Payment" as Payment
+database "Basis Data" as DB
+
+Staf -> Ctrl: GET /admin/laporan-pendapatan/unduh?from_date&to_date&group_by
+note over Staf,Ctrl: Middleware auth, verified, dan role:staff. Admin juga berwenang.
+Ctrl -> Ctrl: validasi from_date/to_date wajib format Y-m-d, to >= from, group_by day|month
+alt Filter tidak valid
+    Ctrl --> Staf: kembali dengan error validasi
+else Filter valid
+    Ctrl -> Service: summarize(from startOfDay, to endOfDay, grouping)
+    Service -> Payment: ambil payment status paid pada rentang updated_at
+    Payment -> DB: SELECT amount, updated_at FROM payments WHERE status='paid'
+    DB --> Payment: data pembayaran lunas
+    Payment --> Service: koleksi payment
+    Service --> Ctrl: rows terkelompok dan terurut
+    Ctrl -> Ctrl: susun nama file laporan-pendapatan-harian|bulanan-{from}-sampai-{to}.csv
+    Ctrl --> Staf: stream unduhan CSV UTF-8 BOM
+    note over Staf: Isi CSV: header Periode, Jumlah pembayaran lunas, Pendapatan (Rp) dipisahkan titik koma dan nominal format 2 desimal dengan koma.
+end
+@enduml

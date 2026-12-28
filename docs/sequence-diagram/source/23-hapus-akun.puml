@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menghapus Akun Sendiri</b>
+actor "Tamu" as Tamu
+participant "Modal Hapus Akun" as Modal
+participant "Aksi Logout" as Logout
+participant "Auth Guard" as Auth
+participant "Session" as Session
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Modal: buka konfirmasi hapus akun dari halaman profil
+Modal --> Tamu: minta kata sandi saat ini
+Tamu -> Modal: submit deleteUser(password)
+Modal -> Modal: validasi current_password
+alt Kata sandi salah
+    Modal --> Tamu: tampilkan error password
+else Kata sandi benar
+    Modal -> Logout: logout pengguna
+    Logout -> Auth: logout()
+    Logout -> Session: invalidate dan regenerateToken
+    Modal -> UserModel: delete pengguna yang sedang login
+    UserModel -> DB: DELETE users
+    DB --> UserModel: akun terhapus
+    Modal --> Tamu: redirect / (halaman utama)
+end
+note over Tamu: Opsi hapus akun ditampilkan untuk pengguna terautentikasi dengan email terverifikasi.
+@enduml

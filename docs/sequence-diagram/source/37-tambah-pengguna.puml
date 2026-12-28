@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menambah Pengguna Baru</b>
+actor "Admin" as Admin
+participant "UserController" as Ctrl
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: GET /admin/pengguna/create
+Ctrl --> Admin: tampilkan form pengguna kosong
+Admin -> Ctrl: POST /admin/pengguna (name, email, phone, role, password, konfirmasi)
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: validasi name, email unik, phone opsional, role valid, password confirmed min 8
+alt Data tidak valid
+    Ctrl --> Admin: kembali dengan error validasi
+else Data valid
+    Ctrl -> Ctrl: hash password, set email_verified_at=now(), hapus password_confirmation
+    Ctrl -> UserModel: create(data)
+    UserModel -> DB: INSERT users
+    DB --> UserModel: pengguna tersimpan
+    UserModel --> Ctrl: pengguna baru
+    Ctrl --> Admin: redirect /admin/pengguna dengan pesan sukses
+end
+note over Admin: Pengguna yang dibuat Admin langsung dianggap email terverifikasi.
+@enduml

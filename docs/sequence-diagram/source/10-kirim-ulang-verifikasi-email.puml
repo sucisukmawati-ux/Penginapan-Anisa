@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengirim Ulang Email Verifikasi</b>
+actor "Tamu" as Tamu
+participant "Fortify Verification" as Verify
+participant "User" as UserModel
+participant "Layanan Email" as Mail
+participant "Session" as Session
+
+Tamu -> Verify: POST /email/verification-notification
+Verify -> UserModel: cek hasVerifiedEmail()
+alt Email sudah terverifikasi
+    UserModel --> Verify: true
+    Verify --> Tamu: redirect intended /dashboard
+else Email belum terverifikasi
+    UserModel --> Verify: false
+    Verify -> UserModel: sendEmailVerificationNotification()
+    UserModel -> Mail: kirim tautan verifikasi bertanda tangan
+    Mail --> Tamu: email verifikasi baru
+    Verify -> Session: flash status verification-link-sent
+    Verify --> Tamu: kembali ke halaman sebelumnya
+end
+note over Tamu: Tombol kirim ulang pada halaman profil memanggil notifikasi verifikasi yang sama.
+@enduml

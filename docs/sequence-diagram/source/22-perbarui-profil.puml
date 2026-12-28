@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Memperbarui Profil Pengguna</b>
+actor "Tamu" as Tamu
+participant "Livewire Profil" as Profil
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Profil: GET /settings/profile
+Profil --> Tamu: tampilkan nama dan email saat ini
+Tamu -> Profil: ubah nama/email lalu submit updateProfileInformation
+Profil -> Profil: validasi name dan email unik
+alt Data tidak valid
+    Profil --> Tamu: tampilkan error validasi
+else Data valid
+    Profil -> UserModel: fill(name, email)
+    opt Email berubah
+        Profil -> UserModel: email_verified_at = null
+    end
+    Profil -> UserModel: save()
+    UserModel -> DB: UPDATE users
+    DB --> UserModel: data tersimpan
+    Profil --> Tamu: toast "Profile updated."
+end
+note over Tamu: Jika email berubah, pengguna dapat meminta tautan verifikasi baru dari halaman profil.
+@enduml

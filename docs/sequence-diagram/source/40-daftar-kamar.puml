@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Daftar Kamar Admin</b>
+actor "Admin" as Admin
+participant "RoomController" as Ctrl
+participant "Room" as RoomModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: GET /admin/kamar?q&type&status&featured&sort
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: normalisasi filter (q, type, status, featured, sort, default latest)
+Ctrl -> RoomModel: query with(facilities), withCount(reservations), terapkan filter dan sort
+RoomModel -> DB: SELECT rooms beserta relasi dan jumlah reservasi
+DB --> RoomModel: data kamar
+RoomModel --> Ctrl: paginator 12 kamar
+Ctrl -> RoomModel: hitung statistik total, available, unavailable, maintenance, featured
+RoomModel -> DB: SELECT SUM(CASE ...) FROM rooms
+DB --> RoomModel: statistik kamar
+RoomModel --> Ctrl: ringkasan status kamar
+Ctrl --> Admin: tampilkan daftar kamar, filter, dan statistik
+@enduml

@@ -14,11 +14,39 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $users = User::query()->withCount('reservations')->latest()->paginate(20);
+        $search = trim((string) $request->query('q', ''));
+        $role = (string) $request->query('role', '');
 
-        return view('admin.users', compact('users'));
+        $users = User::query()
+            ->withCount('reservations')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', '%'.$search.'%')
+                        ->orWhere('email', 'like', '%'.$search.'%')
+                        ->orWhere('phone', 'like', '%'.$search.'%');
+                });
+            })
+            ->when(in_array($role, UserRole::values(), true), fn ($query) => $query->where('role', $role))
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
+
+        $totalUsers = User::query()->count();
+        $guestCount = User::query()->where('role', UserRole::GUEST)->count();
+        $staffCount = User::query()->where('role', UserRole::STAFF)->count();
+        $adminCount = User::query()->where('role', UserRole::ADMIN)->count();
+
+        return view('admin.users', compact(
+            'adminCount',
+            'guestCount',
+            'role',
+            'search',
+            'staffCount',
+            'totalUsers',
+            'users',
+        ));
     }
 
     public function create(): View

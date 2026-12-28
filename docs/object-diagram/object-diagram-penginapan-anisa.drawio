@@ -1,0 +1,83 @@
+<mxfile host="65bd71144e">
+    <diagram id="object-diagram-penginapan-anisa" name="Object Diagram Penginapan Anisa">
+        <mxGraphModel dx="762" dy="265" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="object_u1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;u1 : Pengguna (User)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 1&lt;br&gt;nama (name) = Tamu Ilustratif&lt;br&gt;alamat email (email) = tamu@example.test&lt;br&gt;peran (role) = guest (tamu)&lt;br&gt;telepon (phone) = 628000000000" vertex="1">
+                    <mxGeometry height="145" width="330" x="620" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_km1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;km1 : Kamar (Room)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 7&lt;br&gt;nama (name) = Kamar Kipas Angin 01&lt;br&gt;slug URL (slug) = kamar-07&lt;br&gt;jenis kamar (room_type) = fan (kipas angin)&lt;br&gt;lantai (floor) = bawah&lt;br&gt;status = available (tersedia)&lt;br&gt;kapasitas (capacity) = 2&lt;br&gt;tarif per malam (price_per_night) = 250000" vertex="1">
+                    <mxGeometry height="202" width="330" x="70" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_f1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;f1 : Fasilitas (Facility)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 1&lt;br&gt;nama (name) = Kipas angin&lt;br&gt;ikon (icon) = fan (kipas angin)&lt;br&gt;deskripsi (description) = Fasilitas kipas angin." vertex="1">
+                    <mxGeometry height="126" width="330" x="70" y="770" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_km2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;km2 : Kamar (Room)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 1&lt;br&gt;nama (name) = Kamar AC 01&lt;br&gt;slug URL (slug) = kamar-01&lt;br&gt;jenis kamar (room_type) = ac (AC)&lt;br&gt;lantai (floor) = bawah&lt;br&gt;status = available (tersedia)&lt;br&gt;kapasitas (capacity) = 2&lt;br&gt;tarif per malam (price_per_night) = 350000" vertex="1">
+                    <mxGeometry height="202" width="330" x="1490" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_f2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;f2 : Fasilitas (Facility)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 2&lt;br&gt;nama (name) = AC&lt;br&gt;ikon (icon) = wind (pendingin udara)&lt;br&gt;deskripsi (description) = Fasilitas air conditioner." vertex="1">
+                    <mxGeometry height="126" width="330" x="1520" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_r1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;r1 : Reservasi (Reservation)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 101&lt;br&gt;id pengguna (user_id) = 1&lt;br&gt;id kamar (room_id) = 7&lt;br&gt;nama tamu (guest_name) = Tamu Ilustratif&lt;br&gt;telepon tamu (guest_phone) = 628000000000&lt;br&gt;tanggal masuk (check_in) = 2026-12-27&lt;br&gt;tanggal keluar (check_out) = 2026-12-27&lt;br&gt;jumlah malam (nights) = 1&lt;br&gt;durasi (duration_type) = three_hours (3 jam)&lt;br&gt;waktu mulai (start_at) = 2026-12-27 08:00:00&lt;br&gt;waktu selesai (end_at) = 2026-12-27 11:00:00&lt;br&gt;total biaya (total_amount) = 100000&lt;br&gt;status = confirmed (dikonfirmasi)&lt;br&gt;status pembayaran (payment_status) = paid (lunas)&lt;br&gt;id pesanan Midtrans (midtrans_order_id) = INV-101-SYNTHETIC&lt;br&gt;catatan (notes) = Cuplikan ilustratif" vertex="1">
+                    <mxGeometry height="354" width="330" x="620" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_p1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;p1 : Pembayaran (Payment)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 501&lt;br&gt;id reservasi (reservation_id) = 101&lt;br&gt;id pengguna (user_id) = 1&lt;br&gt;id transaksi (transaction_id) = MID-SYNTHETIC-501&lt;br&gt;id pesanan (order_id) = INV-101-SYNTHETIC&lt;br&gt;nominal (amount) = 100000&lt;br&gt;status = paid (lunas)&lt;br&gt;metode pembayaran (payment_type) = bank_transfer (transfer bank)" vertex="1">
+                    <mxGeometry height="202" width="330" x="1160" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="object_t1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F1F1F;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=10;" value="&lt;div style=&quot;font-weight:bold;text-decoration:underline;text-align:center;font-size:12px&quot;&gt;t1 : Testimoni (Testimonial)&lt;/div&gt;&lt;hr style=&quot;margin:3px 0&quot;&gt;id = 1&lt;br&gt;nama (name) = Tamu Ilustratif&lt;br&gt;isi (content) = Pengalaman menginap yang nyaman.&lt;br&gt;rating = 5" vertex="1">
+                    <mxGeometry height="126" width="330" x="1490" y="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="link_user_reservation" edge="1" parent="1" source="object_u1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;" target="object_r1" value="Pengguna memiliki reservasi">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="785" y="205"/>
+                            <mxPoint x="785" y="440"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link_user_payment" edge="1" parent="1" source="object_u1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="object_p1" value="Pengguna terkait pembayaran">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1000" y="132"/>
+                            <mxPoint x="1325" y="132"/>
+                            <mxPoint x="1325" y="440"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link_room_reservation" edge="1" parent="1" source="object_km1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;" target="object_r1" value="Kamar dipesan dalam reservasi">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="400" y="531"/>
+                            <mxPoint x="620" y="531"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link_room_facility" edge="1" parent="1" source="object_km1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;" target="object_f1" value="Kamar memiliki fasilitas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="632"/>
+                            <mxPoint x="235" y="770"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link_second_room_facility" edge="1" parent="1" source="object_km2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;" target="object_f2" value="Kamar memiliki fasilitas">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1655" y="262"/>
+                            <mxPoint x="1655" y="390"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="link_reservation_payment" edge="1" parent="1" source="object_r1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#333333;fontFamily=Arial;fontSize=9;" target="object_p1" value="Reservasi memiliki pembayaran">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1020" y="540"/>
+                            <mxPoint x="1020" y="541"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

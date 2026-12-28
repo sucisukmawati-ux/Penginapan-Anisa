@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Dashboard Operasional</b>
+actor "Staf" as Staf
+participant "AdminController" as Ctrl
+participant "Room" as RoomModel
+participant "Payment" as Payment
+participant "Reservation" as Reservation
+database "Basis Data" as DB
+
+Staf -> Ctrl: GET /dashboard atau /admin/dashboard
+note over Staf,Ctrl: Middleware auth dan verified. Admin juga dapat membuka dashboard.
+Ctrl -> Ctrl: cek role pengguna (Admin atau Staf)
+alt Bukan Admin dan bukan Staf
+    Ctrl --> Staf: redirect /kamar
+else Admin atau Staf
+    Ctrl -> RoomModel: hitung total dan tersedia per room_type serta per floor
+    RoomModel -> DB: SELECT room_type, floor, COUNT(*), SUM(status='available')
+    DB --> RoomModel: statistik kamar
+    Ctrl -> Payment: ambil pembayaran lunas bulan ini (updated_at)
+    Payment -> DB: SELECT payments WHERE status=paid AND updated_at BETWEEN awal dan akhir bulan
+    Ctrl -> Payment: jumlahkan amount dan hitung reservation_id unik
+    Payment -> DB: SELECT SUM(amount), COUNT(DISTINCT reservation_id)
+    Ctrl -> Reservation: hitung check-in hari ini dan reservasi pending
+    Reservation -> DB: SELECT COUNT(*) reservations
+    Ctrl -> Reservation: hitung reservasi bulan ini dan ambil 5 terbaru
+    Reservation -> DB: SELECT reservations beserta room dan user
+    DB --> Reservation: data reservasi
+    Reservation --> Ctrl: ringkasan reservasi
+    Ctrl --> Staf: tampilkan dashboard dengan statistik nyata
+    note over Staf: Laporan pendapatan terpisah di /admin/laporan-pendapatan, bukan bagian dashboard.
+end
+@enduml

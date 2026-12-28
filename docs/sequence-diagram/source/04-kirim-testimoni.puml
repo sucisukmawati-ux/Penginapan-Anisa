@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengirim Testimoni</b>
+actor "Tamu" as Tamu
+participant "TestimonialController" as Ctrl
+participant "Testimonial" as Testimonial
+database "Basis Data" as DB
+
+Tamu -> Ctrl: POST /testimoni (throttle 5 permintaan per menit)
+alt Batas permintaan terlampaui
+    Ctrl --> Tamu: HTTP 429 Too Many Requests
+else Dalam batas permintaan
+    Ctrl -> Ctrl: cek Schema::hasTable('testimonials')
+    alt Tabel testimonials belum tersedia
+        Ctrl --> Tamu: kembali dengan error "Sistem testimoni belum siap"
+    else Tabel tersedia
+        Ctrl -> Ctrl: validasi name, content, rating
+        alt Data tidak valid
+            Ctrl --> Tamu: kembali dengan error validasi
+        else Data valid
+            Ctrl -> Testimonial: create(name, content, rating)
+            Testimonial -> DB: INSERT testimonials
+            DB --> Testimonial: testimoni tersimpan
+            Ctrl --> Tamu: redirect /#testimoni dan pesan sukses rating
+        end
+    end
+end
+@enduml

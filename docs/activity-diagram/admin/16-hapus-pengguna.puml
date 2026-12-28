@@ -1,0 +1,50 @@
+@startuml
+title Hapus Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Admin|
+start
+:Menekan tombol Hapus pada pengguna;
+|#F3F4F6|Sistem|
+:Memeriksa role admin;
+if (Admin?) then (Ya)
+  if (Pengguna adalah akun sendiri?) then (Ya)
+    :Menampilkan pesan akun sendiri tidak dapat dihapus;
+  else (Tidak)
+    :Memeriksa riwayat reservasi pengguna;
+    if (Pengguna memiliki reservasi?) then (Ya)
+      :Menampilkan pesan pengguna tidak dapat dihapus;
+    else (Tidak)
+      :Menghapus pengguna;
+      :Mengarahkan ke daftar pengguna dengan pesan sukses;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan 403 akses ditolak;
+endif
+stop
+@enduml

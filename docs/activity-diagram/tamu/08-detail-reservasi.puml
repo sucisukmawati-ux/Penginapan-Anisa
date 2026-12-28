@@ -1,0 +1,53 @@
+@startuml
+title Detail Reservasi dan Status Pembayaran
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka detail reservasi;
+|#F3F4F6|Sistem|
+:Memeriksa status login dan hak akses;
+if (Pemilik, staf, atau admin?) then (Ya)
+  :Memuat kamar, fasilitas, pengguna, dan pembayaran;
+  :Menampilkan jadwal, durasi, total, status, dan order ID;
+  |#EAF3FB|Tamu|
+  :Memilih aksi pada reservasi;
+  |#F3F4F6|Sistem|
+  if (Membayar?) then (Ya)
+    :Membuka proses pembayaran;
+  else (Tidak)
+    if (Membatalkan?) then (Ya)
+      :Membuka proses pembatalan;
+    else (Tidak)
+      :Kembali ke riwayat reservasi;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan halaman 403 akses ditolak;
+endif
+stop
+@enduml

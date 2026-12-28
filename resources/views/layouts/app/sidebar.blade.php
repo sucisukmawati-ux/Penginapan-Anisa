@@ -9,6 +9,32 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         @include('partials.head')
+        <style>
+            @media (min-width: 1024px) {
+                [data-flux-sidebar] {
+                    width: 15rem;
+                    padding: 0.75rem;
+                }
+            }
+
+            [data-flux-sidebar] [data-flux-sidebar-group] > div:first-child {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.6875rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #8b938a;
+            }
+
+            [data-flux-sidebar] [data-flux-sidebar-item] {
+                height: 2.125rem;
+            }
+
+            [data-flux-sidebar] [data-flux-sidebar-item] [data-content] {
+                font-size: 0.8125rem;
+                font-weight: 500;
+            }
+        </style>
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         @if ($user)
@@ -27,6 +53,9 @@
                     @if ($isAdmin || $isStaff)
                         <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                             {{ __('Dashboard') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="chart-bar" :href="route('admin.revenue.index')" :current="request()->routeIs('admin.revenue.*')" wire:navigate>
+                            {{ __('Laporan Pendapatan') }}
                         </flux:sidebar.item>
                     @endif
                     @if ($isAdmin)

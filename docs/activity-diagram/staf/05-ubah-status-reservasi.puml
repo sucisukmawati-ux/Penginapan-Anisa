@@ -1,0 +1,57 @@
+@startuml
+title Ubah Status Reservasi oleh Staf
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Staf|
+start
+:Memilih status baru pada daftar reservasi;
+|#F3F4F6|Sistem|
+:Memvalidasi status pending, confirmed, checked_in, checked_out, atau cancelled;
+if (Status valid?) then (Ya)
+  :Memeriksa role staf atau admin;
+  if (Staf atau admin?) then (Ya)
+    :Mengunci data kamar dan reservasi;
+    if (Status baru perlu cek jadwal?) then (Ya)
+      :Mengambil jadwal reservasi;
+      if (Tidak bertabrakan dengan reservasi lain?) then (Ya)
+        :Menyimpan status baru;
+        :Menampilkan pesan status berhasil diperbarui;
+      else (Tidak)
+        :Menampilkan pesan jadwal kamar bertabrakan;
+      endif
+    else (Tidak)
+      :Menyimpan status baru;
+      :Menampilkan pesan status berhasil diperbarui;
+    endif
+  else (Tidak)
+    :Menampilkan 403 akses ditolak;
+  endif
+else (Tidak)
+  :Menampilkan kesalahan validasi status;
+endif
+stop
+@enduml

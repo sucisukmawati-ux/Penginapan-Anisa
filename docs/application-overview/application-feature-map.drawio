@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="peta-45-fitur" name="Peta 45 Fitur">
+    <mxGraphModel dx="2700" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2700" pageHeight="960" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="map_title" value="Peta Fitur Penginapan Anisa — 45 diagram alur per fitur" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="18" width="2200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="map_note" value="Indeks visual seluruh diagram fitur yang tersedia di docs/uml/fitur. Setiap diagram detail tetap menjadi sumber alur masing-masing." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="54" width="2500" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="group_1" value="Publik dan alur tamu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4FA;strokeColor=#1F1F1F;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="92" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_01" value="&lt;b&gt;01 | Beranda&lt;/b&gt;&lt;br&gt;01-beranda.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="156" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_02" value="&lt;b&gt;02 | Cari Kamar&lt;/b&gt;&lt;br&gt;02-cari-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="214" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_03" value="&lt;b&gt;03 | Detail Kamar&lt;/b&gt;&lt;br&gt;03-detail-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="272" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_04" value="&lt;b&gt;04 | Reservasi&lt;/b&gt;&lt;br&gt;04-reservasi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="330" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_05" value="&lt;b&gt;05 | Pembayaran&lt;/b&gt;&lt;br&gt;05-pembayaran.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="388" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_06" value="&lt;b&gt;06 | Notifikasi Midtrans&lt;/b&gt;&lt;br&gt;06-notifikasi-midtrans.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="446" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_07" value="&lt;b&gt;07 | Riwayat Reservasi&lt;/b&gt;&lt;br&gt;07-riwayat-reservasi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="504" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_08" value="&lt;b&gt;08 | Detail Reservasi&lt;/b&gt;&lt;br&gt;08-detail-reservasi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="562" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_09" value="&lt;b&gt;09 | Pembatalan Reservasi&lt;/b&gt;&lt;br&gt;09-pembatalan-reservasi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="620" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_10" value="&lt;b&gt;10 | Kirim Testimoni&lt;/b&gt;&lt;br&gt;10-kirim-testimoni.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="678" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group_2" value="Akun dan keamanan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4FA;strokeColor=#1F1F1F;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="560" y="92" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_11" value="&lt;b&gt;11 | Login&lt;/b&gt;&lt;br&gt;11-login.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="156" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_12" value="&lt;b&gt;12 | Register&lt;/b&gt;&lt;br&gt;12-register.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="214" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_13" value="&lt;b&gt;13 | Login Google&lt;/b&gt;&lt;br&gt;13-login-google.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="272" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_14" value="&lt;b&gt;14 | Lupa Sandi&lt;/b&gt;&lt;br&gt;14-lupa-sandi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_15" value="&lt;b&gt;15 | Reset Sandi&lt;/b&gt;&lt;br&gt;15-reset-sandi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="388" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_16" value="&lt;b&gt;16 | Verifikasi Email&lt;/b&gt;&lt;br&gt;16-verifikasi-email.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="446" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_17" value="&lt;b&gt;17 | Autentikasi Dua Faktor&lt;/b&gt;&lt;br&gt;17-autentikasi-dua-faktor.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="504" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_18" value="&lt;b&gt;18 | Konfirmasi Sandi&lt;/b&gt;&lt;br&gt;18-konfirmasi-sandi.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="562" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_19" value="&lt;b&gt;19 | Logout&lt;/b&gt;&lt;br&gt;19-logout.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="620" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_20" value="&lt;b&gt;20 | Pengaturan Profil&lt;/b&gt;&lt;br&gt;20-pengaturan-profil.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="678" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_21" value="&lt;b&gt;21 | Pengaturan Keamanan&lt;/b&gt;&lt;br&gt;21-pengaturan-keamanan.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="736" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_22" value="&lt;b&gt;22 | Pengaturan Tampilan&lt;/b&gt;&lt;br&gt;22-pengaturan-tampilan.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="794" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group_3" value="Operasional staf" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4FA;strokeColor=#1F1F1F;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="92" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_23" value="&lt;b&gt;23 | Login Staf&lt;/b&gt;&lt;br&gt;23-login-staf.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="156" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_24" value="&lt;b&gt;24 | Dashboard Staf&lt;/b&gt;&lt;br&gt;24-dashboard-staf.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="214" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_25" value="&lt;b&gt;25 | Daftar Reservasi Staf&lt;/b&gt;&lt;br&gt;25-daftar-reservasi-staf.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="272" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_26" value="&lt;b&gt;26 | Detail Reservasi Staf&lt;/b&gt;&lt;br&gt;26-detail-reservasi-staf.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="330" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_27" value="&lt;b&gt;27 | Ubah Status Reservasi Staf&lt;/b&gt;&lt;br&gt;27-ubah-status-reservasi-staf.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="388" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_28" value="&lt;b&gt;28 | Unduh Laporan Pendapatan&lt;/b&gt;&lt;br&gt;28-unduh-laporan-pendapatan.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="446" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group_4" value="Akses admin, kamar, fasilitas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4FA;strokeColor=#1F1F1F;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="92" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_29" value="&lt;b&gt;29 | Login Admin&lt;/b&gt;&lt;br&gt;29-login-admin.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="156" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_30" value="&lt;b&gt;30 | Dashboard Admin&lt;/b&gt;&lt;br&gt;30-dashboard-admin.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="214" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_31" value="&lt;b&gt;31 | Data Kamar&lt;/b&gt;&lt;br&gt;31-data-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="272" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_32" value="&lt;b&gt;32 | Tambah Kamar&lt;/b&gt;&lt;br&gt;32-tambah-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="330" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_33" value="&lt;b&gt;33 | Edit Kamar&lt;/b&gt;&lt;br&gt;33-edit-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="388" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_34" value="&lt;b&gt;34 | Hapus Kamar&lt;/b&gt;&lt;br&gt;34-hapus-kamar.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="446" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_35" value="&lt;b&gt;35 | Data Fasilitas&lt;/b&gt;&lt;br&gt;35-data-fasilitas.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="504" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_36" value="&lt;b&gt;36 | Tambah Fasilitas&lt;/b&gt;&lt;br&gt;36-tambah-fasilitas.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="562" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_37" value="&lt;b&gt;37 | Edit Fasilitas&lt;/b&gt;&lt;br&gt;37-edit-fasilitas.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="620" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_38" value="&lt;b&gt;38 | Hapus Fasilitas&lt;/b&gt;&lt;br&gt;38-hapus-fasilitas.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="678" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="group_5" value="Reservasi dan pengguna admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4FA;strokeColor=#1F1F1F;align=center;verticalAlign=middle;fontFamily=Arial;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="92" width="500" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_39" value="&lt;b&gt;39 | Data Reservasi Admin&lt;/b&gt;&lt;br&gt;39-data-reservasi-admin.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="156" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_40" value="&lt;b&gt;40 | Ubah Status Reservasi Admin&lt;/b&gt;&lt;br&gt;40-ubah-status-reservasi-admin.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="214" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_41" value="&lt;b&gt;41 | Data Pengguna&lt;/b&gt;&lt;br&gt;41-data-pengguna.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="272" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_42" value="&lt;b&gt;42 | Tambah Pengguna&lt;/b&gt;&lt;br&gt;42-tambah-pengguna.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="330" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_43" value="&lt;b&gt;43 | Edit Pengguna&lt;/b&gt;&lt;br&gt;43-edit-pengguna.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="388" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_44" value="&lt;b&gt;44 | Hapus Pengguna&lt;/b&gt;&lt;br&gt;44-hapus-pengguna.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="446" width="500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="feature_45" value="&lt;b&gt;45 | Pengaturan Akun Admin&lt;/b&gt;&lt;br&gt;45-pengaturan-akun-admin.drawio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="504" width="500" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

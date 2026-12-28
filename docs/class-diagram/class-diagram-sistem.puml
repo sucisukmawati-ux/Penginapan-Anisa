@@ -1,0 +1,306 @@
+@startuml
+title Class Diagram Sistem Penginapan Anisa
+
+' ===== Gaya visual mengikuti gambar referensi =====
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam padding 4
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2980B9
+  ArrowColor #333333
+  FontColor #17202A
+  HeaderBackgroundColor #3498DB
+}
+
+hide circle
+
+' ================= KELAS DATA (ENTITY / MODEL) =================
+class User {
+  + id : int
+  + name : string
+  + email : string
+  + email_verified_at : datetime|null
+  + password : string
+  + role : UserRole
+  + phone : string|null
+  + two_factor_secret : string|null
+  + two_factor_confirmed_at : datetime|null
+  --
+  + reservations()
+  + isAdmin()
+  + isStaff()
+  + initials()
+}
+
+class Room {
+  + id : int
+  + name : string
+  + slug : string
+  + description : text
+  + room_type : string
+  + price_per_night : decimal
+  + capacity : int
+  + floor : string
+  + status : string
+  + image_url : string|null
+  + is_featured : bool
+  {static} + TYPE_FAN : string = 'fan'
+  {static} + TYPE_AC : string = 'ac'
+  {static} + ROOM_TYPES : array
+  {static} + FLOOR_DOWN : string = 'bawah'
+  {static} + FLOOR_UP : string = 'atas'
+  {static} + FLOORS : array
+  {static} + RATES : array
+  --
+  + facilities()
+  + reservations()
+  + scopeAvailable()
+  + formattedPrice()
+  + imageUrl()
+  + floorLabel()
+  + rateFor()
+}
+
+class Facility {
+  + id : int
+  + name : string
+  + icon : string|null
+  + description : text|null
+  --
+  + rooms()
+}
+
+class Reservation {
+  + id : int
+  + user_id : int
+  + room_id : int
+  + guest_name : string|null
+  + guest_phone : string|null
+  + check_in : date
+  + check_out : date
+  + nights : int
+  + duration_type : string
+  + start_at : datetime|null
+  + end_at : datetime|null
+  + total_amount : decimal
+  + status : string
+  + payment_status : string
+  + notes : text|null
+  + midtrans_order_id : string|null
+  --
+  + user()
+  + getGuestDisplayNameAttribute()
+  + room()
+  + payment()
+  + payments()
+  + nights()
+}
+
+class Payment {
+  + id : int
+  + reservation_id : int
+  + user_id : int
+  + transaction_id : string|null
+  + order_id : string|null
+  + amount : decimal
+  + status : string
+  + payment_type : string|null
+  + midtrans_response : array|null
+  --
+  + reservation()
+  + user()
+}
+
+class Testimonial {
+  + id : int
+  + name : string
+  + content : text
+  + rating : int|null
+}
+
+enum UserRole {
+  ADMIN = 'admin'
+  STAFF = 'staff'
+  GUEST = 'guest'
+  --
+  {static} + values()
+}
+
+' ================= KELAS PENGELOLAAN FITUR =================
+class GoogleAuthController {
+  + redirect()
+  + callback()
+}
+
+class CreateNewUser {
+  + create()
+}
+
+class ResetUserPassword {
+  + reset()
+}
+
+class Logout {
+  + __invoke()
+}
+
+class EnsureUserHasRole {
+  + handle()
+}
+
+class UserController {
+  + index()
+  + create()
+  + store()
+  + edit()
+  + update()
+  + destroy()
+}
+
+class RoomController {
+  + index()
+  + updateStatus()
+  + create()
+  + store()
+  + edit()
+  + update()
+  + destroy()
+  - validatedData()
+  - storeRoomImage()
+  - filters()
+  - deleteStoredRoomImage()
+}
+
+class FacilityController {
+  + index()
+  + create()
+  + store()
+  + edit()
+  + update()
+  + destroy()
+  - validatedData()
+}
+
+class GuestRoomController {
+  + index()
+  + show()
+}
+
+class LandingController {
+  + index()
+}
+
+class TestimonialController {
+  + store()
+}
+
+class ReservationController {
+  + create()
+  + index()
+  + show()
+  + store()
+  + cancel()
+}
+
+class ReservationManagementController {
+  + updateStatus()
+}
+
+class PaymentController {
+  + checkout()
+  + notification()
+  - paymentStatus()
+  - authorizeReservation()
+}
+
+class AdminController {
+  + dashboard()
+  + reservations()
+}
+
+class RevenueReportController {
+  + index()
+  + export()
+}
+
+' ================= KELAS LAYANAN PENDUKUNG =================
+class RoomAvailability {
+  + bookingWindow()
+  + availableRooms()
+  + hasConflict()
+  + reservedWindows()
+}
+
+class WhatsAppService {
+  + send()
+}
+
+class MidtransService {
+  + createTransaction()
+  + verifyNotification()
+  - snapUrl()
+}
+
+class RevenueReportService {
+  + summarize()
+}
+
+' ================= HUBUNGAN DATA =================
+User "1" -- "0..*" Reservation
+User "1" -- "0..*" Payment
+User "0..*" -- "1" UserRole
+Room "1" -- "0..*" Reservation
+Room "*" -- "*" Facility
+Reservation "1" -- "0..*" Payment
+
+' ================= HUBUNGAN PENGELOLAAN FITUR =================
+GoogleAuthController ..> User
+GoogleAuthController ..> UserRole
+CreateNewUser ..> User
+CreateNewUser ..> UserRole
+ResetUserPassword ..> User
+EnsureUserHasRole ..> User
+EnsureUserHasRole ..> UserRole
+UserController ..> User
+UserController ..> UserRole
+
+RoomController ..> Room
+FacilityController ..> Facility
+GuestRoomController ..> Room
+GuestRoomController ..> RoomAvailability
+LandingController ..> Room
+LandingController ..> Testimonial
+TestimonialController ..> Testimonial
+
+ReservationController ..> Reservation
+ReservationController ..> Room
+ReservationController ..> RoomAvailability
+ReservationController ..> WhatsAppService
+ReservationController ..> User
+ReservationManagementController ..> Reservation
+ReservationManagementController ..> Room
+ReservationManagementController ..> RoomAvailability
+PaymentController ..> Payment
+PaymentController ..> Reservation
+PaymentController ..> MidtransService
+PaymentController ..> User
+AdminController ..> Room
+AdminController ..> Reservation
+AdminController ..> Payment
+AdminController ..> User
+RevenueReportController ..> RevenueReportService
+
+' ================= HUBUNGAN LAYANAN KE DATA =================
+RoomAvailability ..> Room
+RoomAvailability ..> Reservation
+RevenueReportService ..> Payment
+
+@enduml

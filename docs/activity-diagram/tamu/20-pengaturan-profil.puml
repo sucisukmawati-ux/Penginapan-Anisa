@@ -1,0 +1,71 @@
+@startuml
+title Pengaturan Profil Pengguna
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Pengguna|
+start
+:Membuka pengaturan profil;
+|#F3F4F6|Sistem|
+:Memeriksa status login;
+if (Sudah login?) then (Ya)
+  :Menampilkan nama dan email;
+  |#EAF3FB|Pengguna|
+  :Mengubah nama atau email;
+  |#F3F4F6|Sistem|
+  :Memvalidasi data dan keunikan email;
+  if (Data valid?) then (Ya)
+    :Menyimpan perubahan;
+    if (Email berubah?) then (Ya)
+      :Mereset status verifikasi email;
+    else (Tidak)
+      :Mempertahankan status verifikasi email;
+    endif
+    :Menampilkan notifikasi profil diperbarui;
+    if (Email belum terverifikasi?) then (Ya)
+      :Menampilkan tautan kirim ulang verifikasi;
+    else (Tidak)
+      :Menampilkan pengaturan akun;
+    endif
+    if (Memilih hapus akun?) then (Ya)
+      :Meminta konfirmasi password;
+      if (Password valid?) then (Ya)
+        :Menghapus akun dan seluruh datanya;
+        :Mengakhiri sesi dan kembali ke beranda;
+      else (Tidak)
+        :Menampilkan kesalahan password;
+      endif
+    else (Tidak)
+      :Tetap di halaman profil;
+    endif
+  else (Tidak)
+    :Menampilkan pesan kesalahan validasi;
+  endif
+else (Tidak)
+  :Mengarahkan ke halaman login;
+endif
+stop
+@enduml

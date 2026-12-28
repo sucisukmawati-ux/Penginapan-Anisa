@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.header{font-weight:bold;font-size:13px}.vtitle{font-weight:bold;font-size:11px}.body{font-size:10px}.objtitle{font-size:13px;font-weight:bold;text-decoration:underline}.edge-label{font-size:10px}</style>
+<rect x="80" y="180" width="360" height="140" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="80" y="180" width="360" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="80" y1="214" x2="440" y2="214" stroke="#1F1F1F"/>
+<text x="260" y="202" text-anchor="middle" class="objtitle">uTamu : Pengguna (User)</text>
+<text x="88" y="232" class="body">id = 1</text>
+<text x="88" y="250" class="body">nama (name) = Tamu Ilustratif</text>
+<text x="88" y="268" class="body">alamat email (email) = guest@example.test</text>
+<text x="88" y="286" class="body">peran (role) = guest (tamu)</text>
+<text x="88" y="304" class="body">telepon (phone) = null</text>
+<rect x="570" y="180" width="360" height="140" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="570" y="180" width="360" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="570" y1="214" x2="930" y2="214" stroke="#1F1F1F"/>
+<text x="750" y="202" text-anchor="middle" class="objtitle">uStaf : Pengguna (User)</text>
+<text x="578" y="232" class="body">id = 2</text>
+<text x="578" y="250" class="body">nama (name) = Staf Ilustratif</text>
+<text x="578" y="268" class="body">alamat email (email) = staff@example.test</text>
+<text x="578" y="286" class="body">peran (role) = staff (staf)</text>
+<text x="578" y="304" class="body">telepon (phone) = null</text>
+<rect x="1060" y="180" width="360" height="140" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1060" y="180" width="360" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1060" y1="214" x2="1420" y2="214" stroke="#1F1F1F"/>
+<text x="1240" y="202" text-anchor="middle" class="objtitle">uAdmin : Pengguna (User)</text>
+<text x="1068" y="232" class="body">id = 3</text>
+<text x="1068" y="250" class="body">nama (name) = Admin Ilustratif</text>
+<text x="1068" y="268" class="body">alamat email (email) = admin@example.test</text>
+<text x="1068" y="286" class="body">peran (role) = admin (admin)</text>
+<text x="1068" y="304" class="body">telepon (phone) = null</text>
+<rect x="260" y="390" width="980" height="100" fill="#F8FAFC" stroke="#6B7280" stroke-dasharray="5 3"/>
+<text x="270" y="410" class="body">Enumerasi peran (UserRole) disimpan pada atribut User.role, bukan sebagai tabel atau entitas class terpisah.</text>
+<text x="270" y="427" class="body">Passkey memakai integrasi vendor; tidak ada instance model Passkey buatan aplikasi.</text>
+</svg>

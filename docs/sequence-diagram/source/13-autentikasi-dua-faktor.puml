@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Autentikasi Dua Faktor Saat Login</b>
+actor "Tamu" as Tamu
+participant "Fortify TwoFactor" as Ctrl
+participant "User" as UserModel
+participant "Session" as Session
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /two-factor-challenge
+Ctrl -> Session: cek pengguna yang sedang ditantang
+alt Tidak ada pengguna dalam sesi login
+    Ctrl --> Tamu: redirect /login
+else Pengguna ditemukan
+    Ctrl --> Tamu: tampilkan form kode autentikator atau kode pemulihan
+    Tamu -> Ctrl: POST /two-factor-challenge (code/recovery_code, remember)
+    Ctrl -> UserModel: validasi recovery code atau kode OTP
+    alt Kode tidak valid
+        UserModel --> Ctrl: false
+        Ctrl -> Ctrl: dispatch event TwoFactorAuthenticationFailed
+        Ctrl --> Tamu: kembali dengan error kode
+    else Kode valid
+        UserModel --> Ctrl: true
+        opt Menggunakan recovery code
+            Ctrl -> UserModel: replaceRecoveryCode(code)
+            UserModel -> DB: UPDATE two_factor_recovery_codes
+        end
+        Ctrl -> Ctrl: dispatch event ValidTwoFactorAuthenticationCodeProvided
+        Ctrl -> Session: login pengguna dan regenerasi session
+        Ctrl --> Tamu: redirect intended /dashboard
+    end
+end
+note over Tamu: Berlaku untuk semua peran yang mengaktifkan 2FA.
+@enduml

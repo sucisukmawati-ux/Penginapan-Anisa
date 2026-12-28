@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Daftar Reservasi Staf</b>
+actor "Staf" as Staf
+participant "AdminController" as Ctrl
+participant "Reservation" as Reservation
+database "Basis Data" as DB
+
+Staf -> Ctrl: GET /admin/reservasi
+note over Staf,Ctrl: Middleware auth, verified, dan role:staff (Staf atau Admin).
+Ctrl -> Reservation: with(user, room, payment) latest paginate(10)
+Reservation -> DB: SELECT reservations JOIN users, rooms, payments LIMIT 10
+DB --> Reservation: halaman data reservasi
+Reservation --> Ctrl: paginator reservasi
+Ctrl --> Staf: tampilkan tabel reservasi dan form ubah status
+@enduml

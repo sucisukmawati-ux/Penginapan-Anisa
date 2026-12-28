@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="850" viewBox="0 0 1700 850">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.header{font-weight:bold;font-size:13px}.vtitle{font-weight:bold;font-size:11px}.body{font-size:10px}.objtitle{font-size:13px;font-weight:bold;text-decoration:underline}.edge-label{font-size:10px}</style>
+<polyline points="420,360 510,360" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1320,360 1390,360" fill="none" stroke="#333333" stroke-width="1.5"/>
+<rect x="70" y="260" width="350" height="200" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="70" y="260" width="350" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="70" y1="294" x2="420" y2="294" stroke="#1F1F1F"/>
+<text x="245" y="282" text-anchor="middle" class="objtitle">kmKipas : Kamar (Room)</text>
+<text x="78" y="312" class="body">id = 7</text>
+<text x="78" y="330" class="body">nama (name) = Kamar Kipas Angin 01</text>
+<text x="78" y="348" class="body">slug URL (slug) = kamar-07</text>
+<text x="78" y="366" class="body">jenis kamar (room_type) = fan (kipas angin)</text>
+<text x="78" y="384" class="body">lantai (floor) = bawah</text>
+<text x="78" y="402" class="body">status = available (tersedia)</text>
+<text x="78" y="420" class="body">kapasitas (capacity) = 2</text>
+<text x="78" y="438" class="body">tarif per malam (price_per_night) = 250000</text>
+<rect x="510" y="300" width="350" height="130" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="510" y="300" width="350" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="510" y1="334" x2="860" y2="334" stroke="#1F1F1F"/>
+<text x="685" y="322" text-anchor="middle" class="objtitle">fKipas : Fasilitas (Facility)</text>
+<text x="518" y="352" class="body">id = 1</text>
+<text x="518" y="370" class="body">nama (name) = Kipas angin</text>
+<text x="518" y="388" class="body">ikon (icon) = fan (kipas angin)</text>
+<text x="518" y="406" class="body">deskripsi (description) = Fasilitas kipas angin.</text>
+<rect x="970" y="260" width="350" height="200" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="970" y="260" width="350" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="970" y1="294" x2="1320" y2="294" stroke="#1F1F1F"/>
+<text x="1145" y="282" text-anchor="middle" class="objtitle">kmAC : Kamar (Room)</text>
+<text x="978" y="312" class="body">id = 1</text>
+<text x="978" y="330" class="body">nama (name) = Kamar AC 01</text>
+<text x="978" y="348" class="body">slug URL (slug) = kamar-01</text>
+<text x="978" y="366" class="body">jenis kamar (room_type) = ac (AC)</text>
+<text x="978" y="384" class="body">lantai (floor) = bawah</text>
+<text x="978" y="402" class="body">status = available (tersedia)</text>
+<text x="978" y="420" class="body">kapasitas (capacity) = 2</text>
+<text x="978" y="438" class="body">tarif per malam (price_per_night) = 350000</text>
+<rect x="1390" y="300" width="260" height="130" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1390" y="300" width="260" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1390" y1="334" x2="1650" y2="334" stroke="#1F1F1F"/>
+<text x="1520" y="322" text-anchor="middle" class="objtitle">fAC : Fasilitas (Facility)</text>
+<text x="1398" y="352" class="body">id = 2</text>
+<text x="1398" y="370" class="body">nama (name) = AC</text>
+<text x="1398" y="388" class="body">ikon (icon) = wind (pendingin udara)</text>
+<text x="1398" y="406" class="body">deskripsi (description) = Fasilitas air conditioner.</text>
+<rect x="310" y="570" width="1080" height="100" fill="#F8FAFC" stroke="#6B7280" stroke-dasharray="5 3"/>
+<text x="320" y="590" class="body">Pasangan Kamar–Fasilitas menggambarkan relasi banyak-ke-banyak melalui tabel facility_room.</text>
+<text x="320" y="607" class="body">Tarif menginap kipas angin Rp250.000 dan AC Rp350.000 bersumber dari Room::RATES.</text>
+</svg>

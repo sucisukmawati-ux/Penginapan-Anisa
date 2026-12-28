@@ -18,6 +18,15 @@ class Room extends Model
 
     public const ROOM_TYPES = [self::TYPE_FAN, self::TYPE_AC];
 
+    public const FLOOR_DOWN = 'bawah';
+
+    public const FLOOR_UP = 'atas';
+
+    public const FLOORS = [
+        self::FLOOR_DOWN => 'Lantai bawah',
+        self::FLOOR_UP => 'Lantai atas',
+    ];
+
     public const RATES = [
         self::TYPE_FAN => [
             'three_hours' => 100000,
@@ -38,6 +47,7 @@ class Room extends Model
         'room_type',
         'price_per_night',
         'capacity',
+        'floor',
         'status',
         'image_url',
         'is_featured',
@@ -83,6 +93,11 @@ class Room extends Model
         return str_starts_with($image, 'images/')
             ? asset($image)
             : Storage::disk('public')->url($image);
+    }
+
+    public function floorLabel(): string
+    {
+        return self::FLOORS[$this->floor] ?? self::FLOORS[self::FLOOR_UP];
     }
 
     public function rateFor(string $durationType): int

@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Melihat Detail Reservasi</b>
+actor "Tamu" as Tamu
+participant "ReservationController" as Ctrl
+participant "Reservation" as Reservation
+database "Basis Data" as DB
+
+Tamu -> Ctrl: GET /reservasi/{reservation}
+Ctrl -> Ctrl: periksa akses: Admin/Staf atau pemilik reservasi
+alt Akses ditolak
+    Ctrl --> Tamu: HTTP 403
+else Akses diizinkan
+    Ctrl -> Reservation: load room.facilities, user, dan payment
+    Reservation -> DB: SELECT reservasi beserta relasi
+    DB --> Reservation: detail lengkap
+    Reservation --> Ctrl: data reservasi
+    Ctrl --> Tamu: tampilkan jadwal, durasi, total, status, order ID, catatan, aksi bayar/batal
+end
+note over Tamu: Admin dan Staf boleh membuka reservasi pengguna lain melalui halaman yang sama.
+@enduml

@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengaktifkan Autentikasi Dua Faktor</b>
+actor "Tamu" as Tamu
+participant "Livewire Keamanan" as Security
+participant "Modal Setup 2FA" as Modal
+participant "EnableTwoFactorAuthentication" as Enable
+participant "ConfirmTwoFactorAuthentication" as Confirm
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Tamu -> Security: akses /settings/security lalu klik Enable 2FA
+note over Tamu,Security: Perlu login, email terverifikasi, dan konfirmasi password.
+Security -> Modal: dispatch start-two-factor-setup
+Modal -> Enable: aktifkan 2FA untuk pengguna
+Enable -> UserModel: buat secret dan recovery codes terenkripsi
+UserModel -> DB: UPDATE users
+Modal -> UserModel: muat QR SVG dan setup key dari secret
+UserModel --> Modal: QR dan setup key
+Modal --> Tamu: tampilkan QR dan setup key (tanpa menampilkan nilai rahasia di dokumen)
+Tamu -> Modal: klik Continue
+alt Konfirmasi kode diwajibkan
+    Modal --> Tamu: minta kode 6 digit
+    Tamu -> Modal: kirim kode autentikator
+    Modal -> Confirm: confirmTwoFactor(pengguna, kode)
+    alt Kode tidak valid
+        Confirm --> Modal: error validasi
+        Modal --> Tamu: tampilkan error kode
+    else Kode valid
+        Confirm -> UserModel: isi two_factor_confirmed_at = now()
+        UserModel -> DB: UPDATE users
+        Modal --> Tamu: modal sukses dan event two-factor-enabled
+    end
+else Tidak memerlukan konfirmasi
+    Modal --> Tamu: event two-factor-enabled
+end
+@enduml

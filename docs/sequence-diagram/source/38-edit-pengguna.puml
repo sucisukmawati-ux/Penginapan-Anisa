@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mengubah Data Pengguna</b>
+actor "Admin" as Admin
+participant "UserController" as Ctrl
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: GET /admin/pengguna/{user}/edit
+Ctrl -> UserModel: route model binding pengguna
+Ctrl --> Admin: tampilkan form berisi data pengguna
+Admin -> Ctrl: PUT /admin/pengguna/{user} (name, email, phone, role, password opsional)
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: validasi email unik kecuali pengguna ini, role valid, password nullable confirmed min 8
+alt Data tidak valid
+    Ctrl --> Admin: kembali dengan error validasi
+else Data valid
+    alt Password diisi
+        Ctrl -> Ctrl: hash password baru
+    else Password kosong
+        Ctrl -> Ctrl: hapus field password agar tidak berubah
+    end
+    Ctrl -> Ctrl: hapus password_confirmation
+    Ctrl -> UserModel: update(data)
+    UserModel -> DB: UPDATE users
+    DB --> UserModel: data tersimpan
+    UserModel --> Ctrl: pengguna diperbarui
+    Ctrl --> Admin: redirect /admin/pengguna dengan pesan sukses
+end
+note over Admin: Update tidak mereset email_verified_at dan role dapat diubah termasuk menjadi admin.
+@enduml

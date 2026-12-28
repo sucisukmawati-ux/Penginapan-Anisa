@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.header{font-weight:bold;font-size:13px}.vtitle{font-weight:bold;font-size:11px}.body{font-size:10px}.objtitle{font-size:13px;font-weight:bold;text-decoration:underline}.edge-label{font-size:10px}</style>
+<polyline points="380,365 820,365" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="760,390 820,390" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1250,380 1320,380" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="220,430 220,550 1485,550 1485,480" fill="none" stroke="#333333" stroke-width="1.5"/>
+<rect x="60" y="300" width="320" height="130" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="60" y="300" width="320" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="60" y1="334" x2="380" y2="334" stroke="#1F1F1F"/>
+<text x="220" y="322" text-anchor="middle" class="objtitle">u1 : Pengguna (User)</text>
+<text x="68" y="352" class="body">id = 1</text>
+<text x="68" y="370" class="body">nama (name) = Tamu Ilustratif</text>
+<text x="68" y="388" class="body">alamat email (email) = guest@example.test</text>
+<text x="68" y="406" class="body">peran (role) = guest (tamu)</text>
+<rect x="440" y="300" width="320" height="130" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="440" y="300" width="320" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="440" y1="334" x2="760" y2="334" stroke="#1F1F1F"/>
+<text x="600" y="322" text-anchor="middle" class="objtitle">km1 : Kamar (Room)</text>
+<text x="448" y="352" class="body">id = 7</text>
+<text x="448" y="370" class="body">nama (name) = Kamar Kipas Angin 01</text>
+<text x="448" y="388" class="body">jenis kamar (room_type) = fan (kipas angin)</text>
+<text x="448" y="406" class="body">status = available (tersedia)</text>
+<rect x="820" y="240" width="430" height="250" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="820" y="240" width="430" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="820" y1="274" x2="1250" y2="274" stroke="#1F1F1F"/>
+<text x="1035" y="262" text-anchor="middle" class="objtitle">r1 : Reservasi (Reservation)</text>
+<text x="828" y="292" class="body">id = 101</text>
+<text x="828" y="310" class="body">id pengguna (user_id) = 1</text>
+<text x="828" y="328" class="body">id kamar (room_id) = 7</text>
+<text x="828" y="346" class="body">durasi (duration_type) = three_hours (3 jam)</text>
+<text x="828" y="364" class="body">waktu mulai (start_at) = 2026-12-27 08:00:00</text>
+<text x="828" y="382" class="body">waktu selesai (end_at) = 2026-12-27 11:00:00</text>
+<text x="828" y="400" class="body">total biaya (total_amount) = 100000</text>
+<text x="828" y="418" class="body">status = confirmed (dikonfirmasi)</text>
+<text x="828" y="436" class="body">status pembayaran (payment_status) = paid (lunas)</text>
+<text x="828" y="454" class="body">id pesanan Midtrans (midtrans_order_id) = INV-101-SYNTHETIC</text>
+<rect x="1320" y="300" width="330" height="180" fill="#FFFFFF" stroke="#1F1F1F"/>
+<rect x="1320" y="300" width="330" height="34" fill="#EDF4FA" stroke="#1F1F1F"/>
+<line x1="1320" y1="334" x2="1650" y2="334" stroke="#1F1F1F"/>
+<text x="1485" y="322" text-anchor="middle" class="objtitle">p1 : Pembayaran (Payment)</text>
+<text x="1328" y="352" class="body">id = 501</text>
+<text x="1328" y="370" class="body">id reservasi (reservation_id) = 101</text>
+<text x="1328" y="388" class="body">id pengguna (user_id) = 1</text>
+<text x="1328" y="406" class="body">id pesanan (order_id) = INV-101-SYNTHETIC</text>
+<text x="1328" y="424" class="body">nominal (amount) = 100000</text>
+<text x="1328" y="442" class="body">status = paid (lunas)</text>
+<text x="1328" y="460" class="body">id transaksi (transaction_id) = MID-SYNTHETIC-501</text>
+<rect x="390" y="650" width="930" height="110" fill="#F8FAFC" stroke="#6B7280" stroke-dasharray="5 3"/>
+<text x="400" y="670" class="body">Cuplikan ilustratif: tarif kipas angin tiga jam Rp100.000; waktu bertambah 3 jam.</text>
+<text x="400" y="687" class="body">Reservasi berstatus confirmed (dikonfirmasi); setelah settlement, pembayaran berstatus paid (lunas).</text>
+</svg>

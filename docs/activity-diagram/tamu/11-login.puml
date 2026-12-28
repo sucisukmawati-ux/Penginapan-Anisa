@@ -1,0 +1,54 @@
+@startuml
+title Login Tamu
+skinparam dpi 120
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 14
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #4B5563
+  BorderThickness 1.2
+  FontColor #1F2937
+  FontSize 12
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #4B5563
+  DiamondFontColor #1F2937
+}
+skinparam swimlane {
+  BorderColor #9CA3AF
+  BorderThickness 1
+  TitleFontColor #1F2937
+  TitleFontStyle bold
+  TitleFontSize 14
+}
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.2
+skinparam NoteBackgroundColor #F9FAFB
+skinparam NoteBorderColor #D1D5DB
+
+|#EAF3FB|Tamu|
+start
+:Membuka halaman login;
+|#F3F4F6|Sistem|
+:Menampilkan form email, kata sandi, login Google, dan passkey;
+|#EAF3FB|Tamu|
+:Mengisi kredensial atau memilih metode login;
+|#F3F4F6|Sistem|
+:Membatasi percobaan login maksimal 5 per menit;
+if (Kredensial valid?) then (Ya)
+  if (Autentikasi dua faktor aktif?) then (Ya)
+    :Mengarahkan ke halaman autentikasi dua faktor;
+  else (Tidak)
+    :Membuat sesi login;
+    if (Email terverifikasi?) then (Ya)
+      :Mengarahkan ke halaman dashboard;
+      :Mengalihkan tamu ke halaman daftar kamar;
+    else (Tidak)
+      :Mengarahkan ke halaman verifikasi email;
+    endif
+  endif
+else (Tidak)
+  :Menampilkan pesan kredensial tidak valid;
+endif
+stop
+@enduml

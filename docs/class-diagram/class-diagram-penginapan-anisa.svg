@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2850" height="1900" viewBox="0 0 2850 1900">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Arial,sans-serif;fill:#111827}.title{font-size:12px;font-weight:bold}.text{font-size:9px}</style>
+<rect x="40" y="40" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="58" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="275" y="71" text-anchor="middle" class="title">User</text>
+<rect x="40" y="70" width="470" height="248" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="84" class="text">id: int</text>
+<text x="47" y="95" class="text">name: string</text>
+<text x="47" y="106" class="text">email: string</text>
+<text x="47" y="117" class="text">email_verified_at: datetime|null</text>
+<text x="47" y="128" class="text">password: string</text>
+<text x="47" y="139" class="text">remember_token: string|null</text>
+<text x="47" y="150" class="text">role: UserRole</text>
+<text x="47" y="161" class="text">phone: string|null</text>
+<text x="47" y="172" class="text">two_factor_secret: string|null</text>
+<text x="47" y="183" class="text">two_factor_recovery_codes: string|null</text>
+<text x="47" y="194" class="text">two_factor_confirmed_at: datetime|null</text>
+<text x="47" y="205" class="text">created_at: datetime|null</text>
+<text x="47" y="216" class="text">updated_at: datetime|null</text>
+<rect x="40" y="318" width="470" height="86" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="332" class="text">+ reservations(): HasMany</text>
+<text x="47" y="343" class="text">+ isAdmin(): bool</text>
+<text x="47" y="354" class="text">+ isStaff(): bool</text>
+<text x="47" y="365" class="text">+ initials(): string</text>
+<rect x="580" y="40" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="58" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="815" y="71" text-anchor="middle" class="title">Room</text>
+<rect x="580" y="70" width="470" height="284" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="84" class="text">id: int</text>
+<text x="587" y="95" class="text">name: string</text>
+<text x="587" y="106" class="text">slug: string</text>
+<text x="587" y="117" class="text">description: text</text>
+<text x="587" y="128" class="text">price_per_night: decimal</text>
+<text x="587" y="139" class="text">capacity: int</text>
+<text x="587" y="150" class="text">floor: string</text>
+<text x="587" y="161" class="text">status: string</text>
+<text x="587" y="172" class="text">image_url: string|null</text>
+<text x="587" y="183" class="text">is_featured: bool</text>
+<text x="587" y="194" class="text">room_type: string</text>
+<text x="587" y="205" class="text">created_at: datetime|null</text>
+<text x="587" y="216" class="text">updated_at: datetime|null</text>
+<text x="587" y="227" class="text">{static} TYPE_FAN: string = &#x27;fan&#x27;</text>
+<text x="587" y="238" class="text">{static} RATES: array</text>
+<rect x="580" y="354" width="470" height="140" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="368" class="text">+ facilities(): BelongsToMany</text>
+<text x="587" y="379" class="text">+ reservations(): HasMany</text>
+<text x="587" y="390" class="text">+ scopeAvailable(query)</text>
+<text x="587" y="401" class="text">+ formattedPrice(): string</text>
+<text x="587" y="412" class="text">+ imageUrl(): string|null</text>
+<text x="587" y="423" class="text">+ floorLabel(): string</text>
+<text x="587" y="434" class="text">+ rateFor(durationType: string): int</text>
+<rect x="1120" y="40" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="58" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="1355" y="71" text-anchor="middle" class="title">Facility</text>
+<rect x="1120" y="70" width="470" height="122" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="84" class="text">id: int</text>
+<text x="1127" y="95" class="text">name: string</text>
+<text x="1127" y="106" class="text">icon: string|null</text>
+<text x="1127" y="117" class="text">description: text|null</text>
+<text x="1127" y="128" class="text">created_at: datetime|null</text>
+<text x="1127" y="139" class="text">updated_at: datetime|null</text>
+<rect x="1120" y="192" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="206" class="text">+ rooms(): BelongsToMany</text>
+<rect x="1660" y="40" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="58" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="1895" y="71" text-anchor="middle" class="title">Reservation</text>
+<rect x="1660" y="70" width="470" height="338" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="84" class="text">id: int</text>
+<text x="1667" y="95" class="text">user_id: int</text>
+<text x="1667" y="106" class="text">room_id: int</text>
+<text x="1667" y="117" class="text">guest_name: string|null</text>
+<text x="1667" y="128" class="text">guest_phone: string|null</text>
+<text x="1667" y="139" class="text">check_in: date</text>
+<text x="1667" y="150" class="text">check_out: date</text>
+<text x="1667" y="161" class="text">nights: int</text>
+<text x="1667" y="172" class="text">duration_type: string</text>
+<text x="1667" y="183" class="text">start_at: datetime|null</text>
+<text x="1667" y="194" class="text">end_at: datetime|null</text>
+<text x="1667" y="205" class="text">total_amount: decimal</text>
+<text x="1667" y="216" class="text">status: string</text>
+<text x="1667" y="227" class="text">payment_status: string</text>
+<text x="1667" y="238" class="text">midtrans_order_id: string|null</text>
+<text x="1667" y="249" class="text">notes: text|null</text>
+<text x="1667" y="260" class="text">created_at: datetime|null</text>
+<text x="1667" y="271" class="text">updated_at: datetime|null</text>
+<rect x="1660" y="408" width="470" height="122" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="422" class="text">+ user(): BelongsTo</text>
+<text x="1667" y="433" class="text">+ getGuestDisplayNameAttribute(): string</text>
+<text x="1667" y="444" class="text">+ room(): BelongsTo</text>
+<text x="1667" y="455" class="text">+ payment(): HasOne</text>
+<text x="1667" y="466" class="text">+ payments(): HasMany</text>
+<text x="1667" y="477" class="text">+ nights(): int</text>
+<rect x="2200" y="40" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2435" y="58" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="2435" y="71" text-anchor="middle" class="title">Payment</text>
+<rect x="2200" y="70" width="470" height="212" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="2207" y="84" class="text">id: int</text>
+<text x="2207" y="95" class="text">reservation_id: int</text>
+<text x="2207" y="106" class="text">user_id: int</text>
+<text x="2207" y="117" class="text">transaction_id: string|null</text>
+<text x="2207" y="128" class="text">order_id: string|null</text>
+<text x="2207" y="139" class="text">amount: decimal</text>
+<text x="2207" y="150" class="text">status: string</text>
+<text x="2207" y="161" class="text">payment_type: string|null</text>
+<text x="2207" y="172" class="text">midtrans_response: array|null</text>
+<text x="2207" y="183" class="text">created_at: datetime|null</text>
+<text x="2207" y="194" class="text">updated_at: datetime|null</text>
+<rect x="2200" y="282" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="2207" y="296" class="text">+ reservation(): BelongsTo</text>
+<text x="2207" y="307" class="text">+ user(): BelongsTo</text>
+<rect x="40" y="340" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="358" text-anchor="middle" class="title">&lt;&lt;Model&gt;&gt;</text>
+<text x="275" y="371" text-anchor="middle" class="title">Testimonial</text>
+<rect x="40" y="370" width="470" height="122" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="384" class="text">id: int</text>
+<text x="47" y="395" class="text">name: string</text>
+<text x="47" y="406" class="text">content: text</text>
+<text x="47" y="417" class="text">rating: int|null</text>
+<text x="47" y="428" class="text">created_at: datetime|null</text>
+<text x="47" y="439" class="text">updated_at: datetime|null</text>
+<rect x="40" y="492" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="506" class="text">&lt;i&gt;tidak ada operasi khusus&lt;/i&gt;</text>
+<rect x="580" y="340" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="358" text-anchor="middle" class="title">&lt;&lt;enum&gt;&gt;</text>
+<text x="815" y="371" text-anchor="middle" class="title">UserRole</text>
+<rect x="580" y="370" width="470" height="68" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="384" class="text">ADMIN: string = &#x27;admin&#x27;</text>
+<text x="587" y="395" class="text">STAFF: string = &#x27;staff&#x27;</text>
+<text x="587" y="406" class="text">GUEST: string = &#x27;guest&#x27;</text>
+<rect x="580" y="438" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="452" class="text">+ {static} values(): array</text>
+<rect x="1120" y="340" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="358" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1355" y="371" text-anchor="middle" class="title">LandingController</text>
+<rect x="1120" y="370" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="384" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1120" y="414" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="428" class="text">+ index(): View</text>
+<rect x="1660" y="340" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="358" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1895" y="371" text-anchor="middle" class="title">GuestRoomController</text>
+<rect x="1660" y="370" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="384" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1660" y="414" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="428" class="text">+ index(request: Request, roomAvailability: RoomAvailability): View</text>
+<text x="1667" y="439" class="text">+ show(room: Room, roomAvailability: RoomAvailability): View</text>
+<rect x="2200" y="340" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2435" y="358" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="2435" y="371" text-anchor="middle" class="title">ReservationController</text>
+<rect x="2200" y="370" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="2207" y="384" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="2200" y="414" width="470" height="104" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="2207" y="428" class="text">+ create(room: Room): RedirectResponse</text>
+<text x="2207" y="439" class="text">+ index(): View</text>
+<text x="2207" y="450" class="text">+ show(reservation: Reservation): View</text>
+<text x="2207" y="461" class="text">+ store(request: Request, roomAvailability: RoomAvailability, whatsAppService: WhatsAppService): RedirectResponse</text>
+<text x="2207" y="472" class="text">+ cancel(reservation: Reservation): RedirectResponse</text>
+<rect x="40" y="640" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="658" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="275" y="671" text-anchor="middle" class="title">PaymentController</text>
+<rect x="40" y="670" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="684" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="40" y="714" width="470" height="86" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="728" class="text">+ checkout(reservation: Reservation, midtransService: MidtransService): RedirectResponse</text>
+<text x="47" y="739" class="text">+ notification(request: Request, midtransService: MidtransService): JsonResponse</text>
+<text x="47" y="750" class="text">- paymentStatus(notification: array): string</text>
+<text x="47" y="761" class="text">- authorizeReservation(reservation: Reservation): void</text>
+<rect x="580" y="640" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="658" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="815" y="671" text-anchor="middle" class="title">TestimonialController</text>
+<rect x="580" y="670" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="684" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="580" y="714" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="728" class="text">+ store(request: Request): RedirectResponse</text>
+<rect x="1120" y="640" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="658" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1355" y="671" text-anchor="middle" class="title">GoogleAuthController</text>
+<rect x="1120" y="670" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="684" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1120" y="714" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="728" class="text">+ redirect(): RedirectResponse</text>
+<text x="1127" y="739" class="text">+ callback(): RedirectResponse</text>
+<rect x="1660" y="640" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="658" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1895" y="671" text-anchor="middle" class="title">AdminController</text>
+<rect x="1660" y="670" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="684" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1660" y="714" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="728" class="text">+ dashboard(): View|RedirectResponse</text>
+<text x="1667" y="739" class="text">+ reservations(): View</text>
+<rect x="2200" y="640" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2435" y="658" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="2435" y="671" text-anchor="middle" class="title">RevenueReportController</text>
+<rect x="2200" y="670" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="2207" y="684" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="2200" y="714" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="2207" y="728" class="text">+ index(request: Request, revenueReports: RevenueReportService): View</text>
+<text x="2207" y="739" class="text">+ export(request: Request, revenueReports: RevenueReportService): StreamedResponse</text>
+<rect x="40" y="940" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="958" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="275" y="971" text-anchor="middle" class="title">Admin\RoomController</text>
+<rect x="40" y="970" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="984" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="40" y="1014" width="470" height="140" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="1028" class="text">+ index(request: Request): View</text>
+<text x="47" y="1039" class="text">+ updateStatus(request: Request, room: Room): RedirectResponse</text>
+<text x="47" y="1050" class="text">+ create(): View</text>
+<text x="47" y="1061" class="text">+ store(request: Request): RedirectResponse</text>
+<text x="47" y="1072" class="text">+ edit(room: Room): View</text>
+<text x="47" y="1083" class="text">+ update(request: Request, room: Room): RedirectResponse</text>
+<text x="47" y="1094" class="text">+ destroy(room: Room): RedirectResponse</text>
+<rect x="580" y="940" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="958" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="815" y="971" text-anchor="middle" class="title">Admin\FacilityController</text>
+<rect x="580" y="970" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="984" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="580" y="1014" width="470" height="122" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="1028" class="text">+ index(): View</text>
+<text x="587" y="1039" class="text">+ create(): View</text>
+<text x="587" y="1050" class="text">+ store(request: Request): RedirectResponse</text>
+<text x="587" y="1061" class="text">+ edit(facility: Facility): View</text>
+<text x="587" y="1072" class="text">+ update(request: Request, facility: Facility): RedirectResponse</text>
+<text x="587" y="1083" class="text">+ destroy(facility: Facility): RedirectResponse</text>
+<rect x="1120" y="940" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="958" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1355" y="971" text-anchor="middle" class="title">Admin\UserController</text>
+<rect x="1120" y="970" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="984" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1120" y="1014" width="470" height="122" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="1028" class="text">+ index(request: Request): View</text>
+<text x="1127" y="1039" class="text">+ create(): View</text>
+<text x="1127" y="1050" class="text">+ store(request: Request): RedirectResponse</text>
+<text x="1127" y="1061" class="text">+ edit(user: User): View</text>
+<text x="1127" y="1072" class="text">+ update(request: Request, user: User): RedirectResponse</text>
+<text x="1127" y="1083" class="text">+ destroy(user: User): RedirectResponse</text>
+<rect x="1660" y="940" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="958" text-anchor="middle" class="title">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1895" y="971" text-anchor="middle" class="title">Admin\ReservationManagementController</text>
+<rect x="1660" y="970" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="984" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1660" y="1014" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="1028" class="text">+ updateStatus(request: Request, reservation: Reservation, roomAvailability: RoomAvailability): RedirectResponse</text>
+<rect x="2200" y="940" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2435" y="958" text-anchor="middle" class="title">&lt;&lt;Service&gt;&gt;</text>
+<text x="2435" y="971" text-anchor="middle" class="title">RoomAvailability</text>
+<rect x="2200" y="970" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="2207" y="984" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="2200" y="1014" width="470" height="86" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="2207" y="1028" class="text">+ bookingWindow(startAt: string, durationType: string, nights: int): array</text>
+<text x="2207" y="1039" class="text">+ availableRooms(rooms: Collection, startAt: Carbon, endAt: Carbon, exceptReservationId: int|null): Collection</text>
+<text x="2207" y="1050" class="text">+ hasConflict(room: Room, startAt: Carbon, endAt: Carbon, exceptReservationId: int|null): bool</text>
+<text x="2207" y="1061" class="text">+ reservedWindows(room: Room): array</text>
+<rect x="40" y="1240" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="1258" text-anchor="middle" class="title">&lt;&lt;Service&gt;&gt;</text>
+<text x="275" y="1271" text-anchor="middle" class="title">MidtransService</text>
+<rect x="40" y="1270" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="1284" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="40" y="1314" width="470" height="68" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="1328" class="text">+ createTransaction(payload: array): array</text>
+<text x="47" y="1339" class="text">+ verifyNotification(notification: array): bool</text>
+<text x="47" y="1350" class="text">- snapUrl(): string</text>
+<rect x="580" y="1240" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="1258" text-anchor="middle" class="title">&lt;&lt;Service&gt;&gt;</text>
+<text x="815" y="1271" text-anchor="middle" class="title">RevenueReportService</text>
+<rect x="580" y="1270" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="1284" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="580" y="1314" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="1328" class="text">+ summarize(from: CarbonImmutable, to: CarbonImmutable, grouping: string): Collection</text>
+<rect x="1120" y="1240" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="1258" text-anchor="middle" class="title">&lt;&lt;Service&gt;&gt;</text>
+<text x="1355" y="1271" text-anchor="middle" class="title">WhatsAppService</text>
+<rect x="1120" y="1270" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="1284" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1120" y="1314" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="1328" class="text">+ send(payload: array): array</text>
+<rect x="1660" y="1240" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="1258" text-anchor="middle" class="title">&lt;&lt;Fortify Action&gt;&gt;</text>
+<text x="1895" y="1271" text-anchor="middle" class="title">CreateNewUser</text>
+<rect x="1660" y="1270" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="1284" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1660" y="1314" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="1328" class="text">+ create(input: array): User</text>
+<rect x="2200" y="1240" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="2435" y="1258" text-anchor="middle" class="title">&lt;&lt;Fortify Action&gt;&gt;</text>
+<text x="2435" y="1271" text-anchor="middle" class="title">ResetUserPassword</text>
+<rect x="2200" y="1270" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="2207" y="1284" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="2200" y="1314" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="2207" y="1328" class="text">+ reset(user: User, input: array): void</text>
+<rect x="40" y="1540" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="275" y="1558" text-anchor="middle" class="title">&lt;&lt;Livewire Action&gt;&gt;</text>
+<text x="275" y="1571" text-anchor="middle" class="title">Logout</text>
+<rect x="40" y="1570" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="47" y="1584" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="40" y="1614" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="47" y="1628" class="text">+ __invoke(): Redirector|RedirectResponse</text>
+<rect x="580" y="1540" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="815" y="1558" text-anchor="middle" class="title">&lt;&lt;Middleware&gt;&gt;</text>
+<text x="815" y="1571" text-anchor="middle" class="title">EnsureUserHasRole</text>
+<rect x="580" y="1570" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="587" y="1584" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="580" y="1614" width="470" height="44" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="587" y="1628" class="text">+ handle(request: Request, next: Closure, roles: string...): Response</text>
+<rect x="1120" y="1540" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1355" y="1558" text-anchor="middle" class="title">&lt;&lt;external service&gt;&gt;</text>
+<text x="1355" y="1571" text-anchor="middle" class="title">Midtrans</text>
+<rect x="1120" y="1570" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1127" y="1584" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1120" y="1614" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1127" y="1628" class="text">+ createTransaction(payload: array)</text>
+<text x="1127" y="1639" class="text">+ verifyNotification(notification: array)</text>
+<rect x="1660" y="1540" width="470" height="30" fill="#EDF4FA" stroke="#1F1F1F"/>
+<text x="1895" y="1558" text-anchor="middle" class="title">&lt;&lt;external service&gt;&gt;</text>
+<text x="1895" y="1571" text-anchor="middle" class="title">GoogleOAuth</text>
+<rect x="1660" y="1570" width="470" height="44" fill="#FFFFFF" stroke="#1F1F1F"/>
+<text x="1667" y="1584" class="text">&lt;i&gt;tidak ada atribut khusus&lt;/i&gt;</text>
+<rect x="1660" y="1614" width="470" height="50" fill="#F8FAFC" stroke="#1F1F1F"/>
+<text x="1667" y="1628" class="text">+ redirect()</text>
+<text x="1667" y="1639" class="text">+ callback()</text>
+<polyline points="275,55 1085,55 1085,55 1895,55" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="275,55 1355,55 1355,55 2435,55" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="815,55 1355,55 1355,55 1895,55" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="815,55 1085,55 1085,55 1355,55" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="1895,55 2165,55 2165,55 2435,55" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="275,55 545,55 545,355 815,355" fill="none" stroke="#333333" stroke-width="1.5"/>
+<polyline points="2435,355 2165,355 2165,55 1895,55" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="2435,355 2435,355 2435,955 2435,955" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="2435,355 1895,355 1895,1255 1355,1255" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="275,655 275,655 275,1255 275,1255" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="275,655 1085,655 1085,55 1895,55" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="1895,355 2165,355 2165,955 2435,955" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="2435,655 1625,655 1625,1255 815,1255" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="1355,655 1625,655 1625,1555 1895,1555" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="275,1255 815,1255 815,1555 1355,1555" fill="none" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4"/>
+</svg>

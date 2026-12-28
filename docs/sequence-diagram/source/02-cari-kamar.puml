@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Mencari dan Memfilter Kamar</b>
+actor "Tamu" as Tamu
+participant "GuestRoomController" as Guest
+participant "Room" as RoomModel
+participant "RoomAvailability" as Availability
+participant "Reservation" as Reservation
+database "Basis Data" as DB
+
+Tamu -> Guest: GET /kamar?room_type&duration_type&start_at&nights&guest_count&room_count
+Guest -> Guest: validasi filter tipe, durasi, tanggal, jumlah malam/tamu/kamar
+alt Filter tidak valid
+    Guest --> Tamu: tampilkan error validasi
+else Filter valid
+    Guest -> RoomModel: ambil kamar available sesuai tipe dan kapasitas
+    RoomModel -> DB: SELECT rooms WHERE status = available ... ORDER BY price_per_night
+    DB --> RoomModel: daftar kamar
+    RoomModel --> Guest: koleksi kamar
+    opt start_at diisi
+        Guest -> Availability: bookingWindow(start_at, duration_type, nights)
+        Availability --> Guest: start_at dan end_at
+        Guest -> Availability: availableRooms(kamar, start_at, end_at)
+        Availability -> Reservation: cari reservasi aktif yang beririsan
+        Reservation -> DB: SELECT reservasi non-cancelled/checked_out
+        DB --> Reservation: jadwal reservasi
+        Reservation --> Availability: room_id yang terpakai
+        Availability --> Guest: kamar yang tersedia
+    end
+    Guest --> Tamu: tampilkan daftar kamar dan filter terpilih
+end
+@enduml

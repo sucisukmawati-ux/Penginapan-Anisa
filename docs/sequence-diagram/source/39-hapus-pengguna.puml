@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam dpi 130
+skinparam sequence {
+  ArrowColor #475569
+  ActorBorderColor #B45309
+  ActorBackgroundColor #FFF7E6
+  ActorFontColor #78350F
+  ParticipantBorderColor #166534
+  ParticipantBackgroundColor #F0FDF4
+  ParticipantFontColor #14532D
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #FFFFFF
+  GroupBorderColor #CBD5E1
+  GroupBackgroundColor #F8FAFC
+  NoteBorderColor #D97706
+  NoteBackgroundColor #FFFBEB
+  NoteFontColor #78350F
+}
+hide footbox
+autonumber
+title <b>Menghapus Pengguna</b>
+actor "Admin" as Admin
+participant "UserController" as Ctrl
+participant "User" as UserModel
+database "Basis Data" as DB
+
+Admin -> Ctrl: DELETE /admin/pengguna/{user}
+note over Admin,Ctrl: Middleware auth, verified, dan role:admin.
+Ctrl -> Ctrl: cek target sama dengan auth()->user()
+alt Target adalah akun sendiri
+    Ctrl --> Admin: redirect /admin/pengguna dengan error "Akun yang sedang digunakan tidak dapat dihapus."
+else Bukan akun sendiri
+    Ctrl -> UserModel: reservations()->exists()
+    UserModel -> DB: SELECT EXISTS reservations WHERE user_id = ?
+    alt Pengguna memiliki riwayat reservasi
+        DB --> UserModel: true
+        Ctrl --> Admin: redirect dengan error riwayat reservasi
+    else Tidak ada reservasi
+        DB --> UserModel: false
+        Ctrl -> UserModel: delete()
+        UserModel -> DB: DELETE users
+        DB --> UserModel: pengguna terhapus
+        Ctrl --> Admin: redirect /admin/pengguna dengan pesan sukses
+    end
+end
+@enduml
